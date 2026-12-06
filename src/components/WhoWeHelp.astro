@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import steelFrame from '../assets/steel-frame.jpg';
+import clinic from '../assets/clinic-reception.jpg';
 const construction = [
   'Quotes, tenders and takeoffs',
   'Variations, RFIs and EOT notices',
@@ -35,6 +36,16 @@ const health = [
         <ul>{construction.map((i) => <li>{i}</li>)}</ul>
       </div>
       <div class="sector sector-health">
+        <div class="media sector-media" data-parallax>
+        <Image
+          src={clinic}
+          alt="Two clinic staff in scrubs at a practice front desk"
+          widths={[480, 800, 1024]}
+          sizes="(max-width: 860px) 100vw, 540px"
+          class="sector-img"
+          loading="lazy"
+        />
+        </div>
         <h3 class="h3">Health practices</h3>
         <p class="sector-lede">GP and allied health clinics.</p>
         <ul>{health.map((i) => <li>{i}</li>)}</ul>
@@ -46,7 +57,7 @@ const health = [
 
 <style>
   .who { display: flex; flex-direction: column; gap: 56px; }
-  .sectors { display: flex; flex-wrap: wrap; border-radius: 24px; overflow: hidden; }
+  .sectors { display: flex; flex-wrap: wrap; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(16, 42, 58, 0.45); }
   .sector { flex: 1 1 380px; min-width: 0; padding: 52px; display: flex; flex-direction: column; gap: 22px; }
   .sector h3 { font-size: 32px; line-height: 1.2; }
   .sector-lede { font-size: 17px; line-height: 1.6; }
@@ -57,7 +68,7 @@ const health = [
   .sector-img { width: 100%; height: 100%; object-fit: cover; }
   .sector-health { background: var(--white); }
   .sector-health .sector-lede, .sector-health ul { color: var(--slate); }
-  .sector-note { font-size: 15px; font-weight: 600; color: var(--navy); border-top: 1px solid var(--rule-soft); padding-top: 18px; }
+  .sector-note { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--navy); border-top: 1px solid var(--rule-soft); padding-top: 18px; }
   @media (max-width: 760px) {
     .sector { padding: 32px 28px; flex-basis: 100%; }
     .sector h3 { font-size: 28px; }

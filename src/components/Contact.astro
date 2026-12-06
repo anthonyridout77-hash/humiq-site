@@ -1,7 +1,9 @@
 ---
 import Logo from './Logo.astro';
+import Rings from './Rings.astro';
 ---
-<section id="contact" class="bg-navy">
+<section id="contact" class="bg-navy contact-band">
+  <Rings class="contact-rings" id="glow2" />
   <div class="wrap contact">
     <div class="contact-main reveal">
       <div class="contact-copy">
@@ -24,6 +26,8 @@ import Logo from './Logo.astro';
 </section>
 
 <style>
+  .contact-band { position: relative; overflow: hidden; isolation: isolate; }
+  .contact-band :global(.contact-rings) { position: absolute; z-index: -1; pointer-events: none; width: min(900px, 120vw); aspect-ratio: 1; left: -280px; bottom: -420px; }
   .contact { padding-top: 120px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 80px; }
   .contact-main { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-end; }
   .contact-copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
