@@ -18,59 +18,53 @@ const health = [
 ---
 <section id="who" class="bg-tint">
   <div class="wrap sec who">
-    <h2 class="h2 reveal" style="max-width: 760px">For businesses that run on paperwork.</h2>
-    <div class="sectors reveal">
-      <div class="sector sector-construction">
-        <div class="media sector-media" data-parallax>
-        <Image
-          src={steelFrame}
-          alt="A steel frame going up on a commercial building site"
-          widths={[480, 800, 1024]}
-          sizes="(max-width: 860px) 100vw, 540px"
-          class="sector-img"
-          loading="lazy"
-        />
+    <h2 class="h2 reveal">For businesses that run on paperwork.</h2>
+    <div class="sectors">
+      <article class="sector sector-construction reveal">
+        <div class="tile media" data-parallax>
+          <Image src={steelFrame} alt="A steel frame going up on a commercial building site" widths={[480, 800, 1024]} sizes="(max-width: 860px) 100vw, 620px" class="tile-img" loading="lazy" />
+          <div class="tile-copy">
+            <h3 class="h3">Construction</h3>
+            <p>Builders, subcontractors and suppliers with 20 to 200 staff.</p>
+          </div>
         </div>
-        <h3 class="h3">Construction</h3>
-        <p class="sector-lede">Builders, subcontractors and suppliers with 20 to 200 staff.</p>
         <ul>{construction.map((i) => <li>{i}</li>)}</ul>
-      </div>
-      <div class="sector sector-health">
-        <div class="media sector-media" data-parallax>
-        <Image
-          src={clinic}
-          alt="Two clinic staff in scrubs at a practice front desk"
-          widths={[480, 800, 1024]}
-          sizes="(max-width: 860px) 100vw, 540px"
-          class="sector-img"
-          loading="lazy"
-        />
+      </article>
+      <article class="sector sector-health reveal">
+        <div class="tile media" data-parallax>
+          <Image src={clinic} alt="Two clinic staff in scrubs at a practice front desk" widths={[480, 800, 1024]} sizes="(max-width: 860px) 100vw, 620px" class="tile-img" loading="lazy" />
+          <div class="tile-copy">
+            <h3 class="h3">Health practices</h3>
+            <p>GP and allied health clinics.</p>
+          </div>
         </div>
-        <h3 class="h3">Health practices</h3>
-        <p class="sector-lede">GP and allied health clinics.</p>
         <ul>{health.map((i) => <li>{i}</li>)}</ul>
         <p class="sector-note">No patient data leaves your systems without your approval.</p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <style>
-  .who { display: flex; flex-direction: column; gap: 56px; }
-  .sectors { display: flex; flex-wrap: wrap; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(16, 42, 58, 0.45); }
-  .sector { flex: 1 1 380px; min-width: 0; padding: 52px; display: flex; flex-direction: column; gap: 22px; }
-  .sector h3 { font-size: 32px; line-height: 1.2; }
-  .sector-lede { font-size: 17px; line-height: 1.6; }
-  .sector ul { padding-left: 20px; font-size: 16px; line-height: 1.95; }
-  .sector-construction { background: var(--navy); color: var(--ivory); }
-  .sector-construction .sector-lede, .sector-construction ul { color: var(--on-navy); }
-  .sector-media { height: 240px; border-radius: 14px; }
-  .sector-img { width: 100%; height: 100%; object-fit: cover; }
-  .sector-health { background: var(--white); }
-  .sector-health .sector-lede, .sector-health ul { color: var(--slate); }
-  .sector-note { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--navy); border-top: 1px solid var(--rule-soft); padding-top: 18px; }
+  .who { display: flex; flex-direction: column; gap: 64px; }
+  .who .h2 { max-width: 900px; }
+  .sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+  .sector { background: var(--white); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 60px -44px rgba(16, 42, 58, 0.5); }
+  .tile { position: relative; aspect-ratio: 5 / 4; }
+  .tile-img { width: 100%; height: 100%; object-fit: cover; }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 42, 58, 0) 35%, rgba(16, 42, 58, 0.92) 100%); pointer-events: none; }
+  .tile-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 40px 44px; color: var(--ivory); display: flex; flex-direction: column; gap: 8px; }
+  .tile-copy h3 { font-size: clamp(36px, 3.6vw, 52px); letter-spacing: -0.03em; line-height: 1; }
+  .tile-copy p { font-size: 18px; color: var(--on-navy); }
+  .sector ul { list-style: none; padding: 20px 44px 8px; margin: 0; }
+  .sector li { font-size: 18px; line-height: 1.45; padding: 16px 0; border-bottom: 1px solid var(--rule-soft); color: var(--slate); }
+  .sector li:last-child { border-bottom: 0; }
+  .sector-note { margin: auto 44px 36px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 16px; font-weight: 600; color: var(--navy); }
+  .sector-construction ul { padding-bottom: 28px; }
   @media (max-width: 760px) {
-    .sector { padding: 32px 28px; flex-basis: 100%; }
-    .sector h3 { font-size: 28px; }
+    .sectors { grid-template-columns: 1fr; }
+    .tile-copy { padding: 28px; }
+    .sector ul { padding: 12px 28px 8px; }
+    .sector-note { margin: auto 28px 28px; }
   }
 </style>

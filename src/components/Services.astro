@@ -12,9 +12,9 @@ const systemItems = [
 ---
 <section id="services" class="bg-white">
   <div class="wrap sec services">
-    <div class="sec-head reveal">
-      <h2 class="h2" style="max-width: 700px">From ad hoc AI to one system your team uses.</h2>
-      <p class="lede" style="max-width: 420px">Three steps. Each one pays for itself before you decide on the next.</p>
+    <div class="svc-head">
+      <h2 class="h2 reveal">From ad hoc AI to one system your team uses.</h2>
+      <p class="lede reveal">Three steps. Each one pays for itself before you decide on the next.</p>
     </div>
     <div class="media svc-media reveal" data-parallax>
       <Image
@@ -30,20 +30,20 @@ const systemItems = [
       <li class="offer reveal">
         <span class="mono offer-meta">Step 1 · 2 weeks</span>
         <h3 class="h3">Time-Back Review</h3>
+        <p class="mono offer-price">$6,500 <small>fixed</small></p>
         <p class="offer-body">We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave.</p>
-        <p class="mono offer-price">$6,500 fixed</p>
       </li>
       <li class="offer offer-feature reveal">
         <span class="mono offer-meta">Step 2 · 4–6 weeks</span>
         <h3 class="h3">The humIQ system</h3>
+        <p class="mono offer-price"><small>From</small> $9,500</p>
         <ul>{systemItems.map((i) => <li>{i}</li>)}</ul>
-        <p class="mono offer-price">From $9,500</p>
       </li>
       <li class="offer reveal">
         <span class="mono offer-meta">Step 3 · monthly</span>
         <h3 class="h3">Your AI champion</h3>
+        <p class="mono offer-price"><small>From</small> $1,500 <small>a month</small></p>
         <p class="offer-body">We measure the hours saved, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.</p>
-        <p class="mono offer-price">From $1,500 a month</p>
       </li>
     </ol>
     <p class="addons reveal">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. Prices ex GST.</p>
@@ -51,33 +51,37 @@ const systemItems = [
 </section>
 
 <style>
-  .services { display: flex; flex-direction: column; gap: 56px; }
-  .offers { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-  .svc-media { height: 320px; border-radius: 24px; }
+  .services { display: flex; flex-direction: column; gap: 64px; }
+  .svc-head { display: flex; flex-direction: column; gap: 28px; }
+  .svc-head .h2 { max-width: 980px; }
+  .svc-head .lede { max-width: 560px; }
+  .svc-media { height: min(60vh, 560px); border-radius: 28px; }
   .svc-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-  .offers { counter-reset: none; }
+  .offers { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch; }
   .offer {
-    position: relative; background: var(--ivory); border-radius: 20px; padding: 40px;
-    display: flex; flex-direction: column; gap: 16px;
-    transition: transform 260ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease;
+    position: relative; background: var(--ivory); border-radius: 28px; padding: 48px 44px;
+    display: flex; flex-direction: column; gap: 20px;
+    transition: transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 320ms ease;
   }
-  .offer:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -28px rgba(16, 42, 58, 0.45); }
-  .offer-feature { box-shadow: 0 30px 60px -30px rgba(16, 42, 58, 0.6); }
+  .offer:hover { transform: translateY(-8px); box-shadow: 0 32px 60px -32px rgba(16, 42, 58, 0.5); }
+  .offer-feature { background: var(--navy); color: var(--ivory); box-shadow: 0 40px 80px -40px rgba(16, 42, 58, 0.7); }
   .offer-feature::before {
     content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(120% 60% at 100% 0%, rgba(230, 166, 47, 0.18), transparent 60%);
+    background: radial-gradient(120% 60% at 100% 0%, rgba(230, 166, 47, 0.22), transparent 60%);
   }
-  .offer h3 { font-size: 28px; }
+  .offer h3 { font-size: 30px; letter-spacing: -0.02em; }
   .offer-meta { font-size: 15px; color: var(--amber-deep); }
-  .offer-body { font-size: 16px; line-height: 1.65; color: var(--slate); }
-  .offer-price { margin-top: auto; font-size: 17px; color: var(--navy); }
-  .offer-feature { background: var(--navy); color: var(--ivory); }
+  .offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: clamp(36px, 3vw, 46px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--navy); padding: 8px 0 12px; border-bottom: 1px solid var(--rule-soft); }
+  .offer-price small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--slate); }
+  .offer-body { font-size: 18px; line-height: 1.6; color: var(--slate); }
   .offer-feature .offer-meta, .offer-feature .offer-price { color: var(--amber); }
-  .offer-feature ul { padding-left: 20px; font-size: 16px; line-height: 1.8; color: var(--on-navy); }
-  .addons { font-size: 16px; line-height: 1.6; color: var(--slate); border-top: 1px solid var(--rule); padding-top: 24px; }
+  .offer-feature .offer-price { border-color: rgba(248, 245, 239, 0.14); }
+  .offer-feature .offer-price small { color: var(--on-navy); }
+  .offer-feature ul { padding-left: 20px; font-size: 17px; line-height: 1.85; color: var(--on-navy); }
+  .addons { font-size: 17px; line-height: 1.6; color: var(--slate); border-top: 1px solid var(--rule); padding-top: 28px; }
   @media (max-width: 760px) {
     .offers { grid-template-columns: 1fr; }
-    .offer { padding: 32px 28px; }
-    .svc-media { height: 220px; }
+    .offer { padding: 36px 28px; }
+    .svc-media { height: 260px; }
   }
 </style>

@@ -19,19 +19,49 @@ export function initMotion() {
     // Hero: headline words rise in, then copy, then the hours bar shrinks
     // from 38 to about 6 while the figure counts down with it.
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('[data-hero-word]', { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.07 }, 0.1);
+    tl.fromTo('[data-hero-word]', { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 0.9, stagger: 0.07 }, 0.1);
+    document.documentElement.classList.add('ready');
     tl.fromTo('[data-hero-item]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, 0.45);
 
+    // Proof scene: pin it and scrub the hours from 38 down to about 6.
+    const proof = document.querySelector<HTMLElement>('[data-proof]');
     const bar = document.querySelector('[data-hours-bar]');
-    const label = document.querySelector('[data-hours-label]');
-    const count = document.querySelector<HTMLElement>('[data-hours-count]');
-    if (label) tl.fromTo(label, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9);
-    if (bar) tl.fromTo(bar, { scaleX: 1 }, { scaleX: 0.158, duration: 1.6, ease }, 1.2);
-    if (count) {
+    const num = document.querySelector<HTMLElement>('[data-proof-num]');
+    if (proof && bar && num) {
       const n = { v: 38 };
-      count.textContent = '38';
-      tl.to(n, { v: 6, duration: 1.6, ease, onUpdate: () => { count.textContent = String(Math.round(n.v)); } }, 1.2);
+      num.textContent = '38';
+      const ptl = gsap.timeline({
+        scrollTrigger: { trigger: proof, start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 },
+      });
+      ptl.fromTo(proof.querySelectorAll('.proof-eyebrow, .proof-figure, .hours-track, .hours-axis'),
+        { opacity: 0.25, y: 40 }, { opacity: 1, y: 0, stagger: 0.04, duration: 0.25, ease: 'power2.out' }, 0);
+      ptl.fromTo(bar, { scaleX: 1 }, { scaleX: 0.158, duration: 1, ease: 'none' }, 0.2);
+      ptl.to(n, { v: 6, duration: 1, ease: 'none', onUpdate: () => { num.textContent = String(Math.round(n.v)); } }, 0.2);
+      ptl.fromTo(proof.querySelector('.proof-cap'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.05);
     }
+
+    // Statement lights up word by word as it scrolls through the viewport.
+    const words = gsap.utils.toArray<HTMLElement>('[data-statement] .sw');
+    if (words.length) {
+      gsap.fromTo(words, { opacity: 0.16 }, {
+        opacity: 1, stagger: 0.1, ease: 'none',
+        scrollTrigger: { trigger: '[data-statement]', start: 'top 80%', end: 'bottom 45%', scrub: true },
+      });
+    }
+
+    // Photo opens from an inset card to full width.
+    gsap.utils.toArray<HTMLElement>('[data-bleed-frame]').forEach((frame) => {
+      const pad = getComputedStyle(document.documentElement).getPropertyValue('--pad-x').trim() || '48px';
+      gsap.fromTo(frame, { clipPath: `inset(0px ${pad} round 28px)` }, {
+        clipPath: 'inset(0px 0px round 0px)', ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top 85%', end: 'top 15%', scrub: true },
+      });
+      const img = frame.querySelector('img');
+      if (img) gsap.fromTo(img, { scale: 1.15 }, {
+        scale: 1, ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+    });
 
     // Resonance rings: a slow hum, and a gentle drift as the band scrolls away.
     gsap.utils.toArray<SVGElement>('.rings, .contact-rings').forEach((svg) => {
@@ -81,9 +111,10 @@ export function initMotion() {
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
     return () => {
-      document.documentElement.classList.remove('motion');
+      document.documentElement.classList.remove('motion', 'ready');
       gsap.set(reveals, { clearProps: 'opacity,transform' });
       gsap.set('.step', { clearProps: '--line' });
+      gsap.set('[data-statement] .sw, [data-bleed-frame]', { clearProps: 'opacity,clipPath' });
     };
   });
 }

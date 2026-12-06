@@ -7,22 +7,25 @@ const promises = [
 ---
 <section class="wrap sec promises" aria-labelledby="promises-h">
   <h2 id="promises-h" class="h2 reveal">Three promises.</h2>
-  <div class="promise-list">
-    {promises.map((p) => (
-      <div class="promise reveal">
+  <ol class="promise-list">
+    {promises.map((p, i) => (
+      <li class="promise reveal">
+        <span class="mono promise-n">0{i + 1}</span>
         <h3 class="h3">{p.title}</h3>
         <p>{p.body}</p>
-      </div>
+      </li>
     ))}
-  </div>
+  </ol>
 </section>
 
 <style>
-  .promises { display: flex; flex-wrap: wrap; gap: 64px; }
-  .promises > h2 { flex: 1 1 300px; }
-  .promise-list { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); }
-  .promise { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid var(--rule); }
-  .promise h3 { flex: 1 1 240px; font-size: 24px; }
-  .promise p { flex: 2 1 300px; font-size: 17px; line-height: 1.6; color: var(--slate); }
-  @media (max-width: 760px) { .promises { gap: 40px; } }
+  .promises { display: flex; flex-direction: column; gap: 56px; }
+  .promise-list { list-style: none; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); }
+  .promise { display: grid; grid-template-columns: 80px minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px 40px; align-items: baseline; padding: 44px 0; border-top: 1px solid var(--rule); }
+  .promise-n { font-size: 17px; color: var(--amber-deep); }
+  .promise h3 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; }
+  .promise p { font-size: 19px; line-height: 1.6; color: var(--slate); }
+  @media (max-width: 860px) {
+    .promise { grid-template-columns: 1fr; padding: 32px 0; }
+  }
 </style>
