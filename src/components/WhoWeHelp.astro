@@ -20,6 +20,7 @@ const health = [
     <h2 class="h2 reveal" style="max-width: 760px">For businesses that run on paperwork.</h2>
     <div class="sectors reveal">
       <div class="sector sector-construction">
+        <div class="media sector-media" data-parallax>
         <Image
           src={steelFrame}
           alt="A steel frame going up on a commercial building site"
@@ -28,6 +29,7 @@ const health = [
           class="sector-img"
           loading="lazy"
         />
+        </div>
         <h3 class="h3">Construction</h3>
         <p class="sector-lede">Builders, subcontractors and suppliers with 20 to 200 staff.</p>
         <ul>{construction.map((i) => <li>{i}</li>)}</ul>
@@ -51,7 +53,8 @@ const health = [
   .sector ul { padding-left: 20px; font-size: 16px; line-height: 1.95; }
   .sector-construction { background: var(--navy); color: var(--ivory); }
   .sector-construction .sector-lede, .sector-construction ul { color: var(--on-navy); }
-  .sector-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; }
+  .sector-media { height: 240px; border-radius: 14px; }
+  .sector-img { width: 100%; height: 100%; object-fit: cover; }
   .sector-health { background: var(--white); }
   .sector-health .sector-lede, .sector-health ul { color: var(--slate); }
   .sector-note { font-size: 15px; font-weight: 600; color: var(--navy); border-top: 1px solid var(--rule-soft); padding-top: 18px; }

@@ -4,14 +4,16 @@ import anthony from '../assets/anthony-on-site.jpg';
 ---
 <section id="about" class="bg-white">
   <div class="wrap sec about">
+    <div class="media about-media reveal" data-parallax>
     <Image
       src={anthony}
       alt="Anthony Ridout on site in a hard hat and hi-vis"
       widths={[360, 720]}
       sizes="(max-width: 760px) 100vw, 360px"
-      class="about-img reveal"
+      class="about-img"
       loading="lazy"
     />
+    </div>
     <div class="about-copy reveal">
       <h2 class="about-h">Run by an operator, not an adviser.</h2>
       <p>I'm Anthony Ridout, and I've spent my career running businesses, not advising them.</p>
@@ -27,14 +29,15 @@ import anthony from '../assets/anthony-on-site.jpg';
 
 <style>
   .about { display: flex; flex-wrap: wrap; gap: 64px; }
-  .about-img { flex: 0 1 360px; min-width: 260px; width: 360px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; }
+  .about-media { flex: 0 1 360px; min-width: 260px; width: 360px; aspect-ratio: 3 / 4; border-radius: 24px; align-self: flex-start; }
+  .about-img { width: 100%; height: 100%; object-fit: cover; }
   .about-copy { flex: 999 1 520px; min-width: 0; max-width: 680px; display: flex; flex-direction: column; gap: 20px; font-size: 18px; line-height: 1.7; color: var(--slate); }
   .about-h { margin-bottom: 8px; font-family: var(--font-head); font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -1px; color: var(--navy); }
   .about-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
   .about-cta .btn { padding: 16px 26px; }
   @media (max-width: 760px) {
     .about { gap: 40px; }
-    .about-img { width: 100%; flex-basis: 100%; }
+    .about-media { width: 100%; flex-basis: 100%; }
     .about-copy { flex-basis: 100%; }
     .about-h { font-size: 36px; }
   }

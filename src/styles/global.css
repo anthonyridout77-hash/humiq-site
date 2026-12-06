@@ -110,6 +110,9 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 .btn-navy { background: var(--navy); color: var(--ivory); }
 .btn-navy:hover { background: var(--navy-hover); color: var(--ivory); }
 
+.media { position: relative; overflow: hidden; }
+.media > img { will-change: transform; }
+
 /* Scroll reveal: only hidden once JS has confirmed motion is allowed */
 .motion .reveal, .motion [data-hero-item], .motion [data-hours-label] { opacity: 0; }
 .motion .reveal { transform: translateY(24px); }
