@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import steelFrame from '../assets/steel-frame.jpg';
+const construction = [
+  'Quotes, tenders and takeoffs',
+  'Variations, RFIs and EOT notices',
+  'Subcontractor insurances, licences and SWMS',
+  'Progress claims, defects and site reports',
+  'Timesheets and re-keying between systems',
+];
+const health = [
+  'Practice marketing and patient communications',
+  'Admin and reporting your team does by hand',
+  'An AI policy and safe tools for your staff',
+  'Training your team to run it themselves',
+];
+---
+<section id="who" class="bg-tint">
+  <div class="wrap sec who">
+    <h2 class="h2 reveal" style="max-width: 760px">For businesses that run on paperwork.</h2>
+    <div class="sectors reveal">
+      <div class="sector sector-construction">
+        <Image
+          src={steelFrame}
+          alt="A steel frame going up on a commercial building site"
+          widths={[480, 800, 1024]}
+          sizes="(max-width: 860px) 100vw, 540px"
+          class="sector-img"
+          loading="lazy"
+        />
+        <h3 class="h3">Construction</h3>
+        <p class="sector-lede">Builders, subcontractors and suppliers with 20 to 200 staff.</p>
+        <ul>{construction.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="sector sector-health">
+        <h3 class="h3">Health practices</h3>
+        <p class="sector-lede">GP and allied health clinics.</p>
+        <ul>{health.map((i) => <li>{i}</li>)}</ul>
+        <p class="sector-note">No patient data leaves your systems without your approval.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who { display: flex; flex-direction: column; gap: 56px; }
+  .sectors { display: flex; flex-wrap: wrap; border-radius: 24px; overflow: hidden; }
+  .sector { flex: 1 1 380px; min-width: 0; padding: 52px; display: flex; flex-direction: column; gap: 22px; }
+  .sector h3 { font-size: 32px; line-height: 1.2; }
+  .sector-lede { font-size: 17px; line-height: 1.6; }
+  .sector ul { padding-left: 20px; font-size: 16px; line-height: 1.95; }
+  .sector-construction { background: var(--navy); color: var(--ivory); }
+  .sector-construction .sector-lede, .sector-construction ul { color: var(--on-navy); }
+  .sector-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; }
+  .sector-health { background: var(--white); }
+  .sector-health .sector-lede, .sector-health ul { color: var(--slate); }
+  .sector-note { font-size: 15px; font-weight: 600; color: var(--navy); border-top: 1px solid var(--rule-soft); padding-top: 18px; }
+  @media (max-width: 760px) {
+    .sector { padding: 32px 28px; flex-basis: 100%; }
+    .sector h3 { font-size: 28px; }
+  }
+</style>

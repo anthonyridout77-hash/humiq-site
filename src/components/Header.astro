@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  { href: '#how', label: 'How it works' },
+  { href: '#services', label: 'Services' },
+  { href: '#who', label: 'Who we help' },
+  { href: '#about', label: 'About' },
+];
+---
+<header class="site-header wrap">
+  <a href="#top" aria-label="humIQ home" class="brand"><Logo variant="light" width={140} /></a>
+  <nav class="nav-links" aria-label="Main">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <a href="#contact" class="btn btn-navy header-cta">Book a 20-minute call</a>
+</header>
+
+<style>
+  .site-header {
+    padding-top: 24px; padding-bottom: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .brand { display: flex; text-decoration: none; }
+  .nav-links { display: flex; gap: 36px; align-items: center; font-size: 15px; font-weight: 500; }
+  .nav-links a { color: var(--slate); text-decoration: none; }
+  .nav-links a:hover { color: var(--navy); }
+  .header-cta { font-size: 15px; padding: 14px 24px; }
+  @media (max-width: 760px) {
+    .site-header { flex-wrap: nowrap; padding-top: 18px; padding-bottom: 18px; gap: 16px; }
+    .nav-links { display: none; }
+    .header-cta { font-size: 14px; padding: 11px 16px; white-space: nowrap; }
+  }
+</style>

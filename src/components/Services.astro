@@ -1,0 +1,57 @@
+---
+const systemItems = [
+  'One company AI workspace, not personal accounts',
+  'Your knowledge, pricing and processes loaded once',
+  'Ready-made tools for each role',
+  'AI policy and staff rules',
+  'Your top 2–3 jobs automated',
+  'Your team trained to run it',
+];
+---
+<section id="services" class="bg-white">
+  <div class="wrap sec services">
+    <div class="sec-head reveal">
+      <h2 class="h2" style="max-width: 700px">From ad hoc AI to one system your team uses.</h2>
+      <p class="lede" style="max-width: 420px">Three steps. Each one pays for itself before you decide on the next.</p>
+    </div>
+    <ol class="offers">
+      <li class="offer reveal">
+        <span class="mono offer-meta">Step 1 · 2 weeks</span>
+        <h3 class="h3">Time-Back Review</h3>
+        <p class="offer-body">We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave.</p>
+        <p class="mono offer-price">$6,500 fixed</p>
+      </li>
+      <li class="offer offer-feature reveal">
+        <span class="mono offer-meta">Step 2 · 4–6 weeks</span>
+        <h3 class="h3">The humIQ system</h3>
+        <ul>{systemItems.map((i) => <li>{i}</li>)}</ul>
+        <p class="mono offer-price">From $9,500</p>
+      </li>
+      <li class="offer reveal">
+        <span class="mono offer-meta">Step 3 · monthly</span>
+        <h3 class="h3">Your AI champion</h3>
+        <p class="offer-body">We measure the hours saved, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.</p>
+        <p class="mono offer-price">From $1,500 a month</p>
+      </li>
+    </ol>
+    <p class="addons reveal">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. Prices ex GST.</p>
+  </div>
+</section>
+
+<style>
+  .services { display: flex; flex-direction: column; gap: 56px; }
+  .offers { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .offer { background: var(--ivory); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .offer h3 { font-size: 28px; }
+  .offer-meta { font-size: 15px; color: var(--amber-deep); }
+  .offer-body { font-size: 16px; line-height: 1.65; color: var(--slate); }
+  .offer-price { margin-top: auto; font-size: 17px; color: var(--navy); }
+  .offer-feature { background: var(--navy); color: var(--ivory); }
+  .offer-feature .offer-meta, .offer-feature .offer-price { color: var(--amber); }
+  .offer-feature ul { padding-left: 20px; font-size: 16px; line-height: 1.8; color: var(--on-navy); }
+  .addons { font-size: 16px; line-height: 1.6; color: var(--slate); border-top: 1px solid var(--rule); padding-top: 24px; }
+  @media (max-width: 760px) {
+    .offers { grid-template-columns: 1fr; }
+    .offer { padding: 32px 28px; }
+  }
+</style>

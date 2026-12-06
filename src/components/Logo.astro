@@ -1,0 +1,22 @@
+---
+// "Resonant Q" wordmark. On light: all navy. On navy: ivory "hum" + amber "IQ".
+interface Props {
+  variant?: 'light' | 'dark';
+  width?: number;
+}
+const { variant = 'light', width = 140 } = Astro.props;
+const height = Math.round((width * 120) / 464);
+const hum = variant === 'dark' ? '#F8F5EF' : '#102A3A';
+const iq = variant === 'dark' ? '#E6A62F' : '#102A3A';
+---
+<svg viewBox="0 0 464 120" width={width} height={height} role="img" aria-label="humIQ">
+  <g fill={hum}>
+    <path d="M0 0h18v47C28 34 44 31 58 38c12 6 18 18 18 34v38H58V73c0-14-8-21-19-21S18 62 18 75v35H0z" />
+    <path d="M85 37h18v42c0 12 7 19 18 19 12 0 20-9 20-22V37h18v73h-18V99c-7 9-17 13-28 13-17 0-28-12-28-31z" />
+    <path d="M169 37h17v10c6-9 15-13 26-13 13 0 23 6 29 16 6-10 17-16 30-16 19 0 32 14 32 35v41h-18V72c0-13-7-20-18-20s-18 8-18 21v37h-18V72c0-13-7-20-18-20s-18 8-18 21v37h-26z" />
+  </g>
+  <g fill={iq}>
+    <path d="M312 7h18v103h-18z" />
+    <path d="M423.94 93.58A52 52 0 1 0 406.08 104.76L392.43 89.71A34 34 0 1 1 411.84 80.24zM386 76h16l39 43h-16zM423.94 93.58L447.00 119h16L431.58 84.36z" />
+  </g>
+</svg>

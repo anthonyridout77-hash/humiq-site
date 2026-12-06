@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import steelMembers from '../assets/steel-members.jpg';
+const steps = [
+  { n: '1', title: 'Find the hours', body: "A two-week Time-Back Review at a fixed fee. We map where your team's time goes, cost each job and rank the fixes by payback. One automation is running before we leave." },
+  { n: '2', title: 'Build the fix', body: 'One process at a time, on the tools you already own. You sign off before anything goes live, and your team is trained to run it.' },
+  { n: '3', title: 'Keep it running', body: 'We watch it, fix it and improve it every month, so the hours you got back stay back.' },
+];
+---
+<section id="how" class="wrap sec how">
+  <div class="sec-head reveal">
+    <h2 class="h2" style="max-width: 640px">We don't just advise. We build it.</h2>
+    <p class="lede" style="max-width: 420px">Plenty of people talk about AI. A champion makes it work in your business, and stays to keep it working.</p>
+  </div>
+  <Image
+    src={steelMembers}
+    alt="Steel members stacked and ready for the next stage of a job"
+    widths={[640, 1024]}
+    sizes="(max-width: 1280px) 100vw, 1184px"
+    class="how-img reveal"
+    loading="lazy"
+  />
+  <ol class="steps">
+    {steps.map((s) => (
+      <li class="reveal">
+        <span class="mono step-n">{s.n}</span>
+        <h3 class="h3">{s.title}</h3>
+        <p>{s.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .how { display: flex; flex-direction: column; gap: 64px; }
+  .how-img { width: 100%; height: 360px; object-fit: cover; border-radius: 24px; }
+  .steps { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px; }
+  .steps li { border-top: 2px solid var(--navy); padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .step-n { font-size: 15px; color: var(--amber-deep); }
+  .steps h3 { font-size: 28px; }
+  .steps p { font-size: 16px; line-height: 1.65; color: var(--slate); }
+  @media (max-width: 760px) {
+    .how { gap: 48px; }
+    .how-img { height: 240px; }
+  }
+</style>
