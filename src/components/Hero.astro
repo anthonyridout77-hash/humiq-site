@@ -1,9 +1,16 @@
 ---
 import Rings from './Rings.astro';
+import VideoLoop from './VideoLoop.astro';
+const videoInHero = import.meta.env.PUBLIC_VIDEO_SPOT === 'hero';
 const ticks = ['0', '10', '20', '30', '38 hrs'];
 const words = 'Get hours back every week.'.split(' ');
 ---
-<section id="top" class="bg-navy hero-band">
+<section id="top" class:list={['bg-navy hero-band', { 'has-video': videoInHero }]}>
+  {videoInHero && (
+    <div class="hero-media">
+      <VideoLoop class="hero-video" decorative />
+    </div>
+  )}
   <Rings class="rings" />
 
   <div class="wrap hero">
@@ -52,6 +59,17 @@ const words = 'Get hours back every week.'.split(' ');
     width: min(1100px, 130vw); aspect-ratio: 1;
     right: max(-300px, -20vw); top: -200px;
   }
+  /* Background loop: kept dark so every line of hero text stays above WCAG AA. */
+  .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero-media :global(.hero-video) { position: absolute; inset: 0; }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(16, 42, 58, 0.9) 0%, rgba(16, 42, 58, 0.84) 55%, rgba(16, 42, 58, 0.72) 100%);
+  }
+  @media (max-width: 760px) { .hero-media::after { background: rgba(16, 42, 58, 0.86); } }
+  .hero-media :global(.vloop-btn) { z-index: 3; bottom: 24px; right: 24px; }
+  .has-video .hero { pointer-events: none; }
+  .has-video .hero-copy { pointer-events: auto; }
   .hero {
     min-height: 100svh;
     padding-top: calc(var(--nav) + 48px); padding-bottom: 64px;
