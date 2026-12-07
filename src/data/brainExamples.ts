@@ -4,12 +4,12 @@ export type BrainExample = {
   kind: string; answer: string; source: string; status: string;
 };
 
-const referral: BrainExample = {
+const welcome: BrainExample = {
   tool: 'Copilot', who: 'Front desk',
-  ask: 'Draft a referral letter to Dr Patel for this patient.',
-  files: ['Templates', 'AI rules'], kind: 'Draft',
-  answer: 'Letter drafted in your practice’s format. Patient details go in from your practice software, not the AI.',
-  source: 'Templates › Referral letter', status: 'Waiting for the doctor’s sign-off',
+  ask: 'Update our new-client welcome email for the Saturday hours.',
+  files: ['Templates', 'Policies'], kind: 'Draft',
+  answer: 'Welcome email updated in your usual voice, with the new Saturday hours and your cancellation policy linked.',
+  source: 'Templates › Welcome email', status: 'Waiting for the practice manager’s sign-off',
 };
 const aiPolicy: BrainExample = {
   tool: 'ChatGPT', who: 'Manager',
@@ -26,15 +26,21 @@ const newJob: BrainExample = {
   source: 'Procedures › New job set-up', status: 'Same answer whichever AI asks',
 };
 
-export const homeExamples = [referral, aiPolicy, newJob];
+export const homeExamples = [welcome, aiPolicy, newJob];
+
+// Health folders: office side only. Patient records never live in the company brain.
+export const healthFiles = [
+  { name: 'Policies', n: 14 }, { name: 'Procedures', n: 28 }, { name: 'Templates', n: 19 },
+  { name: 'Rosters', n: 4 }, { name: 'Fee schedule', n: 1 }, { name: 'AI rules', n: 1 },
+];
 
 export const healthExamples: BrainExample[] = [
-  referral,
+  { ...welcome, ask: 'Update our new-patient welcome email for the Saturday clinic.' },
   {
     tool: 'ChatGPT', who: 'Receptionist',
     ask: 'Can I paste a patient’s notes into ChatGPT to tidy them up?',
     files: ['Policies', 'AI rules'], kind: 'Answer',
-    answer: 'No. Patient notes stay in your practice software. Rule 2 of your AI policy explains what to do instead.',
+    answer: 'No. Patient notes stay in your practice software, which the company brain never connects to. Rule 2 of your AI policy covers it.',
     source: 'AI rules › Rule 2', status: 'Cites your own policy',
   },
   {
@@ -55,11 +61,11 @@ export const tradesExamples: BrainExample[] = [
     source: 'Templates › RFI response', status: 'Waiting for the project manager’s sign-off',
   },
   {
-    tool: 'ChatGPT', who: 'Office manager',
-    ask: 'What’s our after-hours call-out rate?',
-    files: ['Price lists'], kind: 'Answer',
-    answer: 'The after-hours call-out rate and minimum charge from your current price list, dated this year.',
-    source: 'Price lists › Service rates', status: 'From the current price list',
+    tool: 'ChatGPT', who: 'Leading hand',
+    ask: 'Which SWMS do we use for work on a roof?',
+    files: ['Procedures', 'Policies'], kind: 'Answer',
+    answer: 'Your current working-at-heights SWMS, with the sign-on steps from your safety procedure.',
+    source: 'Procedures › SWMS register', status: 'Current version only',
   },
   newJob,
 ];

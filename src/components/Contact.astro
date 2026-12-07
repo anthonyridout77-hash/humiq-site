@@ -42,6 +42,7 @@ const { industry } = Astro.props;
         <p class="enq-err" role="alert" data-enq-err hidden>Please fill in the highlighted fields.</p>
         <div class="enq-acts">
           <button type="submit" class="btn" data-enq-submit>Next: pick a time</button>
+          <button type="button" class="skip-q" data-skip-q>Skip the questions and pick a time</button>
           <p class="caption enq-privacy">Your answers go only to Anthony, to prepare for the call. See our <a href="/privacy" class="textlink">privacy policy</a>.</p>
         </div>
       </form>
@@ -90,6 +91,8 @@ const { industry } = Astro.props;
     }
     done.focus();
   };
+
+  document.querySelector('[data-skip-q]')?.addEventListener('click', () => showCalendar(''));
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -178,6 +181,7 @@ const { industry } = Astro.props;
   .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .enq-err { margin-top: 18px; color: #b3261e; font-weight: 600; font-size: 16px; }
   .enq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+  .skip-q { font: inherit; font-size: 16px; font-weight: 650; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
   .enq-acts .btn { border: 0; cursor: pointer; font-family: inherit; }
   .enq-acts .btn:disabled { opacity: 0.7; cursor: wait; }
 

@@ -7,18 +7,19 @@
  * Reduced motion: first example shown complete, no cycling.
  */
 import { homeExamples, type BrainExample } from '../data/brainExamples';
-interface Props { examples?: BrainExample[] }
-const { examples = homeExamples } = Astro.props;
-const files = [
+type Folder = { name: string; n: number };
+interface Props { examples?: BrainExample[]; files?: Folder[] }
+const defaultFiles: Folder[] = [
   { name: 'Policies', n: 14 }, { name: 'Procedures', n: 32 }, { name: 'Templates', n: 21 },
   { name: 'Price lists', n: 3 }, { name: 'Past jobs', n: 240 }, { name: 'AI rules', n: 1 },
 ];
+const { examples = homeExamples, files = defaultFiles } = Astro.props;
 const first = examples[0];
 ---
 <figure class="hb" data-hb data-step="done" data-ex="0">
   <figcaption class="sr-only">
     How it works: a staff member asks Copilot, ChatGPT or Claude a question. The AI looks it up in your company brain,
-    kept in your own SharePoint or Google Drive, and answers with the source it used. Anything going to a client waits for sign-off.
+    kept in your own SharePoint or Google Drive, and answers with the source it used. Anything going to a client or patient waits for a person to sign it off.
   </figcaption>
 
   <div class="hb-bar">

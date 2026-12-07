@@ -26,6 +26,7 @@ interface Props {
   h1: string;
   sub: string;
   examples: BrainExample[];
+  files?: { name: string; n: number }[];
   jobsHeading: string;
   jobsLead: string;
   jobs: { t: string; b: string }[];
@@ -74,7 +75,7 @@ const schema = [
             <a href="#pricing" class="textlink">See the price</a>
           </div>
         </div>
-        <HeroBrain examples={p.examples} />
+        <HeroBrain examples={p.examples} files={p.files} />
       </div>
     </section>
 
@@ -116,7 +117,7 @@ const schema = [
         <ol class="sp-steps">
           {p.steps.map((s) => (
             <li>
-              <p class="sp-step">Step {s.step}, {s.time}</p>
+              <p class="sp-step">Step {s.step}, {s.time.toLowerCase()}</p>
               <h3 class="h3">{s.name}</h3>
               <p class="sp-price">{s.price}</p>
               <p class="caption">{s.note}</p>
