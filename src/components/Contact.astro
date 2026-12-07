@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { BOOKING_EMBED_URL, PHONE, EMAIL, ENQUIRY_ENDPOINT } from '../data/site';
 const expect = [
-  { t: 'Tell us a little', b: 'Four quick answers, so the call is about your business, not ours.' },
+  { t: 'Tell us a little', b: 'Three quick answers, so the call is about your business, not ours.' },
   { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
 ];
@@ -31,8 +31,8 @@ const industries = ['Medical or allied health practice', 'Trades or construction
           <label class="f f-wide"><span>Type of business</span>
             <select name="industry" required><option value="">Choose one</option>{industries.map((o) => <option>{o}</option>)}</select>
           </label>
-          <label class="f f-wide"><span>What would you most like AI to sort out in your business?</span>
-            <textarea name="help" rows="3" required placeholder="For example: answers live in people's heads, everyone uses a different AI, the same admin is done by hand."></textarea>
+          <label class="f f-wide"><span>What would you most like AI to sort out in your business? <em>(optional)</em></span>
+            <textarea name="help" rows="3" placeholder="For example: answers live in people's heads, everyone uses a different AI, the same admin is done by hand."></textarea>
           </label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </div>
