@@ -10,13 +10,13 @@ const systemItems = [
   'Your team trained to run it',
 ];
 ---
-<section id="services" class="bg-white">
-  <div class="wrap sec services">
+<section id="services" class="bg-white screen-2">
+  <div class="wrap services">
     <div class="svc-head">
-      <h2 class="h2 reveal">From ad hoc AI to one system your team uses.</h2>
-      <p class="lede reveal">Three steps. Each one pays for itself before you decide on the next.</p>
+      <h2 class="h2">From ad hoc AI to one system your team uses.</h2>
+      <p class="lede">Three steps. Each one pays for itself before you decide on the next.</p>
     </div>
-    <div class="media svc-media reveal" data-parallax>
+    <div class="media svc-media">
       <Image
         src={workshop}
         alt="A small team working through a process together at a whiteboard"
@@ -27,35 +27,36 @@ const systemItems = [
       />
     </div>
     <ol class="offers">
-      <li class="offer reveal">
+      <li class="offer">
         <span class="mono offer-meta">Step 1 · 2 weeks</span>
         <h3 class="h3">Time-Back Review</h3>
         <p class="mono offer-price">$6,500 <small>fixed</small></p>
         <p class="offer-body">We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave.</p>
       </li>
-      <li class="offer offer-feature reveal">
+      <li class="offer offer-feature">
         <span class="mono offer-meta">Step 2 · 4–6 weeks</span>
         <h3 class="h3">The humIQ system</h3>
         <p class="mono offer-price"><small>From</small> $9,500</p>
         <ul>{systemItems.map((i) => <li>{i}</li>)}</ul>
       </li>
-      <li class="offer reveal">
+      <li class="offer">
         <span class="mono offer-meta">Step 3 · monthly</span>
         <h3 class="h3">Your AI champion</h3>
         <p class="mono offer-price"><small>From</small> $1,500 <small>a month</small></p>
         <p class="offer-body">We measure the hours saved, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.</p>
       </li>
     </ol>
-    <p class="addons reveal">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. Prices ex GST.</p>
+    <p class="addons">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. Prices ex GST.</p>
   </div>
 </section>
 
 <style>
-  .services { display: flex; flex-direction: column; gap: 64px; }
+  .services { display: flex; flex-direction: column; gap: 48px; padding-top: 96px; padding-bottom: 96px; }
   .svc-head { display: flex; flex-direction: column; gap: 28px; }
   .svc-head .h2 { max-width: 980px; }
   .svc-head .lede { max-width: 560px; }
-  .svc-media { height: min(60vh, 560px); border-radius: 28px; }
+  .svc-media { height: min(30vh, 320px); border-radius: 28px; }
+  @media (max-width: 1199px) { .svc-media { display: none; } .services { gap: 40px; } }
   .svc-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
   .offers { padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
   @media (min-width: 1000px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .offer { padding: 40px 32px; } }
@@ -64,7 +65,7 @@ const systemItems = [
     display: flex; flex-direction: column; gap: 20px;
     transition: transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 320ms ease;
   }
-  .offer:hover { transform: translateY(-8px); box-shadow: 0 32px 60px -32px rgba(16, 42, 58, 0.5); }
+  .offer:hover { transform: translateY(-2px); box-shadow: 0 32px 60px -32px rgba(16, 42, 58, 0.5); }
   .offer-feature { background: var(--navy); color: var(--ivory); box-shadow: 0 40px 80px -40px rgba(16, 42, 58, 0.7); }
   .offer-feature::before {
     content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -83,6 +84,7 @@ const systemItems = [
   @media (max-width: 760px) {
     .offers { grid-template-columns: 1fr; }
     .offer { padding: 36px 28px; }
-    .svc-media { height: 260px; }
+    .svc-media { height: 220px; }
+    .services { padding-top: 72px; padding-bottom: 72px; }
   }
 </style>

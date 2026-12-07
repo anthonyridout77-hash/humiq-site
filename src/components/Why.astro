@@ -13,30 +13,30 @@ const withChampion = [
 ];
 const statement = "Most teams use ChatGPT or Copilot like a smarter search engine. Handy, but the quotes, paperwork and re-keying are still done by hand. The tools aren't the problem. Nobody owns making them work.";
 ---
-<section id="why">
+<section id="why" class="screen-2">
   <div class="wrap why">
-    <h2 class="why-h reveal">Everyone's using AI. <span class="dim">Few are getting hours back.</span></h2>
+    <h2 class="why-h">Everyone's using AI. <span class="dim">Few are getting hours back.</span></h2>
     <p class="statement" data-statement>
       {statement.split(' ').map((w) => <span class="sw">{w} </span>)}
     </p>
     <div class="compare">
-      <div class="panel panel-without reveal">
+      <div class="panel panel-without">
         <p class="panel-tag mono">Without a champion</p>
         <h3 class="sr-only">Without a champion</h3>
         <ul>{without.map((i) => <li>{i}</li>)}</ul>
       </div>
-      <div class="panel panel-with reveal">
+      <div class="panel panel-with">
         <p class="panel-tag mono">With humIQ as your champion</p>
         <h3 class="sr-only">With humIQ as your champion</h3>
         <ul>{withChampion.map((i) => <li>{i}</li>)}</ul>
       </div>
     </div>
-    <p class="kicker reveal">We do the work. <span>You get the benefits.</span></p>
+    <p class="kicker">We do the work. <span>You get the benefits.</span></p>
   </div>
 </section>
 
 <style>
-  .why { padding-top: 168px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 88px; }
+  .why { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 88px; }
   .why-h { font-family: var(--font-head); font-weight: 800; font-size: clamp(44px, 6.4vw, 96px); line-height: 1; letter-spacing: -0.04em; max-width: 1100px; text-wrap: balance; }
   .why-h .dim { color: var(--slate); }
   .statement { font-family: var(--font-head); font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.2; letter-spacing: -0.02em; max-width: 1120px; color: var(--navy); }
@@ -55,7 +55,7 @@ const statement = "Most teams use ChatGPT or Copilot like a smarter search engin
   .kicker { font-family: var(--font-head); font-weight: 800; font-size: clamp(32px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -0.03em; }
   .kicker span { color: var(--amber-deep); }
   @media (max-width: 760px) {
-    .why { padding-top: 96px; gap: 56px; }
+    .why { padding-top: 72px; padding-bottom: 72px; gap: 56px; }
     .compare { grid-template-columns: 1fr; }
     .panel { padding: 32px 28px; }
     .panel li { font-size: 18px; }

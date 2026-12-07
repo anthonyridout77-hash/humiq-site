@@ -5,7 +5,7 @@ import Rings from './Rings.astro';
 <section id="contact" class="bg-navy contact-band">
   <Rings class="contact-rings" id="glow2" />
   <div class="wrap contact">
-    <div class="contact-main reveal">
+    <div class="contact-main">
       <div class="contact-copy">
         <h2 class="contact-h">Where do your team's hours go?</h2>
         <p>Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing.</p>
@@ -19,16 +19,17 @@ import Rings from './Rings.astro';
       <div class="footer-brand">
         <Logo variant="dark" width={120} />
         <p class="tagline">Making business hum.</p>
+        <p class="legal">Brisbane, Queensland. ABN 18 101 938 670</p>
       </div>
-      <p class="legal">Brisbane, Queensland. ABN 18 101 938 670</p>
     </footer>
   </div>
 </section>
 
 <style>
-  .contact-band { position: relative; overflow: hidden; isolation: isolate; }
+  .contact-band { position: relative; overflow: hidden; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--nav); }
+  .contact-band > .wrap { flex: 1; width: 100%; justify-content: space-between; }
   .contact-band :global(.contact-rings) { position: absolute; z-index: -1; pointer-events: none; width: min(900px, 120vw); aspect-ratio: 1; left: -280px; bottom: -420px; }
-  .contact { padding-top: 168px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 80px; }
+  .contact { padding-top: 120px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 80px; }
   .contact-main { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-end; }
   .contact-copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
   .contact-h { font-family: var(--font-head); font-weight: 800; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }

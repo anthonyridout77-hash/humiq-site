@@ -29,6 +29,7 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --max: 1280px;
+  --nav: 94px;
   --pad-x: 48px;
 }
 
@@ -71,7 +72,7 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
   padding-left: var(--pad-x);
   padding-right: var(--pad-x);
 }
-.sec { padding-top: 160px; padding-bottom: 160px; }
+.sec { padding-top: 96px; padding-bottom: 96px; }
 
 .bg-navy { background: var(--navy); color: var(--ivory); }
 .bg-white { background: var(--white); }
@@ -119,13 +120,22 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 .btn-navy:hover { background: var(--navy-hover); color: var(--ivory); }
 
 .media { position: relative; overflow: hidden; }
-.media > img { will-change: transform; }
+.media img { transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.media:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .media:hover img { transform: none; } .btn:hover, .btn:active { transform: none; } }
+.btn:active { transform: translateY(1px) scale(0.98); }
 
-/* Scroll reveal: only hidden once JS has confirmed motion is allowed */
-.motion .reveal, .motion [data-hero-item], .motion [data-hours-label] { opacity: 0; }
+/* One section per screen: --h 1 or 2 screens under the nav */
+.screen-1 { min-height: 100svh; }
+.screen-2 { min-height: 100svh; }
+.screen-1, .screen-2 { display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav); }
+.screen-1 > .wrap, .screen-2 > .wrap { width: 100%; }
+@media (max-width: 860px) { :root { --nav: 76px; } }
+
+/* Hero entrance start state: only once JS has confirmed motion is allowed */
+.motion [data-hero-item] { opacity: 0; }
 .motion [data-hero-word] { visibility: hidden; }
 .motion.ready [data-hero-word] { visibility: visible; }
-.motion .reveal { transform: translateY(24px); }
 .motion [data-hours-bar] { transform: scaleX(1); }
 
 @media (max-width: 760px) {

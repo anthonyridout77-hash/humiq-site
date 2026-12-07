@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import anthony from '../assets/anthony-on-site.jpg';
 ---
-<section id="about" class="bg-white">
-  <div class="wrap sec about">
-    <div class="media about-media reveal" data-parallax>
+<section id="about" class="bg-white screen-2">
+  <div class="wrap about">
+    <div class="media about-media">
     <Image
       src={anthony}
       alt="Anthony Ridout on site in a hard hat and hi-vis"
@@ -14,7 +14,7 @@ import anthony from '../assets/anthony-on-site.jpg';
       loading="lazy"
     />
     </div>
-    <div class="about-copy reveal">
+    <div class="about-copy">
       <h2 class="about-h">Run by an operator, not an adviser.</h2>
       <p class="pull" aria-hidden="true">“I'd rather show you a working fix than a slide deck.”</p>
       <p>I'm Anthony Ridout, and I've spent my career running businesses, not advising them.</p>
@@ -29,7 +29,8 @@ import anthony from '../assets/anthony-on-site.jpg';
 </section>
 
 <style>
-  .about { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: start; }
+  .about { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: start; padding-top: 72px; padding-bottom: 72px; }
+  @media (max-width: 1099px) { .about { gap: 40px; padding-top: 48px; padding-bottom: 48px; } }
   @media (min-width: 1100px) { .about { grid-template-columns: 440px minmax(0, 1fr); gap: 80px; } .about-media { position: sticky; top: 112px; } }
   .about-media { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; border-radius: 28px; }
   .about-img { width: 100%; height: 100%; object-fit: cover; }
