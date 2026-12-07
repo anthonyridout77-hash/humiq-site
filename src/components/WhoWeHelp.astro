@@ -16,6 +16,11 @@ const health = [
   'An AI policy and safe tools for your staff',
   'Training your team to run it themselves',
 ];
+const patientData = [
+  'No patient details in public AI tools like ChatGPT. Your staff AI policy says so.',
+  'AI writes the templates. Your practice software fills in patient details and sends recalls, referrals and reminders, as it does now.',
+  'Every AI tool gets a privacy check first: where it stores data, and whether the vendor trains AI on it.',
+];
 ---
 <section id="who" class="sec" aria-labelledby="who-h">
   <div class="wrap grid who">
@@ -26,7 +31,10 @@ const health = [
       <p class="caption">GP, specialist, physio and allied health practices.</p>
       <figure class="sector-photo"><Image src={clinic} alt="Two clinic staff in scrubs at a practice front desk" widths={[480, 800, 1240]} sizes="(max-width: 860px) 100vw, 46vw" class="photo" loading="lazy" /></figure>
       <ul>{health.map((i) => <li>{i}</li>)}</ul>
-      <p class="caption note">Admin work only. We set it up so patient records stay out of general AI tools.</p>
+      <div class="pdata">
+        <h4 class="pdata-h">Patient data stays where it should.</h4>
+        <ul>{patientData.map((i) => <li>{i}</li>)}</ul>
+      </div>
     </article>
     <article class="sector">
       <h3 class="h3">Trades and construction</h3>
@@ -46,6 +54,9 @@ const health = [
   .sector-photo { aspect-ratio: 3 / 2; overflow: hidden; margin: 22px 0 8px; }
   .sector ul { list-style: none; }
   .sector li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
-  .sector .note { margin-top: 14px; }
+  .pdata { margin-top: 22px; padding: 18px 20px; background: var(--cool); }
+  .pdata-h { font-weight: 700; font-size: 17px; color: var(--ink); }
+  .pdata ul { margin-top: 6px; }
+  .pdata li { padding: 8px 0; font-size: 16px; border-bottom: 0; }
   @media (max-width: 860px) { .who > * { grid-column: 1 / -1 !important; } }
 </style>
