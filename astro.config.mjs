@@ -2,6 +2,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://humiq.com.au',
+  site: 'https://www.humiq.com.au',
   build: { inlineStylesheets: 'always' },
 });
