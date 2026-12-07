@@ -1,0 +1,42 @@
+---
+// The one idea of the site: personal AI, joined up into one company brain on the client's own systems, with rules around it.
+// Replaces the separate Why, company brain, process comparison, chaos-to-order and promises sections.
+import BrainNetwork from './BrainNetwork.astro';
+const rules = [
+  { title: 'On your own accounts.', body: "The company brain lives in your own SharePoint, on your own Microsoft 365. It's yours, whether or not you keep working with us." },
+  { title: 'One set of AI rules.', body: 'A written AI policy and staff training that cover every tool, including what must never go into AI.' },
+  { title: 'Your sign-off first.', body: "AI drafts, people decide. We build an approval step into anything that goes to a client, and nothing we build goes live until you sign it off." },
+];
+---
+<section id="how" class="sec sys-sec" aria-labelledby="sys-h">
+  <div class="wrap grid sys">
+    <div class="sys-head">
+      <h2 id="sys-h" class="h2">Everyone's using AI. Nobody has joined it up.</h2>
+      <p class="lead">Most teams use ChatGPT or Copilot the way people once kept spreadsheets: one person, one computer, their own version. It doesn't know your business, and nobody else benefits. We gather what your business knows into one company brain, then connect the AI tools you choose to it, so the whole team works from the same knowledge.</p>
+    </div>
+    <BrainNetwork />
+    <h3 class="sys-rules-h h3">With rules around it.</h3>
+    <ul class="rules">
+      {rules.map((r) => (
+        <li class="rule">
+          <h4 class="rule-t">{r.title}</h4>
+          <p class="body">{r.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sys { row-gap: clamp(32px, 5vh, 56px); }
+  .sys-head { grid-column: 1 / 10; display: flex; flex-direction: column; gap: 24px; }
+  .sys-head .lead { color: var(--body); max-width: 52ch; }
+  .sys-rules-h { grid-column: 1 / -1; margin-top: 8px; }
+  .rules { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); margin-top: -16px; }
+  .rule { border-top: 3px solid var(--amber); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .rule-t { font-size: 19px; font-weight: 750; color: var(--ink); }
+  @media (max-width: 860px) {
+    .sys-head { grid-column: 1 / -1; }
+    .rules { grid-template-columns: 1fr; margin-top: 0; }
+  }
+</style>

@@ -3,17 +3,17 @@ import { BOOK_HREF } from '../data/site';
 const rows = [
   { step: '1', name: 'Practice Pilot', who: 'For health practices', time: '14 days', price: '$1,950', note: 'fixed, half credited to step 2', body: 'One front-desk job measured, fixed and live within 14 days, with the hours it took before signed off by you.' },
   { step: '1', name: 'Time-Back Review', who: 'For trades and other businesses', time: '2 weeks', price: '$6,500', note: 'fixed, half credited to step 2', body: "We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is live before we leave." },
-  { step: '2', name: 'The humIQ system', who: 'Health package or trades build', time: '4–6 weeks', price: '$10,000', was: '$12,500', founding: true, note: 'health package. Trades build <s>$16,500</s> $13,200', compare: 'Typical AI consultancy: $40k to $50k', body: 'One company AI workspace with your knowledge loaded, tools for each role, an AI policy and staff rules, your top 2–3 jobs automated, your team trained, a runbook for every automation and a 30-day warranty.' },
+  { step: '2', name: 'The humIQ system', who: 'Health package or trades build', time: '4–6 weeks', price: '$12,500', note: 'health package. Trades build $16,500', body: 'One company AI workspace with your knowledge loaded, tools for each role, an AI policy and staff rules, your top 2–3 jobs automated, your team trained, a runbook for every automation and a 30-day warranty.' },
   { step: '3', name: 'Your AI champion', who: 'After the warranty', time: 'Monthly', price: '$1,500', note: 'to $4,000 a month, month to month', body: 'We measure the hours saved against the starting point, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.' },
 ];
 ---
 <section id="services" class="sec cool" aria-labelledby="services-h">
   <div class="wrap">
     <div class="grid svc-head">
-      <h2 id="services-h" class="h2">From ad hoc AI to one system your team uses.</h2>
+      <h2 id="services-h" class="h2">How it works, and what it costs.</h2>
       <p class="lead">Fixed fees, one step at a time. Start small, and half of what you pay for step 1 comes off step 2.</p>
     </div>
-    <p class="offer"><strong>Founding-client offer:</strong> the first 3 clients who sign up by 31 March 2027 get 20% off the humIQ system. Standard prices apply after that.</p>
+    <p class="offer"><strong>What most clients spend to get started:</strong> a health practice pays $13,475 for steps 1 and 2 together, and a trades business $19,750, after the credit. <strong>Founding clients</strong> (the first 3 to sign up for the system by 31 March 2027) pay $10,000 for the health package or $13,200 for a trades build.</p>
     <table class="rates">
       <caption class="sr-only">humIQ services, time and fees, excluding GST</caption>
       <thead><tr><th scope="col">Step</th><th scope="col">What you get</th><th scope="col">Time</th><th scope="col" class="num">Fee</th></tr></thead>
@@ -24,10 +24,8 @@ const rows = [
             <td class="desc">{r.body}</td>
             <td class="time">{r.time}</td>
             <td class="num">
-              {r.founding && <span class="tag">Founding-client price</span>}
-              <span class="price">{r.was && <s class="was"><span class="sr-only">Standard price </span>{r.was}</s>}{r.was && <span class="sr-only">, now </span>}{r.price}</span>
-              <span class="note" set:html={r.note} />
-              {r.compare && <span class="compare">{r.compare}</span>}
+              <span class="price">{r.price}</span>
+              <span class="note">{r.note}</span>
             </td>
           </tr>
         ))}
@@ -58,10 +56,6 @@ const rows = [
   .num { text-align: right !important; padding-right: 0 !important; white-space: nowrap; }
   .price { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.1; }
   .note { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
-  .note :global(s), .was { color: var(--muted); text-decoration-thickness: 2px; }
-  .was { font-size: 0.62em; font-weight: 600; margin-right: 10px; vertical-align: 0.15em; }
-  .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--navy); background: var(--amber); border-radius: 3px; padding: 3px 8px; margin-bottom: 8px; }
-  .compare { display: block; font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 18ch; margin-left: auto; white-space: normal; }
   .offer { margin-bottom: 28px; padding: 16px 20px; background: #fff; border-left: 4px solid var(--amber); font-size: 17px; color: var(--body); }
   .offer strong { color: var(--ink); }
   .addons { margin-top: 24px; }
