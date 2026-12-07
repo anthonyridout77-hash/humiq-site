@@ -1,126 +1,76 @@
 ---
-import Rings from './Rings.astro';
+import { Image } from 'astro:assets';
 import VideoLoop from './VideoLoop.astro';
-const videoInHero = (import.meta.env.PUBLIC_VIDEO_SPOT ?? 'hero') === 'hero';
-const ticks = ['0', '10', '20', '30', '38 hrs'];
-const words = 'Get hours back every week.'.split(' ');
+import onSite from '../assets/anthony-on-site.jpg';
 ---
-<section id="top" class:list={['bg-navy hero-band', { 'has-video': videoInHero }]}>
-  {videoInHero && (
-    <div class="hero-media">
-      <VideoLoop class="hero-video" decorative />
-    </div>
-  )}
-  <Rings class="rings" />
-
-  <div class="wrap hero">
-    <div class="hero-copy">
-      <h1 class="hero-h" aria-label="Get hours back every week.">
-        {words.map((w) => <span class="w" aria-hidden="true"><span class="wi" data-hero-word>{w}</span></span>)}
-      </h1>
-      <p class="hero-sub" data-hero-item>humIQ is the AI champion small businesses are missing. We build AI into the jobs your team does every day, so they get the hours back.</p>
-      <div class="hero-ctas" data-hero-item>
-        <a href="#contact" class="btn btn-amber btn-lg">Find where your hours <span class="nw">go <span class="arrow" aria-hidden="true">→</span></span></a>
-        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+<section id="top" class="hero">
+  <div class="hero-media">
+    <VideoLoop class="hero-video" decorative />
+  </div>
+  <p class="hero-cap caption">Filmed on a BridgeFab job in Brisbane.</p>
+  <div class="wrap hero-in">
+    <h1 class="display hero-h">Get hours back every week.</h1>
+    <div class="hero-side">
+      <p class="hero-sub">humIQ is the AI champion small businesses are missing. We build AI into the jobs your team does every day, so they get the hours back.</p>
+      <div class="hero-acts">
+        <a href="#contact" class="btn">Find where your hours go</a>
+        <a href="#how" class="textlink">See how it works</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Dealt moment: pinned scene, the hours shrink from 38 to about 6 as you scroll. -->
-<section id="proof" class="bg-navy proof" data-proof aria-label="Example: 38 hours down to about 6">
-  <div class="wrap">
-    <figure class="proof-inner">
-      <p class="proof-eyebrow mono">Tender and quoting admin · BridgeFab</p>
-      <div class="proof-figure" aria-hidden="true">
-        <span class="proof-num mono" data-proof-num>6</span>
-        <span class="proof-unit">
-          <span class="proof-from mono">from 38</span>
-          <span>hrs a week</span>
-        </span>
-      </div>
-      <p class="sr-only">38 hrs → about 6 hrs a week</p>
-      <div class="hours-track" aria-hidden="true">
-        <div class="hours-grid">{[1, 2, 3].map(() => <i />)}</div>
-        <div class="hours-bar" data-hours-bar></div>
-      </div>
-      <div class="hours-axis mono" aria-hidden="true">
-        {ticks.map((t) => <span>{t}</span>)}
-      </div>
-      <figcaption class="proof-cap">One example: tender and quoting admin at BridgeFab, the 50-person business I ran. The same approach works on any admin your team repeats.</figcaption>
+<section id="proof" class="sec proof" aria-labelledby="proof-h">
+  <div class="wrap grid proof-grid">
+    <figure class="proof-photo">
+      <Image src={onSite} alt="Anthony on a BridgeFab building site in a hard hat and hi-vis" widths={[400, 640, 768]} sizes="(max-width: 860px) 100vw, 36vw" class="photo" loading="lazy" />
     </figure>
+    <div class="proof-copy">
+      <h2 id="proof-h" class="h2">Tender and quoting admin at BridgeFab took 38 hours a week. Now it takes about 6.</h2>
+      <div class="bars" role="img" aria-label="Hours a week: 38 before, about 6 after">
+        <div class="bar-row"><span class="bar-label">Before</span><span class="bar bar-before" style="--w: 100%"></span><span class="bar-val">38 hrs</span></div>
+        <div class="bar-row"><span class="bar-label">After</span><span class="bar bar-after" style="--w: 15.8%"></span><span class="bar-val">6 hrs</span></div>
+      </div>
+      <p class="body">That was the 50-person business I ran. The same approach works on any admin your team repeats.</p>
+    </div>
   </div>
 </section>
 
 <style>
-  .hero-band { position: relative; overflow: hidden; isolation: isolate; }
-  .hero-band :global(.rings) {
-    position: absolute; z-index: -1; pointer-events: none;
-    width: min(1100px, 130vw); aspect-ratio: 1;
-    right: max(-300px, -20vw); top: -200px;
-  }
-  /* Background loop: kept dark so every line of hero text stays above WCAG AA. */
-  .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; overflow: hidden; color: #fff; background: #0c1d28; isolation: isolate; }
+  .hero-media { position: absolute; inset: 0; z-index: -1; }
   .hero-media :global(.hero-video) { position: absolute; inset: 0; }
+  /* Darker at the top (header) and bottom (text); the footage shows through the middle. */
   .hero-media::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(16, 42, 58, 0.9) 0%, rgba(16, 42, 58, 0.84) 55%, rgba(16, 42, 58, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(9, 22, 31, 0.62) 0%, rgba(9, 22, 31, 0.28) 32%, rgba(9, 22, 31, 0.5) 58%, rgba(9, 22, 31, 0.9) 100%);
   }
-  @media (max-width: 760px) { .hero-media::after { background: rgba(16, 42, 58, 0.86); } }
-  .hero-media :global(.vloop-btn) { z-index: 3; bottom: 24px; right: 24px; }
-  .has-video .hero { pointer-events: none; }
-  .has-video .hero-copy { pointer-events: auto; }
-  .hero {
-    min-height: 100svh;
-    padding-top: calc(var(--nav) + 48px); padding-bottom: 64px;
-    display: flex; flex-direction: column; justify-content: center; gap: 64px;
+  .hero-media :global(.vloop-btn) { z-index: 3; top: calc(var(--nav) + 16px); bottom: auto; right: var(--pad-x); }
+  .hero-cap { position: absolute; z-index: 1; left: var(--pad-x); top: calc(var(--nav) + 26px); color: rgba(255, 255, 255, 0.86); }
+  .hero-in {
+    position: absolute; left: 0; right: 0; bottom: clamp(40px, 8vh, 88px); margin: 0 auto;
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 4vw, 64px); align-items: end;
   }
-  .hero-copy { display: flex; flex-direction: column; gap: 32px; max-width: 1100px; }
-  .hero-h {
-    font-family: var(--font-head); font-weight: 600;
-    font-size: clamp(56px, 10.5vw, 148px); line-height: 0.98; letter-spacing: -0.025em;
-  }
-  .w { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; vertical-align: top; margin-right: 0.22em; }
-  .w:last-child { margin-right: 0; }
-  .wi { display: inline-block; }
-  .hero-sub { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.5; color: var(--on-navy); max-width: 680px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 8px; }
-  .nw { white-space: nowrap; }
-  .arrow { display: inline-block; transition: transform 200ms ease; margin-left: 4px; }
-  .btn:hover .arrow { transform: translateX(4px); }
+  .hero-h { max-width: 9.5ch; }
+  .hero-sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 40ch; }
+  .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }
+  .hero-acts .textlink { color: #fff; }
 
+  .proof-grid { align-items: center; row-gap: 40px; }
+  .proof-photo { grid-column: 1 / 5; aspect-ratio: 3 / 4; overflow: hidden; }
+  .proof-copy { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 36px; }
+  .proof-copy .h2 { font-size: clamp(32px, 3.9vw, 58px); max-width: 18ch; }
+  .bars { display: grid; gap: 14px; max-width: 640px; }
+  .bar-row { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 14px; font-size: 15px; color: var(--muted); }
+  .bar { display: block; height: 14px; width: var(--w); }
+  .bar-before { background: var(--rule); }
+  .bar-after { background: var(--amber); }
+  .bar-val { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
 
-  /* Proof scene */
-  .proof { min-height: 100svh; padding-top: var(--nav); display: flex; flex-direction: column; justify-content: center; border-top: 1px solid rgba(248, 245, 239, 0.12); }
-  .proof-inner { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 28px; }
-  .proof-eyebrow { font-size: 15px; color: var(--amber); letter-spacing: 0.02em; }
-  .proof-figure { display: flex; align-items: flex-end; gap: 24px 36px; flex-wrap: wrap; }
-  .proof-num {
-    font-family: var(--font-head); font-weight: 600;
-    font-size: clamp(150px, 26vw, 360px); line-height: 0.8; letter-spacing: -0.03em;
-    color: var(--amber); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right;
-    text-shadow: 0 0 80px rgba(230, 166, 47, 0.25);
-  }
-  .proof-unit { display: flex; flex-direction: column; gap: 6px; padding-bottom: 0.4em; font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; }
-  .proof-from { font-size: 0.5em; font-weight: 500; color: var(--on-navy-muted); letter-spacing: 0; }
-  .proof-cap { font-size: 18px; line-height: 1.6; color: var(--on-navy); max-width: 720px; }
-
-  .hours-track { position: relative; height: 72px; border-radius: 16px; background: rgba(248, 245, 239, 0.06); overflow: hidden; margin-top: 12px; }
-  .hours-grid { position: absolute; inset: 0; display: flex; justify-content: space-evenly; }
-  .hours-grid i { width: 1px; background: rgba(248, 245, 239, 0.08); }
-  /* End state by default (no JS / reduced motion); GSAP scrubs it from full width. */
-  .hours-bar {
-    position: absolute; inset: 0; border-radius: 16px;
-    background: linear-gradient(90deg, #E6A62F 0%, #F0B848 100%);
-    box-shadow: 0 0 40px rgba(230, 166, 47, 0.4);
-    transform-origin: left center; transform: scaleX(0.158);
-  }
-  .hours-axis { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; color: var(--on-navy-muted); }
-
-  @media (max-width: 760px) {
-    .hero { padding-top: calc(var(--nav) + 32px); gap: 48px; }
-    .hero-band :global(.rings) { top: -120px; right: -50vw; width: 140vw; }
-    .hero-ctas .btn { width: 100%; text-align: center; }
-    .hours-track { height: 52px; }
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; }
+    .hero-cap { display: none; }
+    .proof-photo { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+    .proof-copy { grid-column: 1 / -1; }
   }
 </style>

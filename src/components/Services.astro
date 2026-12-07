@@ -1,90 +1,55 @@
 ---
-import { Image } from 'astro:assets';
-import workshop from '../assets/team-workshop.jpg';
-const systemItems = [
-  'One shared company AI workspace',
-  'Your knowledge, pricing and processes loaded once',
-  'Ready-made tools for each role',
-  'AI policy and staff rules',
-  'Your top 2–3 jobs automated',
-  'Your team trained to run it',
+const rows = [
+  { name: 'Time-Back Review', time: '2 weeks', price: '$6,500', note: 'fixed', body: "We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave." },
+  { name: 'The humIQ system', time: '4–6 weeks', price: '$9,500', note: 'from', body: 'One shared company AI workspace. Your knowledge, pricing and processes loaded once. Ready-made tools for each role, an AI policy and staff rules, your top 2–3 jobs automated, and your team trained to run it.' },
+  { name: 'Your AI champion', time: 'Monthly', price: '$1,500', note: 'from, a month', body: 'We measure the hours saved, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.' },
 ];
 ---
-<section id="services" class="bg-white screen-2">
-  <div class="wrap services">
-    <div class="svc-head">
-      <h2 class="h2">From ad hoc AI to one system your team uses.</h2>
-      <p class="lede">Three steps. Each one pays for itself before you decide on the next.</p>
+<section id="services" class="sec cool" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="grid svc-head">
+      <h2 id="services-h" class="h2">From ad hoc AI to one system your team uses.</h2>
+      <p class="lead">Three steps. Each one pays for itself before you decide on the next.</p>
     </div>
-    <div class="media svc-media">
-      <Image
-        src={workshop}
-        alt="A small team working through a process together at a whiteboard"
-        widths={[640, 1024, 1344]}
-        sizes="(max-width: 1280px) 100vw, 1184px"
-        class="svc-img"
-        loading="lazy"
-      />
-    </div>
-    <ol class="offers">
-      <li class="offer">
-        <span class="mono offer-meta">Step 1 · 2 weeks</span>
-        <h3 class="h3">Time-Back Review</h3>
-        <p class="mono offer-price">$6,500 <small>fixed</small></p>
-        <p class="offer-body">We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave.</p>
-      </li>
-      <li class="offer offer-feature">
-        <span class="mono offer-meta">Step 2 · 4–6 weeks</span>
-        <h3 class="h3">The humIQ system</h3>
-        <p class="mono offer-price"><small>From</small> $9,500</p>
-        <ul>{systemItems.map((i) => <li>{i}</li>)}</ul>
-      </li>
-      <li class="offer">
-        <span class="mono offer-meta">Step 3 · monthly</span>
-        <h3 class="h3">Your AI champion</h3>
-        <p class="mono offer-price"><small>From</small> $1,500 <small>a month</small></p>
-        <p class="offer-body">We measure the hours saved, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.</p>
-      </li>
-    </ol>
-    <p class="addons">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. Prices ex GST.</p>
+    <table class="rates">
+      <caption class="sr-only">humIQ services, time and fees, excluding GST</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">What you get</th><th scope="col">Time</th><th scope="col" class="num">Fee</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" class="h3">{r.name}</th>
+            <td class="desc">{r.body}</td>
+            <td class="time">{r.time}</td>
+            <td class="num"><span class="price">{r.price}</span><span class="note">{r.note}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="caption addons">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. All prices exclude GST.</p>
   </div>
 </section>
 
 <style>
-  .services { display: flex; flex-direction: column; gap: 48px; padding-top: 96px; padding-bottom: 96px; }
-  .svc-head { display: flex; flex-direction: column; gap: 28px; }
-  .svc-head .h2 { max-width: 980px; }
-  .svc-head .lede { max-width: 560px; }
-  .svc-media { height: min(30vh, 320px); border-radius: 28px; }
-  @media (max-width: 1199px) { .svc-media { display: none; } .services { gap: 40px; } }
-  .svc-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-  .offers { padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
-  @media (min-width: 1000px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .offer { padding: 40px 32px; } }
-  .offer {
-    position: relative; background: var(--ivory); border-radius: 28px; padding: 48px 44px;
-    display: flex; flex-direction: column; gap: 20px;
-    transition: transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 320ms ease;
-  }
-  .offer:hover { transform: translateY(-2px); box-shadow: 0 32px 60px -32px rgba(16, 42, 58, 0.5); }
-  .offer-feature { background: var(--navy); color: var(--ivory); box-shadow: 0 40px 80px -40px rgba(16, 42, 58, 0.7); }
-  .offer-feature::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(120% 60% at 100% 0%, rgba(230, 166, 47, 0.22), transparent 60%);
-  }
-  .offer h3 { font-size: 30px; letter-spacing: -0.02em; }
-  .offer-meta { font-size: 15px; color: var(--amber-deep); }
-  .offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: clamp(36px, 3vw, 46px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--navy); padding: 8px 0 12px; border-bottom: 1px solid var(--rule-soft); }
-  .offer-price small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--slate); }
-  .offer-body { font-size: 18px; line-height: 1.6; color: var(--slate); }
-  .offer-feature .offer-meta, .offer-feature .offer-price { color: var(--amber); }
-  .offer-feature .offer-price { border-color: rgba(248, 245, 239, 0.14); }
-  .offer-feature .offer-price small { color: var(--on-navy); }
-  .offer-feature ul { padding-left: 20px; font-size: 17px; line-height: 1.85; color: var(--on-navy); }
-  .addons { font-size: 17px; line-height: 1.6; color: var(--slate); border-top: 1px solid var(--rule); padding-top: 28px; }
-  @media (max-width: 760px) {
-    .offers { grid-template-columns: 1fr; }
-    .offer { padding: 36px 28px; }
-    .svc-media { height: 220px; }
-    .services { padding-top: 72px; padding-bottom: 72px; }
+  .svc-head { row-gap: 28px; margin-bottom: clamp(48px, 7vh, 80px); }
+  .svc-head .h2 { grid-column: 1 / 9; }
+  .svc-head .lead { grid-column: 1 / 8; color: var(--body); }
+  .rates { width: 100%; border-collapse: collapse; }
+  .rates thead th { text-align: left; font-size: 15px; font-weight: 600; color: var(--muted); padding: 0 20px 14px 0; border-bottom: 2px solid var(--ink); }
+  .rates tbody th, .rates td { text-align: left; vertical-align: top; padding: 30px 20px 30px 0; border-bottom: 1px solid #c4ccd2; }
+  .rates tbody th { width: 26%; }
+  .desc { color: var(--body); max-width: 60ch; }
+  .time { white-space: nowrap; width: 12%; color: var(--body); }
+  .num { text-align: right !important; padding-right: 0 !important; white-space: nowrap; }
+  .price { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.1; }
+  .note { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .addons { margin-top: 24px; }
+  @media (max-width: 860px) {
+    .svc-head > * { grid-column: 1 / -1 !important; }
+    .rates thead { display: none; }
+    .rates tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; border-bottom: 1px solid #c4ccd2; padding: 24px 0; }
+    .rates tbody th, .rates td { border: 0; padding: 0; width: auto; }
+    .rates .desc { grid-column: 1 / -1; grid-row: 2; margin-top: 12px; }
+    .rates .time { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; color: var(--muted); }
+    .rates .num { grid-column: 2; grid-row: 1; }
   }
 </style>

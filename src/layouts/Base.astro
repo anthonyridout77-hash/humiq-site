@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import headFontUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import headFontUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -45,18 +45,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       founder: { '@type': 'Person', name: 'Anthony Ridout' },
       description,
     })} />
-    <script is:inline>
-      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        document.documentElement.classList.add('motion');
-      }
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
-    <script>
-      import { initMotion } from '../scripts/motion';
-      initMotion();
-    </script>
   </body>
 </html>

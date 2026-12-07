@@ -11,53 +11,35 @@ const withChampion = [
   'Hours back every week, measured',
   'Your people trained and confident to run it',
 ];
-const statement = "Most teams use ChatGPT or Copilot like a smarter search engine. Handy, but the quotes, paperwork and re-keying are still done by hand. The tools aren't the problem. Nobody owns making them work.";
+const statementText = "Most teams use ChatGPT or Copilot like a smarter search engine. Handy, but the quotes, paperwork and re-keying are still done by hand. The tools aren't the problem. Nobody owns making them work.";
 ---
-<section id="why" class="screen-2">
-  <div class="wrap why">
-    <h2 class="why-h">Everyone's using AI. <span class="dim">Few are getting hours back.</span></h2>
-    <p class="statement" data-statement>
-      {statement.split(' ').map((w) => <span class="sw">{w} </span>)}
-    </p>
-    <div class="compare">
-      <div class="panel panel-without">
-        <p class="panel-tag mono">Without a champion</p>
-        <h3 class="sr-only">Without a champion</h3>
-        <ul>{without.map((i) => <li>{i}</li>)}</ul>
-      </div>
-      <div class="panel panel-with">
-        <p class="panel-tag mono">With humIQ as your champion</p>
-        <h3 class="sr-only">With humIQ as your champion</h3>
-        <ul>{withChampion.map((i) => <li>{i}</li>)}</ul>
-      </div>
+<section id="why" class="sec navy" aria-labelledby="why-h">
+  <div class="wrap grid why">
+    <h2 id="why-h" class="h2 why-h">Everyone's using AI. Few are getting hours back.</h2>
+    <p class="lead why-lead">{statementText}</p>
+    <div class="col col-without">
+      <h3 class="h3">Without a champion</h3>
+      <ul>{without.map((i) => <li>{i}</li>)}</ul>
     </div>
-    <p class="kicker">We do the work. <span>You get the benefits.</span></p>
+    <div class="col col-with">
+      <h3 class="h3">With humIQ as your champion</h3>
+      <ul>{withChampion.map((i) => <li>{i}</li>)}</ul>
+    </div>
+    <p class="why-close h3">We do the work. You get the benefits.</p>
   </div>
 </section>
 
 <style>
-  .why { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 88px; }
-  .why-h { font-family: var(--font-head); font-weight: 600; font-size: clamp(44px, 6.4vw, 96px); line-height: 1; letter-spacing: -0.02em; max-width: 1100px; text-wrap: balance; }
-  .why-h .dim { color: var(--slate); }
-  .statement { font-family: var(--font-head); font-weight: 500; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.2; letter-spacing: -0.01em; max-width: 1120px; color: var(--navy); }
-  .motion .sw { color: #7d868f; }
-  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
-  .panel { border-radius: 28px; padding: 52px; display: flex; flex-direction: column; gap: 28px; }
-  .panel-tag { font-size: 15px; }
-  .panel ul { list-style: none; padding: 0; display: flex; flex-direction: column; }
-  .panel li { font-size: 21px; line-height: 1.4; padding: 18px 0; border-top: 1px solid; }
-  .panel-without { background: var(--white); }
-  .panel-without .panel-tag { color: var(--slate); }
-  .panel-without li { color: var(--slate); border-color: var(--rule-soft); }
-  .panel-with { background: var(--navy); color: var(--ivory); box-shadow: 0 40px 80px -40px rgba(16, 42, 58, 0.6); }
-  .panel-with .panel-tag { color: var(--amber); }
-  .panel-with li { border-color: rgba(248, 245, 239, 0.14); }
-  .kicker { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -0.02em; }
-  .kicker span { color: var(--amber-deep); }
-  @media (max-width: 760px) {
-    .why { padding-top: 72px; padding-bottom: 72px; gap: 56px; }
-    .compare { grid-template-columns: 1fr; }
-    .panel { padding: 32px 28px; }
-    .panel li { font-size: 18px; }
+  .why { row-gap: 56px; }
+  .why-h { grid-column: 1 / 10; }
+  .why-lead { grid-column: 1 / 9; color: var(--on-navy); }
+  .col { grid-column: span 6; border-top: 1px solid rgba(255, 255, 255, 0.28); padding-top: 24px; }
+  .col ul { list-style: none; margin-top: 18px; }
+  .col li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); color: var(--on-navy); }
+  .col-with { border-top: 3px solid var(--amber); }
+  .col-with li { color: #fff; }
+  .why-close { grid-column: 1 / -1; }
+  @media (max-width: 860px) {
+    .why > * { grid-column: 1 / -1 !important; }
   }
 </style>

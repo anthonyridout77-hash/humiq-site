@@ -2,47 +2,33 @@
 import { Image } from 'astro:assets';
 import anthony from '../assets/anthony-headshot.jpg';
 ---
-<section id="about" class="bg-white screen-2">
-  <div class="wrap about">
-    <div class="media about-media">
-    <Image
-      src={anthony}
-      alt="Anthony Ridout, founder of humIQ"
-      widths={[480, 960, 1280]}
-      sizes="(max-width: 760px) 100vw, 480px"
-      class="about-img"
-      loading="lazy"
-    />
-    </div>
+<section id="about" class="sec about-sec" aria-labelledby="about-h">
+  <div class="wrap grid about">
+    <figure class="about-photo">
+      <Image src={anthony} alt="Anthony Ridout, founder of humIQ" widths={[480, 960, 1280]} sizes="(max-width: 860px) 100vw, 40vw" class="photo" loading="lazy" />
+      <figcaption class="caption">Anthony Ridout, founder, Brisbane.</figcaption>
+    </figure>
     <div class="about-copy">
-      <h2 class="about-h">Run by an operator, not an adviser.</h2>
-      <p class="pull" aria-hidden="true">“I'd rather show you a working fix than a slide deck.”</p>
-      <p>I'm Anthony Ridout, and I've spent my career running businesses.</p>
-      <p>I grew Comet Foods into the state's largest processed-vegetable supplier and sold it. I ran operations at Capilano Honey. Then for 18 years I ran BridgeFab, growing it from 6 people to more than 50 before it was sold in 2025.</p>
-      <p>In every one of those jobs, the same thing held good people back: hours lost to quotes, paperwork, re-keying and chasing. Fixing that was most of my job. Now there are tools that fix it faster than ever, and I build them myself. I'm an engineer with an MBA, and I'd rather show you a working fix than a slide deck.</p>
-      <p>When you work with humIQ, you work with me. I'm based in Brisbane and I'll come and see how your business runs day to day.</p>
-      <div class="about-cta">
-        <a href="#contact" class="btn btn-navy">Book a 20-minute call with me</a>
-      </div>
+      <h2 id="about-h" class="h2">Run by an operator, not an adviser.</h2>
+      <p class="lead">I'm Anthony Ridout, and I've spent my career running businesses.</p>
+      <p class="body">I grew Comet Foods into the state's largest processed-vegetable supplier and sold it. I ran operations at Capilano Honey. Then for 18 years I ran BridgeFab, growing it from 6 people to more than 50 before it was sold in 2025.</p>
+      <p class="body">In every one of those jobs, the same thing held good people back: hours lost to quotes, paperwork, re-keying and chasing. Fixing that was most of my job. Now there are tools that fix it faster than ever, and I build them myself. I'm an engineer with an MBA, and I'd rather show you a working fix than a slide deck.</p>
+      <p class="body">When you work with humIQ, you work with me. I'm based in Brisbane and I'll come and see how your business runs day to day.</p>
+      <p><a href="#contact" class="btn btn-navy">Book a 20-minute call with me</a></p>
     </div>
   </div>
 </section>
 
 <style>
-  .about { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: start; padding-top: 72px; padding-bottom: 72px; }
-  @media (max-width: 1099px) { .about { gap: 40px; padding-top: 48px; padding-bottom: 48px; } }
-  @media (min-width: 1100px) { .about { grid-template-columns: 440px minmax(0, 1fr); gap: 80px; } .about-media { position: sticky; top: 112px; } }
-  .about-media { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; border-radius: 28px; }
-  .about-img { width: 100%; height: 100%; object-fit: cover; }
-  .about-copy { min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 20px; font-size: 19px; line-height: 1.7; color: var(--slate); }
-  .pull { font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); padding: 8px 0 12px 28px; border-left: 3px solid var(--amber); margin: 4px 0 12px; }
-  .about-h { margin-bottom: 8px; font-family: var(--font-head); font-weight: 600; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -0.02em; color: var(--navy); }
-  .about-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
-  .about-cta .btn { padding: 16px 26px; }
-  @media (max-width: 760px) {
-    .about { gap: 40px; }
-    
-    
-    
+  .about-sec { border-top: 1px solid var(--rule); }
+  .about { row-gap: 48px; align-items: start; }
+  .about-photo { grid-column: 1 / 6; position: sticky; top: calc(var(--nav) + 24px); }
+  .about-photo :global(.photo) { aspect-ratio: 4 / 5; }
+  .about-photo .caption { margin-top: 12px; }
+  .about-copy { grid-column: 7 / 13; display: flex; flex-direction: column; gap: 22px; }
+  .about-copy .h2 { margin-bottom: 18px; }
+  .about-copy .btn { margin-top: 14px; }
+  @media (max-width: 860px) {
+    .about-photo, .about-copy { grid-column: 1 / -1; position: static; }
   }
 </style>
