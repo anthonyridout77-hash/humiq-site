@@ -5,11 +5,11 @@
 type Desk = { id: string; role: string; before: string; after: string; ask: string; know: string };
 const desks: Desk[] = [
   { id: 'a', role: 'Front desk', before: 'Copilot', after: 'Copilot', ask: 'What do we charge for a late cancel?', know: 'Answers from your fee policy' },
-  { id: 'b', role: 'Estimator', before: 'ChatGPT', after: 'Claude', ask: 'Pasting last year’s rates again…', know: 'Quotes from this year’s price list' },
+  { id: 'b', role: 'New starter', before: 'ChatGPT', after: 'Claude', ask: 'Which version of the procedure is current?', know: 'Answers from the current procedure' },
   { id: 'c', role: 'Manager', before: 'Claude', after: 'Claude', ask: 'Write a policy from scratch', know: 'Drafts in your house style' },
   { id: 'd', role: 'Admin', before: 'Copilot', after: 'ChatGPT', ask: 'Which template is current?', know: 'Uses the current template' },
 ];
-const files = ['Prices', 'Processes', 'Past jobs', 'Templates', 'AI rules'];
+const files = ['Policies', 'Procedures', 'Templates', 'Know-how', 'AI rules'];
 ---
 <figure class="bn" data-bn aria-labelledby="bn-cap">
   <div class="bn-pin" data-bn-pin>

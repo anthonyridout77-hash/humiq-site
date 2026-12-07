@@ -2,19 +2,11 @@
 import Logo from './Logo.astro';
 import { BOOKING_EMBED_URL, PHONE, EMAIL, ENQUIRY_ENDPOINT } from '../data/site';
 const expect = [
-  { t: 'Tell us about your business', b: 'A few quick questions, so the call is about your business, not ours.' },
+  { t: 'Tell us a little', b: 'Four quick answers, so the call is about your business, not ours.' },
   { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
 ];
 const industries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'Other'];
-const sizes = ['1 to 4 staff', '5 to 20 staff', '21 to 50 staff', 'More than 50 staff'];
-const budgets = ['Under $2,000', '$2,000 to $7,000', '$7,000 to $17,000', 'More than $17,000', 'Not sure yet'];
-const engagements = [
-  'Small: one quick fix to start',
-  'Medium: a full AI system',
-  'Large: system plus ongoing support',
-  'Not sure yet',
-];
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
   <div class="wrap grid contact sec">
@@ -35,23 +27,12 @@ const engagements = [
         <p class="enq-step">Step 1 of 2: about your business</p>
         <div class="enq-grid">
           <label class="f"><span>Your name</span><input name="name" autocomplete="name" required /></label>
-          <label class="f"><span>Business name</span><input name="business" autocomplete="organization" required /></label>
           <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label class="f"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
-          <label class="f"><span>Industry</span>
+          <label class="f f-wide"><span>Type of business</span>
             <select name="industry" required><option value="">Choose one</option>{industries.map((o) => <option>{o}</option>)}</select>
           </label>
-          <label class="f"><span>Business size</span>
-            <select name="size" required><option value="">Choose one</option>{sizes.map((o) => <option>{o}</option>)}</select>
-          </label>
-          <label class="f"><span>Budget for a first project</span>
-            <select name="budget" required><option value="">Choose one</option>{budgets.map((o) => <option>{o}</option>)}</select>
-          </label>
-          <label class="f"><span>What kind of help are you after?</span>
-            <select name="engagement" required><option value="">Choose one</option>{engagements.map((o) => <option>{o}</option>)}</select>
-          </label>
-          <label class="f f-wide"><span>Which job eats the most of your team's time?</span>
-            <textarea name="help" rows="4" required placeholder="For example: quotes take two days, referrals are typed up by hand, timesheets get re-keyed."></textarea>
+          <label class="f f-wide"><span>What would you most like AI to sort out in your business?</span>
+            <textarea name="help" rows="3" required placeholder="For example: answers live in people's heads, everyone uses a different AI, the same admin is done by hand."></textarea>
           </label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </div>
@@ -124,7 +105,7 @@ const engagements = [
     if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
     const payload = {
       ...data,
-      _subject: `New call request: ${data.business} (${data.industry}, ${data.size})`,
+      _subject: `New call request: ${data.name} (${data.industry})`,
       _template: 'table',
       _replyto: data.email,
     };
