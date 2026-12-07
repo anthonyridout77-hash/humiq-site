@@ -31,20 +31,18 @@ export function initMotion() {
       const n = { v: 38 };
       num.textContent = '38';
       const ptl = gsap.timeline({
-        scrollTrigger: { trigger: proof, start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 },
+        scrollTrigger: { trigger: proof, start: 'top top', end: '+=90%', pin: true, scrub: 0.6, anticipatePin: 1 },
       });
-      ptl.fromTo(proof.querySelectorAll('.proof-eyebrow, .proof-figure, .hours-track, .hours-axis'),
-        { opacity: 0.25, y: 40 }, { opacity: 1, y: 0, stagger: 0.04, duration: 0.25, ease: 'power2.out' }, 0);
-      ptl.fromTo(bar, { scaleX: 1 }, { scaleX: 0.158, duration: 1, ease: 'none' }, 0.2);
-      ptl.to(n, { v: 6, duration: 1, ease: 'none', onUpdate: () => { num.textContent = String(Math.round(n.v)); } }, 0.2);
-      ptl.fromTo(proof.querySelector('.proof-cap'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.05);
+      ptl.fromTo(bar, { scaleX: 1 }, { scaleX: 0.158, duration: 1, ease: 'none' }, 0.1);
+      ptl.to(n, { v: 6, duration: 1, ease: 'none', onUpdate: () => { num.textContent = String(Math.round(n.v)); } }, 0.1);
+      ptl.to({}, { duration: 0.15 });
     }
 
     // Statement lights up word by word as it scrolls through the viewport.
     const words = gsap.utils.toArray<HTMLElement>('[data-statement] .sw');
     if (words.length) {
-      gsap.fromTo(words, { opacity: 0.16 }, {
-        opacity: 1, stagger: 0.1, ease: 'none',
+      gsap.fromTo(words, { color: '#7d868f' }, {
+        color: '#102a3a', stagger: 0.1, ease: 'none',
         scrollTrigger: { trigger: '[data-statement]', start: 'top 80%', end: 'bottom 45%', scrub: true },
       });
     }
@@ -81,7 +79,7 @@ export function initMotion() {
     const reveals = gsap.utils.toArray<HTMLElement>('.reveal');
     gsap.set(reveals, { opacity: 0, y: 28 });
     ScrollTrigger.batch(reveals, {
-      start: 'top 88%',
+      start: 'top 94%',
       once: true,
       onEnter: (batch) =>
         gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, overwrite: true }),
@@ -114,7 +112,7 @@ export function initMotion() {
       document.documentElement.classList.remove('motion', 'ready');
       gsap.set(reveals, { clearProps: 'opacity,transform' });
       gsap.set('.step', { clearProps: '--line' });
-      gsap.set('[data-statement] .sw, [data-bleed-frame]', { clearProps: 'opacity,clipPath' });
+      gsap.set('[data-statement] .sw, [data-bleed-frame]', { clearProps: 'color,clipPath' });
     };
   });
 }

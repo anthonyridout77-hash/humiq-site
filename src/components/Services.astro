@@ -57,7 +57,8 @@ const systemItems = [
   .svc-head .lede { max-width: 560px; }
   .svc-media { height: min(60vh, 560px); border-radius: 28px; }
   .svc-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-  .offers { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch; }
+  .offers { padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
+  @media (min-width: 1000px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .offer { padding: 40px 32px; } }
   .offer {
     position: relative; background: var(--ivory); border-radius: 28px; padding: 48px 44px;
     display: flex; flex-direction: column; gap: 20px;
