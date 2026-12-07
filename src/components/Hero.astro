@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import VideoLoop from './VideoLoop.astro';
 import onSite from '../assets/anthony-on-site.jpg';
+import { BOOK_HREF } from '../data/site';
 ---
 <section id="top" class="hero">
   <div class="hero-media">
@@ -13,9 +14,10 @@ import onSite from '../assets/anthony-on-site.jpg';
     <div class="hero-side">
       <p class="hero-sub">humIQ is the AI champion small businesses are missing. We build AI into the jobs your team does every day, so they get the hours back.</p>
       <div class="hero-acts">
-        <a href="#contact" class="btn">Find where your hours go</a>
+        <a href={BOOK_HREF} class="btn" data-book>Book a free 20-minute call</a>
         <a href="#how" class="textlink">See how it works</a>
       </div>
+      <p class="hero-note">No sales pitch. Bring one job that eats your team's time and get a straight answer.</p>
     </div>
   </div>
 </section>
@@ -56,6 +58,7 @@ import onSite from '../assets/anthony-on-site.jpg';
   .hero-sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 40ch; }
   .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }
   .hero-acts .textlink { color: #fff; }
+  .hero-note { margin-top: 16px; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.82); max-width: 40ch; }
 
   .proof-grid { align-items: center; row-gap: 40px; }
   .proof-photo { grid-column: 1 / 5; aspect-ratio: 3 / 4; overflow: hidden; }

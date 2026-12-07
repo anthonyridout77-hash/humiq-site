@@ -1,4 +1,5 @@
 ---
+import { BOOK_HREF } from '../data/site';
 const rows = [
   { name: 'Time-Back Review', time: '2 weeks', price: '$6,500', note: 'fixed', body: "We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave." },
   { name: 'The humIQ system', time: '4–6 weeks', price: '$9,500', note: 'from', body: 'One shared company AI workspace. Your knowledge, pricing and processes loaded once. Ready-made tools for each role, an AI policy and staff rules, your top 2–3 jobs automated, and your team trained to run it.' },
@@ -26,6 +27,10 @@ const rows = [
       </tbody>
     </table>
     <p class="caption addons">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. All prices exclude GST.</p>
+    <div class="svc-cta">
+      <p class="h3">Not sure which step fits? Start with a free 20-minute call.</p>
+      <a href={BOOK_HREF} class="btn btn-navy" data-book>Book a free call</a>
+    </div>
   </div>
 </section>
 
@@ -43,6 +48,8 @@ const rows = [
   .price { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.1; }
   .note { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
   .addons { margin-top: 24px; }
+  .svc-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: clamp(40px, 6vh, 64px); padding-top: 32px; border-top: 2px solid var(--ink); }
+  .svc-cta .h3 { max-width: 30ch; }
   @media (max-width: 860px) {
     .svc-head > * { grid-column: 1 / -1 !important; }
     .rates thead { display: none; }

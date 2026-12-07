@@ -1,0 +1,41 @@
+---
+import { BOOK_HREF } from '../data/site';
+---
+<div class="sticky-book" data-sticky-book aria-hidden="true">
+  <a href={BOOK_HREF} class="btn" tabindex="-1" data-book>Book a free 20-minute call</a>
+</div>
+
+<script>
+  // Phone-only booking bar: shows once the hero is gone, hides again near the calendar and footer.
+  const bar = document.querySelector<HTMLElement>('[data-sticky-book]');
+  const link = bar?.querySelector('a');
+  const hero = document.querySelector('#top');
+  const contact = document.querySelector('#contact');
+  if (bar && link && hero && contact && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let nearBook = false;
+    const update = () => {
+      const show = pastHero && !nearBook;
+      bar.classList.toggle('is-on', show);
+      bar.setAttribute('aria-hidden', String(!show));
+      link.tabIndex = show ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { nearBook = e.isIntersecting; update(); }).observe(contact);
+  }
+</script>
+
+<style>
+  .sticky-book { display: none; }
+  @media (max-width: 860px) {
+    .sticky-book {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+      padding: 12px var(--pad-x) calc(12px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96); box-shadow: 0 -1px 0 var(--rule);
+      transform: translateY(110%); transition: transform 220ms ease; visibility: hidden;
+    }
+    .sticky-book.is-on { transform: none; visibility: visible; }
+    .sticky-book .btn { display: block; text-align: center; padding: 15px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sticky-book { transition: none; } }
+</style>
