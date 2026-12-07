@@ -1,5 +1,6 @@
 ---
 import VideoLoop from './VideoLoop.astro';
+import HeroBrain from './HeroBrain.astro';
 import { BOOK_HREF } from '../data/site';
 import heroPoster from '../assets/hero-clinic-poster.jpg';
 ---
@@ -17,19 +18,7 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
       </div>
       <p class="hero-note">No sales pitch. Bring one job that eats your team's time and get a straight answer.</p>
     </div>
-    <div class="hd" role="img" aria-label="Copilot, ChatGPT and Claude all connected to one company brain, kept in your own SharePoint or Google Drive">
-      <ul class="hd-tools" aria-hidden="true">
-        {['Copilot', 'ChatGPT', 'Claude'].map((t) => <li>{t}</li>)}
-      </ul>
-      <svg class="hd-lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 50 C 55 50 45 150 100 150" /><path d="M0 150 H 100" /><path d="M0 250 C 55 250 45 150 100 150" />
-      </svg>
-      <div class="hd-brain" aria-hidden="true">
-        <p class="hd-t">Company brain</p>
-        <ul class="hd-files">{['Policies', 'Procedures', 'Templates', 'Know-how', 'AI rules'].map((f) => <li>{f}</li>)}</ul>
-        <p class="hd-base">Your SharePoint or Google Drive</p>
-      </div>
-    </div>
+    <HeroBrain />
   </div>
 </section>
 
@@ -73,40 +62,6 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
   .hero-acts .textlink { color: #fff; }
   .hero-note { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--on-navy); max-width: 44ch; }
 
-  .hd { display: grid; grid-template-columns: auto minmax(40px, 1fr) minmax(0, 2.2fr); align-items: center; }
-  .hd-tools { list-style: none; display: grid; gap: 0; height: 100%; grid-template-rows: repeat(3, 1fr); align-items: center; }
-  .hd-tools li { font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; padding: 9px 14px; border-radius: 3px; text-align: center; }
-  .hd-lines { width: 100%; height: 100%; }
-  .hd-lines path { fill: none; stroke: var(--amber); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-  .hd-brain { background: var(--navy-2); border: 2px solid var(--amber); border-radius: 4px; padding: 22px 22px 0; overflow: hidden; }
-  .hd-t { font-size: clamp(20px, 1.8vw, 26px); font-weight: 760; color: #fff; }
-  .hd-files { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .hd-files li { font-size: 13px; font-weight: 650; color: #fff; background: rgba(255, 255, 255, 0.1); border-left: 2px solid var(--amber); padding: 4px 8px; }
-  .hd-base { margin: 20px -22px 0; padding: 10px 22px; background: var(--amber); color: var(--navy); font-size: 14px; font-weight: 750; }
-
-  /* Load animation: the three AI tools start scattered and on their own, then connect to the company brain.
-     The finished diagram is the default state, so reduced motion simply skips the animation. */
-  @media (prefers-reduced-motion: no-preference) {
-    .hd-tools li { animation: hd-gather 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-    .hd-tools li:nth-child(1) { --dx: -34px; --dy: -46px; --r: -7deg; animation-delay: 0.25s; }
-    .hd-tools li:nth-child(2) { --dx: -58px; --dy: 6px; --r: 5deg; animation-delay: 0.38s; }
-    .hd-tools li:nth-child(3) { --dx: -22px; --dy: 50px; --r: -4deg; animation-delay: 0.5s; }
-    .hd-lines { animation: hd-draw 0.6s ease-out 1.05s both; }
-    .hd-brain { animation: hd-wake 0.5s ease-out 1.35s both, hd-glow 4.5s ease-in-out 2.6s infinite; }
-    .hd-files li { animation: hd-pop 0.3s ease-out both; }
-    .hd-files li:nth-child(1) { animation-delay: 1.6s; }
-    .hd-files li:nth-child(2) { animation-delay: 1.68s; }
-    .hd-files li:nth-child(3) { animation-delay: 1.76s; }
-    .hd-files li:nth-child(4) { animation-delay: 1.84s; }
-    .hd-files li:nth-child(5) { animation-delay: 1.92s; }
-    .hd-lines path { animation: hd-flow 4.5s ease-in-out 2.6s infinite; }
-  }
-  @keyframes hd-gather { from { opacity: 0.35; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.94); } }
-  @keyframes hd-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes hd-wake { from { opacity: 0.35; border-color: rgba(230, 166, 47, 0.2); transform: scale(0.97); } }
-  @keyframes hd-pop { from { opacity: 0; transform: translateY(4px); } }
-  @keyframes hd-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(230, 166, 47, 0); } 50% { box-shadow: 0 0 0 8px rgba(230, 166, 47, 0.16); } }
-  @keyframes hd-flow { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.55; } }
 
   .proof-grid { align-items: center; row-gap: 40px; }
   .proof-photo { grid-column: 1 / 5; }
@@ -125,10 +80,6 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
   @media (max-width: 860px) {
     .hero { min-height: 0; padding: calc(var(--nav) + 32px) 0 56px; }
     .hero-in { grid-template-columns: 1fr; }
-    .hd { max-width: 460px; }
-    .hd-brain { padding: 16px 16px 0; }
-    .hd-base { margin: 16px -16px 0; padding: 10px 16px; }
-    .hd-t { font-size: 19px; }
     .proof-photo { grid-column: 1 / -1; }
     .proof-photo :global(.proof-video) { aspect-ratio: 4 / 3; }
     .proof-copy { grid-column: 1 / -1; }
