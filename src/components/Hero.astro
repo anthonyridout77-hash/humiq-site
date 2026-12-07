@@ -1,7 +1,7 @@
 ---
 import Rings from './Rings.astro';
 import VideoLoop from './VideoLoop.astro';
-const videoInHero = import.meta.env.PUBLIC_VIDEO_SPOT === 'hero';
+const videoInHero = (import.meta.env.PUBLIC_VIDEO_SPOT ?? 'hero') === 'hero';
 const ticks = ['0', '10', '20', '30', '38 hrs'];
 const words = 'Get hours back every week.'.split(' ');
 ---
