@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import steelMembers from '../assets/steel-members.jpg';
+import ChaosToOrder from './ChaosToOrder.astro';
 const steps = [
   { title: 'Start small', body: "A fixed-fee first step. Practices start with a 14-day Practice Pilot on one front-desk job. Other businesses start with a two-week Time-Back Review. Either way, we record the hours it takes today, and a fix is live before we finish." },
   { title: 'Build the system', body: "One company AI workspace with your knowledge loaded, tools for each role, an AI policy and your top 2–3 jobs automated. On the tools you already own, and nothing goes live until you sign it off." },
@@ -13,9 +12,7 @@ const steps = [
     <h2 id="how-h" class="h2">We build it into your business.</h2>
     <p class="lead">Plenty of people talk about AI. A champion makes it work in your business, and stays to keep it working.</p>
   </div>
-  <figure class="how-photo">
-    <Image src={steelMembers} alt="Steel members laid out on a workshop floor" widths={[640, 1024]} sizes="100vw" class="photo" loading="lazy" />
-  </figure>
+  <ChaosToOrder />
   <div class="wrap">
     <ol class="steps">
       {steps.map((s, i) => (
