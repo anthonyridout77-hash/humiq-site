@@ -1,8 +1,12 @@
 ---
 import VideoLoop from './VideoLoop.astro';
 import { BOOK_HREF } from '../data/site';
+import heroPoster from '../assets/hero-clinic-poster.jpg';
 ---
 <section id="top" class="hero navy">
+  <div class="hero-bg">
+    <VideoLoop class="hero-video" decorative src="/video/hero-clinic.mp4" posterImg={heroPoster} eager />
+  </div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 class="display hero-h">Turn what your business knows into AI your whole team can use.</h1>
@@ -49,8 +53,19 @@ import { BOOK_HREF } from '../data/site';
 </section>
 
 <style>
-  .hero { min-height: min(100svh, 980px); display: flex; align-items: center; padding: calc(var(--nav) + 48px) 0 72px; }
-  .hero-in { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 980px); display: flex; align-items: center; padding: calc(var(--nav) + 48px) 0 72px; }
+  /* Stand-in stock clip (Pexels 6997941) until our own practice footage exists. Kept dark so it reads as mood, not content. */
+  .hero-bg { position: absolute; inset: 0; z-index: -1; }
+  .hero-bg :global(.hero-video) { position: absolute; inset: 0; }
+  .hero-bg :global(.hero-video video) { filter: grayscale(0.35) contrast(0.95); }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(16, 42, 58, 0.94) 0%, rgba(16, 42, 58, 0.86) 45%, rgba(16, 42, 58, 0.72) 100%),
+      linear-gradient(0deg, rgba(16, 42, 58, 0.6), rgba(16, 42, 58, 0) 40%);
+  }
+  .hero-bg :global(.vloop-btn) { z-index: 3; bottom: 20px; right: 20px; }
+  .hero-in { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
   .hero-copy { display: flex; flex-direction: column; }
   .hero-h { max-width: 15ch; font-size: clamp(40px, min(5.6vw, 9.5vh), 84px); line-height: 0.98; color: #fff; }
   .hero-sub { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 46ch; color: var(--on-navy); }

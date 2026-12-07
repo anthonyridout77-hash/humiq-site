@@ -6,12 +6,16 @@
  * - A visible pause/play button (loops over 5 s need one, WCAG 2.2.2).
  */
 import { getImage } from 'astro:assets';
-import posterSrc from '../assets/site-loop-poster.jpg';
+import type { ImageMetadata } from 'astro';
+import sitePoster from '../assets/site-loop-poster.jpg';
 
-interface Props { class?: string; label?: string; decorative?: boolean }
-const { class: cls = '', label = 'Steel frame going up on a building site', decorative = false } = Astro.props;
+interface Props { class?: string; label?: string; decorative?: boolean; src?: string; posterImg?: ImageMetadata; eager?: boolean }
+const {
+  class: cls = '', label = 'Steel frame going up on a building site', decorative = false,
+  src = '/video/site-loop.mp4', posterImg = sitePoster, eager = false,
+} = Astro.props;
 const noun = decorative ? 'background video' : 'video';
-const poster = await getImage({ src: posterSrc, width: 1280, format: 'webp', quality: 70 });
+const poster = await getImage({ src: posterImg, width: 1280, format: 'webp', quality: 70 });
 ---
 <div class:list={['vloop', cls]} data-vloop>
   <video
@@ -21,7 +25,8 @@ const poster = await getImage({ src: posterSrc, width: 1280, format: 'webp', qua
     playsinline
     preload="none"
     poster={poster.src}
-    data-src="/video/site-loop.mp4"
+    data-src={src}
+    fetchpriority={eager ? 'high' : undefined}
     aria-hidden="true"
     tabindex="-1"
   ></video>
