@@ -21,13 +21,14 @@ const expect = [
           <li><span class="expect-n">{i + 1}</span><strong>{e.t}</strong><span>{e.b}</span></li>
         ))}
       </ol>
-      <div class="cal" data-cal>
+      <div class="cal">
         <p class="cal-loading">Loading available times…</p>
         <iframe
           src={BOOKING_EMBED_URL}
           title="Book a 20-minute call with humIQ (Google Calendar)"
           loading="lazy"
           class="cal-frame"
+          onload="this.parentElement.classList.add('is-loaded')"
         ></iframe>
       </div>
       <p class="book-alt">
@@ -58,7 +59,8 @@ const expect = [
   .expect li > span:last-child { color: var(--on-navy); font-size: 16px; line-height: 1.5; }
 
   .cal { position: relative; background: #fff; border-radius: 4px; overflow: hidden; }
-  .cal-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 16px; }
+  .cal-loading { position: absolute; inset: 0 0 auto; padding: 48px 24px; text-align: center; color: var(--muted); font-size: 16px; }
+  .cal.is-loaded .cal-loading { visibility: hidden; }
   .cal-frame { position: relative; display: block; width: 100%; height: 1090px; border: 0; background: transparent; }
   .book-alt { margin-top: 20px; color: var(--on-navy); font-size: 16px; line-height: 1.7; }
   .book-alt .textlink { color: #fff; }
