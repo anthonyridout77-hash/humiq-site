@@ -21,19 +21,20 @@ const expect = [
           <li><span class="expect-n">{i + 1}</span><strong>{e.t}</strong><span>{e.b}</span></li>
         ))}
       </ol>
-      <div class="cal">
+      <button type="button" class="btn cal-toggle" aria-expanded="false" aria-controls="cal-panel" data-cal-toggle>
+        <span data-cal-label>Show available times</span>
+      </button>
+      <div id="cal-panel" class="cal" hidden data-cal>
         <p class="cal-loading">Loading available times…</p>
         <iframe
-          src={BOOKING_EMBED_URL}
+          data-src={BOOKING_EMBED_URL}
           title="Book a 20-minute call with humIQ (Google Calendar)"
-          loading="lazy"
           class="cal-frame"
-          onload="this.parentElement.classList.add('is-loaded')"
         ></iframe>
       </div>
       <p class="book-alt">
-        Calendar not showing? <a href={BOOKING_URL} target="_blank" rel="noopener" class="textlink">Open the booking page</a>.
-        Or <a href={PHONE.href} class="textlink">call {PHONE.label}</a> or <a href={`mailto:${EMAIL}`} class="textlink">email {EMAIL}</a>.
+        Or <a href={BOOKING_URL} target="_blank" rel="noopener" class="textlink">open the booking page in a new tab</a>,
+        <a href={PHONE.href} class="textlink">call {PHONE.label}</a> or <a href={`mailto:${EMAIL}`} class="textlink">email {EMAIL}</a>.
       </p>
     </div>
   </div>
@@ -43,6 +44,27 @@ const expect = [
     <p class="caption legal">Brisbane, Queensland. ABN 18 101 938 670</p>
   </footer>
 </section>
+
+<script>
+  // The calendar stays folded away until someone asks to book. Any "Book" link, or the toggle, opens it.
+  const panel = document.querySelector<HTMLElement>('[data-cal]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-cal-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-cal-label]');
+  const frame = panel?.querySelector<HTMLIFrameElement>('iframe');
+  const setOpen = (open: boolean) => {
+    if (!panel || !toggle || !frame) return;
+    if (open && !frame.src) {
+      frame.addEventListener('load', () => panel.classList.add('is-loaded'), { once: true });
+      frame.src = frame.dataset.src ?? '';
+    }
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Hide available times' : 'Show available times';
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('[data-book]').forEach((a) => a.addEventListener('click', () => setOpen(true)));
+  if (location.hash === '#book') setOpen(true);
+</script>
 
 <style>
   .contact { row-gap: 40px; align-items: end; }
@@ -58,7 +80,8 @@ const expect = [
   .expect strong { font-weight: 700; color: #fff; }
   .expect li > span:last-child { color: var(--on-navy); font-size: 16px; line-height: 1.5; }
 
-  .cal { position: relative; background: #fff; border-radius: 4px; overflow: hidden; }
+  .cal-toggle { cursor: pointer; border: 0; font-family: inherit; }
+  .cal { margin-top: 24px; position: relative; background: #fff; border-radius: 4px; overflow: hidden; }
   .cal-loading { position: absolute; inset: 0 0 auto; padding: 48px 24px; text-align: center; color: var(--muted); font-size: 16px; }
   .cal.is-loaded .cal-loading { visibility: hidden; }
   .cal-frame { position: relative; display: block; width: 100%; height: 1090px; border: 0; background: transparent; }
