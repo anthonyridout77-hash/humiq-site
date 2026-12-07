@@ -1,0 +1,178 @@
+---
+// Scroll scene: a messy desk of inboxes, spreadsheets, folders and AI chat tabs sorts itself into one tidy daily view.
+// The tidy view is the real CSS layout (what no-JS and reduced-motion visitors see); GSAP only animates *from* the mess.
+type Item = { kind: string; icon: string; mess: string; done: string; cx: number; cy: number; r: number; desk?: boolean };
+const groups: { title: string; items: Item[] }[] = [
+  {
+    title: 'Done for you',
+    items: [
+      { kind: 'mail', icon: '@', mess: 'Inbox: 247 unread', done: 'Inbox sorted. 6 need you', cx: 0.16, cy: 0.2, r: -8 },
+      { kind: 'xls', icon: 'XLS', mess: 'Quote_v7_FINAL(2).xlsx', done: 'Quote drafted from your price list', cx: 0.52, cy: 0.62, r: 6 },
+      { kind: 'note', icon: '!', mess: 'Chase Dave re invoice!!', done: 'Invoice reminders sent', cx: 0.84, cy: 0.18, r: 9 },
+      { kind: 'doc', icon: 'DOC', mess: 'Referral letters: 12 to type', done: 'Referral letters drafted', cx: 0.3, cy: 0.78, r: -4, desk: true },
+    ],
+  },
+  {
+    title: 'Ready for your OK',
+    items: [
+      { kind: 'chat', icon: 'AI', mess: 'ChatGPT: "can you rewrite this…"', done: 'Tender reply ready to sign off', cx: 0.62, cy: 0.12, r: -5 },
+      { kind: 'chat', icon: 'AI', mess: 'Copilot: New chat (3)', done: 'Variation notice ready to sign off', cx: 0.2, cy: 0.5, r: 7 },
+      { kind: 'pdf', icon: 'PDF', mess: 'Tender_docs_ALL_v3.pdf', done: 'Supplier quotes compared', cx: 0.78, cy: 0.5, r: -10 },
+      { kind: 'cal', icon: '31', mess: '3 meetings at 10:00', done: 'Week planned around jobs', cx: 0.46, cy: 0.36, r: 3, desk: true },
+    ],
+  },
+  {
+    title: 'Your business in one place',
+    items: [
+      { kind: 'folder', icon: '▤', mess: 'SharePoint › Shared › Old › Jobs 2023 › ???', done: 'Jobs and files in one folder', cx: 0.36, cy: 0.1, r: 4 },
+      { kind: 'chat', icon: 'AI', mess: 'Claude: chat 14 of 31', done: 'One company AI workspace', cx: 0.86, cy: 0.82, r: 8 },
+      { kind: 'xls', icon: 'XLS', mess: 'Timesheets_wk49 (re-keyed).xlsx', done: 'Timesheets synced, no re-keying', cx: 0.1, cy: 0.86, r: -7 },
+      { kind: 'note', icon: '?', mess: "Who's allowed to use AI?", done: 'AI policy signed by the team', cx: 0.66, cy: 0.88, r: -3, desk: true },
+    ],
+  },
+];
+---
+<figure class="c2o" data-c2o aria-labelledby="c2o-cap">
+  <div class="c2o-pin" data-c2o-pin>
+    <div class="wrap c2o-wrap">
+      <figcaption id="c2o-cap" class="c2o-cap">
+        <span class="cap cap-mess" aria-hidden="true" data-cap-mess>Before: ten tools, five logins, nobody in charge.</span>
+        <span class="cap cap-done" data-cap-done>After: one system your team runs, every day.</span>
+      </figcaption>
+      <div class="stage" data-stage>
+        <div class="board" data-board>
+          <p class="board-h" data-board-h><span>Monday, 8:00am</span><span class="board-sub">Your team's day, in one view</span></p>
+          <div class="cols">
+            {groups.map((g) => (
+              <section class="grp">
+                <h3 class="grp-h" data-grp-h>{g.title}</h3>
+                <ul>
+                  {g.items.map((it) => (
+                    <li class:list={['it', `k-${it.kind}`, { 'desk-only': it.desk }]} data-it data-cx={it.cx} data-cy={it.cy} data-r={it.r}>
+                      <span class="ic" aria-hidden="true">{it.icon}</span>
+                      <span class="lbl">
+                        <span class="lbl-mess" aria-hidden="true" data-mess>{it.mess}</span>
+                        <span class="lbl-done" data-done>{it.done}</span>
+                      </span>
+                      <span class="tick" aria-hidden="true" data-tick></span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>('[data-c2o]');
+  const stage = root?.querySelector<HTMLElement>('[data-stage]');
+  if (root && stage) {
+    const mm = gsap.matchMedia();
+    mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 861px)' }, (ctx) => {
+      const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
+      if (!motion) return;
+      root.classList.add('is-animated');
+      const items = gsap.utils.toArray<HTMLElement>('[data-it]', root).filter((el) => el.offsetParent !== null);
+      // Offset from each item's tidy spot to its messy spot, measured in the untransformed layout.
+      const off = (el: HTMLElement) => {
+        let x = 0, y = 0, n: HTMLElement | null = el;
+        while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
+        return {
+          x: Number(el.dataset.cx) * stage.clientWidth - (x + el.offsetWidth / 2),
+          y: Number(el.dataset.cy) * stage.clientHeight - (y + el.offsetHeight / 2),
+        };
+      };
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.inOut' },
+        // Wide screens pin the scene while it sorts itself; phones sort it as it scrolls past, with no pin.
+        scrollTrigger: wide
+          ? { trigger: root.querySelector('[data-c2o-pin]'), start: 'top top', end: '+=140%', pin: true, scrub: 0.6, invalidateOnRefresh: true }
+          : { trigger: stage, start: 'top 80%', end: 'top 15%', scrub: 0.6, invalidateOnRefresh: true },
+      });
+      tl.to({}, { duration: 0.15 }) // hold the mess for a moment
+        .from(items, {
+          x: (_i, el) => off(el).x,
+          y: (_i, el) => off(el).y,
+          rotation: (_i, el) => Number(el.dataset.r),
+          scale: wide ? 0.96 : 0.82,
+          duration: 1,
+          stagger: { each: 0.04, from: 'random' },
+        }, 0.15)
+        .to(root.querySelectorAll('[data-board]'), { '--board-a': 1, duration: 0.5 }, 0.7)
+        .to(root.querySelectorAll('[data-board-h], [data-grp-h]'), { opacity: 1, duration: 0.35, stagger: 0.05 }, 0.85)
+        .to(root.querySelectorAll('[data-done], [data-tick]'), { opacity: 1, duration: 0.3, stagger: 0.02 }, 0.75)
+        .to(root.querySelectorAll('[data-mess]'), { opacity: 0, duration: 0.3, stagger: 0.02 }, 0.75)
+        .to(root.querySelector('[data-cap-mess]'), { opacity: 0, duration: 0.2 }, 0.6)
+        .to(root.querySelector('[data-cap-done]'), { opacity: 1, duration: 0.2 }, 0.8)
+        .to({}, { duration: 0.2 });
+      return () => root.classList.remove('is-animated');
+    });
+  }
+</script>
+
+<style>
+  .c2o { margin: 0; background: var(--cool); overflow-x: clip; }
+  .c2o-pin { min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav) + 16px) 0 24px; }
+  .c2o-wrap { width: 100%; }
+  .c2o-cap { position: relative; display: grid; margin-bottom: 18px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 650; color: var(--ink); }
+  .cap { grid-area: 1 / 1; }
+  .cap-mess { opacity: 0; }
+  .is-animated .cap-mess { color: #b3261e; opacity: 1; }
+  /* Start state of the animation; the tidy end state is the default for everyone else. */
+  .is-animated .cap-done, .is-animated .board-h, .is-animated .grp-h, .is-animated .lbl-done, .is-animated .tick { opacity: 0; }
+  .is-animated .lbl-mess { opacity: 1; }
+  .is-animated .board { --board-a: 0; }
+
+  .stage { position: relative; height: min(68svh, 620px); min-height: 460px; }
+  .stage .board { height: auto; }
+  .board {
+    --board-a: 1;
+    position: relative; height: 100%; border-radius: 6px; padding: clamp(18px, 2.4vw, 32px);
+    background: rgb(255 255 255 / var(--board-a)); box-shadow: 0 1px 0 rgb(20 33 43 / calc(var(--board-a) * 0.12)), 0 12px 40px rgb(20 33 43 / calc(var(--board-a) * 0.08));
+  }
+  .board-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(20px, 2vw, 28px); font-weight: 740; letter-spacing: -0.02em; margin-bottom: clamp(14px, 2vh, 24px); }
+  .board-sub { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+  .grp-h { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--muted); text-transform: none; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .grp ul { list-style: none; display: grid; gap: 8px; }
+
+  .it {
+    position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+    background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 9px 10px; font-size: 15px; line-height: 1.3;
+    box-shadow: 0 2px 6px rgb(20 33 43 / 0.06); will-change: transform;
+  }
+  .ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: var(--navy-2); flex: none; }
+  .k-xls .ic { background: #1f6f43; }
+  .k-pdf .ic { background: #a4262c; }
+  .k-doc .ic { background: #2b579a; }
+  .k-mail .ic { background: #3a5a78; font-size: 15px; }
+  .k-chat .ic { background: #55636d; }
+  .k-cal .ic { background: #fff; color: var(--ink); border: 1px solid var(--rule); font-size: 12px; }
+  .k-folder .ic { background: #c7861a; font-size: 15px; }
+  .k-note .ic { background: var(--amber); color: var(--navy); font-size: 15px; }
+  .lbl { display: grid; min-width: 0; }
+  .lbl-mess, .lbl-done { grid-area: 1 / 1; }
+  .lbl-mess { opacity: 0; font-size: 14px; color: var(--body); overflow-wrap: anywhere; }
+  .lbl-done { color: var(--ink); font-weight: 600; }
+  .tick { width: 18px; height: 18px; border-radius: 50%; background: var(--amber); position: relative; flex: none; }
+  .tick::after { content: ""; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .k-note { background: #fff6dc; }
+
+  @media (max-width: 860px) {
+    .c2o-pin { min-height: 0; padding: 48px 0; }
+    .stage { height: auto; min-height: 0; }
+    .board { height: auto; }
+    .cols { grid-template-columns: 1fr; gap: 14px; }
+    .desk-only { display: none; }
+    .it { padding: 7px 9px; font-size: 14px; }
+    .ic { width: 26px; height: 26px; }
+  }
+</style>
