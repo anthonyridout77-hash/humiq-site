@@ -1,0 +1,201 @@
+---
+// Scroll scene: four people, four separate AI chats. Lines join each one to a shared company brain in SharePoint,
+// then two of the AI tools swap (ChatGPT to Claude, Copilot to ChatGPT) while every line stays connected.
+// The connected, swapped state is the real layout (no-JS and reduced-motion visitors see it); GSAP animates towards it.
+type Desk = { id: string; role: string; before: string; after: string; ask: string; know: string };
+const desks: Desk[] = [
+  { id: 'a', role: 'Front desk', before: 'Copilot', after: 'Copilot', ask: 'What do we charge for a late cancel?', know: 'Answers from your fee policy' },
+  { id: 'b', role: 'Estimator', before: 'ChatGPT', after: 'Claude', ask: 'Pasting last year’s rates again…', know: 'Quotes from this year’s price list' },
+  { id: 'c', role: 'Manager', before: 'Claude', after: 'Claude', ask: 'Write a policy from scratch', know: 'Drafts in your house style' },
+  { id: 'd', role: 'Admin', before: 'Copilot', after: 'ChatGPT', ask: 'Which template is current?', know: 'Uses the current template' },
+];
+const files = ['Prices', 'Processes', 'Past jobs', 'Templates', 'AI rules'];
+---
+<figure class="bn" data-bn aria-labelledby="bn-cap">
+  <div class="bn-pin" data-bn-pin>
+    <div class="wrap bn-wrap">
+      <figcaption id="bn-cap" class="bn-cap">
+        <span class="cap" aria-hidden="true" data-cap="0">Today: four people, four separate AIs. Nothing is shared.</span>
+        <span class="cap" aria-hidden="true" data-cap="1">With humIQ: every AI works from one company brain.</span>
+        <span class="cap cap-final" data-cap="2">Change AI tools any time. The company knowledge stays put.</span>
+      </figcaption>
+      <div class="bn-stage" data-bn-stage>
+        <svg class="bn-lines" aria-hidden="true" data-bn-svg>
+          {desks.map(() => (
+            <g class="ln">
+              <line class="ln-base" data-ln />
+              <line class="ln-pulse" data-pulse />
+            </g>
+          ))}
+        </svg>
+        <div class="brain-pos"><div class="brain" data-brain>
+          <p class="brain-h"><span class="brain-t">Company brain</span><span class="brain-s">In your own SharePoint</span></p>
+          <ul class="brain-files">
+            {files.map((f) => <li data-file>{f}</li>)}
+          </ul>
+        </div></div>
+        {desks.map((d) => (
+          <div class={`desk desk-${d.id}`} data-desk>
+            <p class="desk-top">
+              <span class="desk-role">{d.role}</span>
+              <span class="chip" data-chip>
+                <span class="chip-old" aria-hidden="true" data-chip-old>{d.before}</span>
+                <span class="chip-new" data-chip-new>{d.after}</span>
+              </span>
+            </p>
+            <p class="bubble">
+              <span class="bub-old" aria-hidden="true" data-bub-old>{d.ask}</span>
+              <span class="bub-new" data-bub-new><span class="ok" aria-hidden="true"></span>{d.know}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .bn { grid-column: 1 / -1; margin: 0; }
+  .bn-pin { min-height: 0; }
+  .bn-wrap { padding: 0; display: flex; flex-direction: column; gap: 20px; }
+  .bn-cap { display: grid; font-size: clamp(18px, 1.6vw, 22px); font-weight: 650; color: var(--ink); min-height: 2.6em; }
+  .cap { grid-area: 1 / 1; opacity: 0; }
+  .cap-final { opacity: 1; }
+
+  .bn-stage {
+    position: relative; aspect-ratio: 16 / 8; width: 100%;
+    background: var(--cool); border-radius: 4px; overflow: hidden;
+    --ax: 17%; --ay: 24%; --bx: 17%; --by: 76%; --cx: 83%; --cy: 24%; --dx: 83%; --dy: 76%;
+  }
+  .bn-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ln line { stroke-linecap: round; }
+  .ln-base { stroke: var(--navy); stroke-width: 2; }
+  .ln-pulse { stroke: var(--amber); stroke-width: 5; opacity: 0; }
+
+  .brain-pos { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(30%, 300px); }
+  .brain { background: var(--navy); color: #fff; padding: 20px 22px; border-radius: 4px;
+    box-shadow: 0 0 0 6px rgba(230, 166, 47, 0.28);
+  }
+  .brain-h { display: flex; flex-direction: column; gap: 2px; }
+  .brain-t { font-weight: 750; font-size: clamp(17px, 1.5vw, 22px); }
+  .brain-s { font-size: 14px; color: var(--on-navy); }
+  .brain-files { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .brain-files li { font-size: 13px; font-weight: 600; padding: 4px 8px; background: rgba(255, 255, 255, 0.1); border-left: 2px solid var(--amber); }
+
+  .desk {
+    position: absolute; transform: translate(-50%, -50%); width: min(29%, 320px);
+    background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px;
+    box-shadow: 0 10px 24px -16px rgba(16, 42, 58, 0.45);
+  }
+  .desk-a { left: var(--ax); top: var(--ay); } .desk-b { left: var(--bx); top: var(--by); }
+  .desk-c { left: var(--cx); top: var(--cy); } .desk-d { left: var(--dx); top: var(--dy); }
+  .desk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .desk-role { font-weight: 700; font-size: 16px; color: var(--ink); }
+  .chip { display: grid; overflow: hidden; font-size: 13px; font-weight: 700; color: var(--navy); background: rgba(230, 166, 47, 0.22); padding: 3px 8px; border-radius: 2px; }
+  .chip > span { grid-area: 1 / 1; }
+  .chip-old { opacity: 0; }
+  .bubble { display: grid; margin-top: 10px; font-size: 15px; line-height: 1.35; }
+  .bubble > span { grid-area: 1 / 1; }
+  .bub-old { opacity: 0; color: var(--muted); font-style: italic; }
+  .bub-new { color: var(--ink); display: flex; gap: 8px; align-items: baseline; }
+  .ok { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); transform: translateY(-1px); }
+
+  @media (max-width: 860px) {
+    .bn-stage { aspect-ratio: auto; height: 640px; }
+    .bn-stage { --ax: 26%; --ay: 13%; --cx: 74%; --cy: 13%; --bx: 26%; --by: 87%; --dx: 74%; --dy: 87%; }
+    .desk { width: 46%; padding: 10px 12px; }
+    .desk-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .desk-role { font-size: 14px; }
+    .bubble { font-size: 13px; }
+    .brain-pos { width: 78%; }
+    .brain { padding: 16px 18px; }
+  }
+
+  /* Start state, only when the scene animates. */
+  :global(.bn.is-animated) .cap { opacity: 0; }
+  :global(.bn.is-animated) .cap[data-cap="0"] { opacity: 1; }
+  :global(.bn.is-animated) .chip-old, :global(.bn.is-animated) .bub-old { opacity: 1; }
+  :global(.bn.is-animated) .chip-new, :global(.bn.is-animated) .bub-new { opacity: 0; }
+  :global(.bn.is-animated) .ln-base { stroke-dashoffset: var(--len, 2000); }
+  :global(.bn.is-animated) .brain { opacity: 0; transform: scale(0.9); }
+  :global(.bn.is-animated) .brain-files li { opacity: 0; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>('[data-bn]');
+  if (root) {
+    const q = (s: string) => root.querySelectorAll(s);
+    const stage = root.querySelector<HTMLElement>('[data-bn-stage]')!;
+    const svg = root.querySelector<SVGSVGElement>('[data-bn-svg]')!;
+    const deskEls = Array.from(root.querySelectorAll<HTMLElement>('[data-desk]'));
+    const brainEl = root.querySelector<HTMLElement>('.brain-pos')!;
+    const PULSE = 28;
+    // Draw each line from a desk's centre to the brain's centre, in stage pixels (layout boxes, ignoring transforms).
+    const centre = (el: HTMLElement) => ({ x: el.offsetLeft, y: el.offsetTop }); // both are positioned at their centre via translate(-50%,-50%)
+    const layout = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const c = centre(brainEl);
+      svg.querySelectorAll('g').forEach((g, i) => {
+        const d = centre(deskEls[i]);
+        const len = Math.hypot(c.x - d.x, c.y - d.y);
+        g.querySelectorAll('line').forEach((l) => {
+          l.setAttribute('x1', String(d.x)); l.setAttribute('y1', String(d.y));
+          l.setAttribute('x2', String(c.x)); l.setAttribute('y2', String(c.y));
+          l.style.setProperty('--len', String(len));
+        });
+        const base = g.querySelector<SVGLineElement>('[data-ln]')!, pulse = g.querySelector<SVGLineElement>('[data-pulse]')!;
+        base.style.strokeDasharray = `${len}`;
+        pulse.style.strokeDasharray = `${PULSE} ${len + PULSE}`;
+        pulse.style.strokeDashoffset = `${PULSE}`;
+      });
+    };
+    layout();
+    window.addEventListener('resize', layout);
+    ScrollTrigger.addEventListener('refreshInit', layout);
+    const len = (el: Element) => parseFloat((el as SVGElement).style.getPropertyValue('--len')) || 0;
+    const mm = gsap.matchMedia();
+    mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 861px)' }, (ctx) => {
+      const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
+      if (!motion) return;
+      root.classList.add('is-animated');
+      const desks = gsap.utils.toArray<HTMLElement>('[data-desk]', root);
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.inOut' },
+        scrollTrigger: wide
+          ? { trigger: root.querySelector('[data-bn-pin]'), start: 'top 12%', end: '+=150%', pin: true, scrub: 0.6, invalidateOnRefresh: true }
+          : { trigger: root.querySelector('[data-bn-stage]'), start: 'top 75%', end: 'bottom 40%', scrub: 0.6, invalidateOnRefresh: true },
+      });
+        // 1. Apart: each person has a private chat that starts from scratch.
+      tl.to({}, { duration: 0.2 }, 0)
+        // 2. Join up: the brain appears, lines draw in, files fill the brain, chats switch to company answers.
+        .to(q('[data-cap="0"]'), { opacity: 0, duration: 0.1 }, 0.25)
+        .to(q('[data-cap="1"]'), { opacity: 1, duration: 0.1 }, 0.32)
+        .to(q('[data-brain]'), { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.25)
+        .fromTo(q('[data-ln]'), { strokeDashoffset: (_i: number, el: Element) => len(el) }, { strokeDashoffset: 0, duration: 0.35, stagger: 0.05 }, 0.35)
+        .to(q('[data-file]'), { opacity: 1, duration: 0.15, stagger: 0.04 }, 0.45)
+        .to(q('[data-bub-old]'), { opacity: 0, duration: 0.15 }, 0.6)
+        .to(q('[data-bub-new]'), { opacity: 1, duration: 0.15 }, 0.66)
+        // 3. Swap tools: two chips change; the lines stay lit and a pulse runs down each one.
+        .to(q('[data-cap="1"]'), { opacity: 0, duration: 0.1 }, 0.85)
+        .to(q('[data-cap="2"]'), { opacity: 1, duration: 0.1 }, 0.92);
+      desks.forEach((d) => {
+        const o = d.querySelector('[data-chip-old]')!, n = d.querySelector('[data-chip-new]')!;
+        if (o.textContent === n.textContent) {
+          tl.set(o, { opacity: 0 }, 0.9).set(n, { opacity: 1 }, 0.9);
+        } else {
+          tl.to(o, { yPercent: -110, opacity: 0, duration: 0.15 }, 0.9).fromTo(n, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.15 }, 0.95);
+        }
+      });
+      tl.to(q('[data-pulse]'), { opacity: 1, duration: 0.02 }, 0.95)
+        .fromTo(q('[data-pulse]'), { strokeDashoffset: PULSE }, { strokeDashoffset: (_i: number, el: Element) => -len(el), duration: 0.3, ease: 'none', stagger: 0.03 }, 0.95)
+        .to(q('[data-pulse]'), { opacity: 0, duration: 0.05 }, 1.3)
+        .to({}, { duration: 0.15 });
+      return () => root.classList.remove('is-animated');
+    });
+  }
+</script>
