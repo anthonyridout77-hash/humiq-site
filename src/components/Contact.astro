@@ -1,17 +1,39 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_URL } from '../data/site';
+import { BOOKING_URL, BOOKING_EMBED_URL, PHONE, EMAIL } from '../data/site';
+const expect = [
+  { t: '20 minutes on Google Meet', b: 'Pick a time below. The Meet link comes with your confirmation email.' },
+  { t: 'Bring one annoying job', b: 'Quotes, referrals, re-keying, chasing. Whatever eats the most hours.' },
+  { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
+];
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
   <div class="wrap grid contact sec">
     <h2 id="contact-h" class="display contact-h">Where do your team's hours go?</h2>
     <div class="contact-side">
       <p class="lead">Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing.</p>
-      <div class="contact-acts">
-        <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn">Book a 20-minute call</a>
-        <a href="tel:+61407965960" class="textlink">Call 0407 965 960</a>
-        <a href="mailto:anthony@humiq.com.au" class="textlink">Email anthony@humiq.com.au</a>
+    </div>
+
+    <div id="book" class="book">
+      <h3 id="book-h" class="h3 book-h">Book a free 20-minute call with Anthony</h3>
+      <ol class="expect">
+        {expect.map((e, i) => (
+          <li><span class="expect-n">{i + 1}</span><strong>{e.t}</strong><span>{e.b}</span></li>
+        ))}
+      </ol>
+      <div class="cal" data-cal>
+        <p class="cal-loading">Loading available times…</p>
+        <iframe
+          src={BOOKING_EMBED_URL}
+          title="Book a 20-minute call with humIQ (Google Calendar)"
+          loading="lazy"
+          class="cal-frame"
+        ></iframe>
       </div>
+      <p class="book-alt">
+        Calendar not showing? <a href={BOOKING_URL} target="_blank" rel="noopener" class="textlink">Open the booking page</a>.
+        Or <a href={PHONE.href} class="textlink">call {PHONE.label}</a> or <a href={`mailto:${EMAIL}`} class="textlink">email {EMAIL}</a>.
+      </p>
     </div>
   </div>
   <footer class="wrap site-footer">
@@ -26,12 +48,30 @@ import { BOOKING_URL } from '../data/site';
   .contact-h { grid-column: 1 / 8; font-size: clamp(48px, 6.6vw, 104px); }
   .contact-side { grid-column: 8 / 13; display: flex; flex-direction: column; gap: 28px; }
   .contact-side .lead { color: var(--on-navy); }
-  .contact-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
-  .contact-acts .textlink { color: #fff; }
+
+  .book { grid-column: 1 / -1; margin-top: clamp(24px, 4vh, 48px); scroll-margin-top: calc(var(--nav) + 16px); }
+  .book-h { margin-bottom: 24px; }
+  .expect { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(20px, 3vw, 40px); margin-bottom: 32px; }
+  .expect li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; border-top: 3px solid var(--amber); padding-top: 16px; }
+  .expect-n { grid-row: span 2; font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; }
+  .expect strong { font-weight: 700; color: #fff; }
+  .expect li > span:last-child { color: var(--on-navy); font-size: 16px; line-height: 1.5; }
+
+  .cal { position: relative; background: #fff; border-radius: 4px; overflow: hidden; }
+  .cal-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 16px; }
+  .cal-frame { position: relative; display: block; width: 100%; height: 1090px; border: 0; background: transparent; }
+  .book-alt { margin-top: 20px; color: var(--on-navy); font-size: 16px; line-height: 1.7; }
+  .book-alt .textlink { color: #fff; }
+
   .site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 28px; padding-bottom: 36px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
   .site-footer .legal { margin-left: auto; }
   @media (max-width: 860px) {
     .contact > * { grid-column: 1 / -1 !important; }
+    .expect { grid-template-columns: 1fr; }
     .site-footer .legal { margin-left: 0; width: 100%; }
+  }
+  /* Google's booking view stacks month picker and times on narrow screens, so it needs more height. */
+  @media (max-width: 700px) {
+    .cal-frame { height: 1680px; }
   }
 </style>
