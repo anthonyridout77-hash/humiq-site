@@ -1,10 +1,19 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_URL, BOOKING_EMBED_URL, PHONE, EMAIL } from '../data/site';
+import { BOOKING_EMBED_URL, PHONE, EMAIL, ENQUIRY_ENDPOINT } from '../data/site';
 const expect = [
-  { t: '20 minutes on Google Meet', b: 'Pick a time below. The Meet link comes with your confirmation email.' },
-  { t: 'Bring one annoying job', b: 'Quotes, referrals, re-keying, chasing. Whatever eats the most hours.' },
+  { t: 'Tell us about your business', b: 'A few quick questions, so the call is about your business, not ours.' },
+  { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
+];
+const industries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'Other'];
+const sizes = ['1 to 4 staff', '5 to 20 staff', '21 to 50 staff', 'More than 50 staff'];
+const budgets = ['Under $2,000', '$2,000 to $7,000', '$7,000 to $17,000', 'More than $17,000', 'Not sure yet'];
+const engagements = [
+  'Small: one quick fix to start',
+  'Medium: a full AI system',
+  'Large: system plus ongoing support',
+  'Not sure yet',
 ];
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
@@ -21,20 +30,51 @@ const expect = [
           <li><span class="expect-n">{i + 1}</span><strong>{e.t}</strong><span>{e.b}</span></li>
         ))}
       </ol>
-      <button type="button" class="btn cal-toggle" aria-expanded="false" aria-controls="cal-panel" data-cal-toggle>
-        <span data-cal-label>Show available times</span>
-      </button>
+
+      <form class="enq" action={ENQUIRY_ENDPOINT} method="post" novalidate data-enq aria-labelledby="book-h">
+        <p class="enq-step">Step 1 of 2: about your business</p>
+        <div class="enq-grid">
+          <label class="f"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+          <label class="f"><span>Business name</span><input name="business" autocomplete="organization" required /></label>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="f"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="f"><span>Industry</span>
+            <select name="industry" required><option value="">Choose one</option>{industries.map((o) => <option>{o}</option>)}</select>
+          </label>
+          <label class="f"><span>Business size</span>
+            <select name="size" required><option value="">Choose one</option>{sizes.map((o) => <option>{o}</option>)}</select>
+          </label>
+          <label class="f"><span>Budget for a first project</span>
+            <select name="budget" required><option value="">Choose one</option>{budgets.map((o) => <option>{o}</option>)}</select>
+          </label>
+          <label class="f"><span>What kind of help are you after?</span>
+            <select name="engagement" required><option value="">Choose one</option>{engagements.map((o) => <option>{o}</option>)}</select>
+          </label>
+          <label class="f f-wide"><span>Which job eats the most of your team's time?</span>
+            <textarea name="help" rows="4" required placeholder="For example: quotes take two days, referrals are typed up by hand, timesheets get re-keyed."></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <p class="enq-err" role="alert" data-enq-err hidden>Please fill in the highlighted fields.</p>
+        <div class="enq-acts">
+          <button type="submit" class="btn" data-enq-submit>Next: pick a time</button>
+          <p class="caption enq-privacy">Your answers go only to Anthony, to prepare for the call.</p>
+        </div>
+      </form>
+
+      <div class="enq-done" hidden data-enq-done tabindex="-1">
+        <p class="enq-step">Step 2 of 2: pick a time</p>
+        <p class="h3" data-enq-thanks>Thanks. Now pick a time that suits you.</p>
+      </div>
       <div id="cal-panel" class="cal" hidden data-cal>
         <p class="cal-loading">Loading available times…</p>
-        <iframe
-          data-src={BOOKING_EMBED_URL}
-          title="Book a 20-minute call with humIQ (Google Calendar)"
-          class="cal-frame"
-        ></iframe>
+        <iframe data-src={BOOKING_EMBED_URL} title="Book a 20-minute call with humIQ (Google Calendar)" class="cal-frame"></iframe>
       </div>
+
       <p class="book-alt">
-        Or <a href={BOOKING_URL} target="_blank" rel="noopener" class="textlink">open the booking page in a new tab</a>,
-        <a href={PHONE.href} class="textlink">call {PHONE.label}</a> or <a href={`mailto:${EMAIL}`} class="textlink">email {EMAIL}</a>.
+        Rather talk now? <a href={PHONE.href} class="textlink">Call {PHONE.label}</a>, or email
+        <a href={`mailto:${EMAIL}`} class="textlink">{EMAIL}</a>
+        <button type="button" class="copy" data-copy={EMAIL}>Copy</button><span class="copied" role="status" data-copied></span>
       </p>
     </div>
   </div>
@@ -46,24 +86,76 @@ const expect = [
 </section>
 
 <script>
-  // The calendar stays folded away until someone asks to book. Any "Book" link, or the toggle, opens it.
+  const form = document.querySelector<HTMLFormElement>('[data-enq]');
+  const err = document.querySelector<HTMLElement>('[data-enq-err]');
+  const submit = document.querySelector<HTMLButtonElement>('[data-enq-submit]');
+  const done = document.querySelector<HTMLElement>('[data-enq-done]');
+  const thanks = document.querySelector<HTMLElement>('[data-enq-thanks]');
   const panel = document.querySelector<HTMLElement>('[data-cal]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-cal-toggle]');
-  const label = document.querySelector<HTMLElement>('[data-cal-label]');
   const frame = panel?.querySelector<HTMLIFrameElement>('iframe');
-  const setOpen = (open: boolean) => {
-    if (!panel || !toggle || !frame) return;
-    if (open && !frame.src) {
+
+  const showCalendar = (name: string) => {
+    if (!form || !done || !panel || !frame) return;
+    form.hidden = true;
+    done.hidden = false;
+    panel.hidden = false;
+    if (thanks && name) thanks.textContent = `Thanks, ${name.split(' ')[0]}. Now pick a time that suits you.`;
+    if (!frame.src) {
       frame.addEventListener('load', () => panel.classList.add('is-loaded'), { once: true });
       frame.src = frame.dataset.src ?? '';
     }
-    panel.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    if (label) label.textContent = open ? 'Hide available times' : 'Show available times';
+    done.focus();
   };
-  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  document.querySelectorAll('[data-book]').forEach((a) => a.addEventListener('click', () => setOpen(true)));
-  if (location.hash === '#book') setOpen(true);
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]'));
+    let firstBad: HTMLElement | null = null;
+    for (const f of fields) {
+      const ok = f.checkValidity() && f.value.trim() !== '';
+      f.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !firstBad) firstBad = f;
+    }
+    if (firstBad) { if (err) err.hidden = false; firstBad.focus(); return; }
+    if (err) err.hidden = true;
+
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    if (data._honey) { showCalendar(''); return; }
+    if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
+    const payload = {
+      ...data,
+      _subject: `New call request: ${data.business} (${data.industry}, ${data.size})`,
+      _template: 'table',
+      _replyto: data.email,
+    };
+    try {
+      await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+    } catch (_) {
+      // Never block a booking because the email step failed.
+    }
+    showCalendar(data.name || '');
+  });
+
+  // Clear a field's error as soon as it is filled in.
+  form?.addEventListener('input', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false');
+    if (err && !form.querySelector('[aria-invalid="true"]')) err.hidden = true;
+  });
+
+  // Book buttons land on the form and put the cursor in the first field.
+  document.querySelectorAll('[data-book]').forEach((a) => a.addEventListener('click', () => {
+    setTimeout(() => form?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }), 600);
+  }));
+
+  // Copy the email address, for people with no mail app set up.
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const copied = document.querySelector<HTMLElement>('[data-copied]');
+  copyBtn?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copyBtn.dataset.copy ?? ''); if (copied) copied.textContent = 'Copied'; }
+    catch (_) { if (copied) copied.textContent = 'Select the address to copy it'; }
+    setTimeout(() => { if (copied) copied.textContent = ''; }, 2500);
+  });
 </script>
 
 <style>
@@ -80,23 +172,47 @@ const expect = [
   .expect strong { font-weight: 700; color: #fff; }
   .expect li > span:last-child { color: var(--on-navy); font-size: 16px; line-height: 1.5; }
 
-  .cal-toggle { cursor: pointer; border: 0; font-family: inherit; }
-  .cal { margin-top: 24px; position: relative; background: #fff; border-radius: 4px; overflow: hidden; }
+  .enq, .enq-done { background: #fff; color: var(--ink); border-radius: 4px; padding: clamp(22px, 3vw, 40px); }
+  .enq[hidden], .enq-done[hidden] { display: none; }
+  .enq-done { padding-bottom: 8px; border-radius: 4px 4px 0 0; outline: none; }
+  .enq .caption { color: var(--muted); }
+  .enq-step { font-size: 15px; font-weight: 650; color: var(--muted); margin-bottom: 18px; }
+  .enq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(16px, 2vw, 28px); }
+  .f { display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .f em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .f-wide { grid-column: 1 / -1; }
+  .f input, .f select, .f textarea {
+    font: inherit; font-weight: 400; font-size: 17px; color: var(--ink); background: #fff;
+    border: 1px solid #8a969e; border-radius: 3px; padding: 12px 14px; min-height: 50px; width: 100%;
+  }
+  .f textarea { resize: vertical; line-height: 1.5; }
+  .f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; border-color: var(--navy); }
+  .f [aria-invalid="true"] { border: 2px solid #b3261e; }
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .enq-err { margin-top: 18px; color: #b3261e; font-weight: 600; font-size: 16px; }
+  .enq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+  .enq-acts .btn { border: 0; cursor: pointer; font-family: inherit; }
+  .enq-acts .btn:disabled { opacity: 0.7; cursor: wait; }
+
+  .cal { position: relative; background: #fff; border-radius: 0 0 4px 4px; overflow: hidden; }
   .cal-loading { position: absolute; inset: 0 0 auto; padding: 48px 24px; text-align: center; color: var(--muted); font-size: 16px; }
   .cal.is-loaded .cal-loading { visibility: hidden; }
   .cal-frame { position: relative; display: block; width: 100%; height: 1090px; border: 0; background: transparent; }
+
   .book-alt { margin-top: 20px; color: var(--on-navy); font-size: 16px; line-height: 1.7; }
   .book-alt .textlink { color: #fff; }
+  .copy { margin-left: 8px; font: inherit; font-size: 14px; font-weight: 650; color: var(--navy); background: var(--on-navy); border: 0; border-radius: 3px; padding: 3px 10px; cursor: pointer; }
+  .copy:hover { background: #fff; }
+  .copied { margin-left: 8px; color: var(--amber); font-weight: 600; }
 
   .site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 28px; padding-bottom: 36px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
   .site-footer .legal { margin-left: auto; }
   @media (max-width: 860px) {
     .contact > * { grid-column: 1 / -1 !important; }
     .expect { grid-template-columns: 1fr; }
+    .enq-grid { grid-template-columns: 1fr; }
     .site-footer .legal { margin-left: 0; width: 100%; }
   }
-  /* Google's booking view stacks month picker and times on narrow screens, so it needs more height. */
-  @media (max-width: 700px) {
-    .cal-frame { height: 1680px; }
-  }
+  @media (max-width: 700px) { .cal-frame { height: 1680px; } }
 </style>

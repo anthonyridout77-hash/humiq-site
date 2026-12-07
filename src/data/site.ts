@@ -6,3 +6,5 @@ export const BOOKING_EMBED_URL = `${BOOKING_URL}?gv=true`;
 export const BOOK_HREF = '#book';
 export const PHONE = { href: 'tel:+61407965960', label: '0407 965 960' };
 export const EMAIL = 'anthony@humiq.com.au';
+// Enquiry form: FormSubmit emails each submission to this address (no account; the first submission sends a one-off activation email).
+export const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/anthony@humiq.com.au';
