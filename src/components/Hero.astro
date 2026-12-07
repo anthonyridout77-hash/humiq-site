@@ -6,7 +6,7 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
 ---
 <section id="top" class="hero navy">
   <div class="hero-bg">
-    <VideoLoop class="hero-video" decorative src="/video/hero-clinic.mp4" posterImg={heroPoster} eager />
+    <VideoLoop class="hero-video" decorative src="/video/hero-loop.mp4" posterImg={heroPoster} eager />
   </div>
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -43,15 +43,21 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
 
 <style>
   .hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 980px); display: flex; align-items: center; padding: calc(var(--nav) + 48px) 0 72px; }
-  /* Stand-in stock clip (Pexels 6997941) until our own practice footage exists. Kept dark so it reads as mood, not content. */
+  /* 25 s loop: Pexels 6997941 clinic front desk (stand-in until own practice footage), then our own BridgeFab site footage. */
   .hero-bg { position: absolute; inset: 0; z-index: -1; }
   .hero-bg :global(.hero-video) { position: absolute; inset: 0; }
-  .hero-bg :global(.hero-video video) { filter: grayscale(0.35) contrast(0.95); }
+  .hero-bg :global(.hero-video video) { filter: saturate(0.85); }
+  /* Darker only behind the text (>= 0.62 navy keeps white text at WCAG AA even over a white wall); lighter elsewhere so the footage shows. */
   .hero-bg::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(16, 42, 58, 0.94) 0%, rgba(16, 42, 58, 0.86) 45%, rgba(16, 42, 58, 0.72) 100%),
-      linear-gradient(0deg, rgba(16, 42, 58, 0.6), rgba(16, 42, 58, 0) 40%);
+      linear-gradient(90deg, rgba(16, 42, 58, 0.8) 0%, rgba(16, 42, 58, 0.66) 40%, rgba(16, 42, 58, 0.62) 50%, rgba(16, 42, 58, 0.28) 64%, rgba(16, 42, 58, 0.2) 100%),
+      linear-gradient(0deg, rgba(16, 42, 58, 0.45), rgba(16, 42, 58, 0) 30%),
+      linear-gradient(180deg, rgba(16, 42, 58, 0.75) 0, rgba(16, 42, 58, 0.75) 70px, rgba(16, 42, 58, 0) 140px);
+  }
+  @media (max-width: 860px) {
+    /* Text runs full width on phones, so the even tint stays at the safe level. */
+    .hero-bg::after { background: linear-gradient(180deg, rgba(16, 42, 58, 0.66), rgba(16, 42, 58, 0.7)); }
   }
   .hero-bg :global(.vloop-btn) { z-index: 3; bottom: 20px; right: 20px; }
   .hero-in { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
