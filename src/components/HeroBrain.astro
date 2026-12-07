@@ -1,0 +1,270 @@
+---
+/**
+ * Hero graphic: the company brain at work.
+ * A staff member asks one of three AI tools a question, the tool looks it up in the
+ * company brain (highlighting the files it used), and a sourced answer or draft comes back.
+ * Cycles through three examples. Clicking a tool or pressing pause stops the cycle.
+ * Reduced motion: first example shown complete, no cycling.
+ */
+const examples = [
+  {
+    tool: 'Copilot',
+    who: 'Front desk',
+    ask: 'Draft a referral letter to Dr Patel for this patient.',
+    files: ['Templates', 'AI rules'],
+    kind: 'Draft',
+    answer: 'Letter drafted in your practice’s format. Patient details go in from your practice software, not the AI.',
+    source: 'Templates › Referral letter',
+    status: 'Waiting for the doctor’s sign-off',
+  },
+  {
+    tool: 'ChatGPT',
+    who: 'Manager',
+    ask: 'Can staff paste client emails into AI?',
+    files: ['Policies', 'AI rules'],
+    kind: 'Answer',
+    answer: 'Only with names and contact details removed first. Rule 4 of your AI policy covers it.',
+    source: 'AI rules › Rule 4',
+    status: 'Cites your own policy',
+  },
+  {
+    tool: 'Claude',
+    who: 'New starter',
+    ask: 'How do I set up a new job?',
+    files: ['Procedures', 'Past jobs'],
+    kind: 'Answer',
+    answer: 'The 6 steps from your “New job set-up” procedure, with the forms linked and notes from similar past jobs.',
+    source: 'Procedures › New job set-up',
+    status: 'Same answer whichever AI asks',
+  },
+];
+const files = [
+  { name: 'Policies', n: 14 }, { name: 'Procedures', n: 32 }, { name: 'Templates', n: 21 },
+  { name: 'Price lists', n: 3 }, { name: 'Past jobs', n: 240 }, { name: 'AI rules', n: 1 },
+];
+const first = examples[0];
+---
+<figure class="hb" data-hb data-step="done" data-ex="0">
+  <figcaption class="sr-only">
+    How it works: a staff member asks Copilot, ChatGPT or Claude a question. The AI looks it up in your company brain,
+    kept in your own SharePoint or Google Drive, and answers with the source it used. Anything going to a client waits for sign-off.
+  </figcaption>
+
+  <div class="hb-bar">
+    <div class="hb-tools" role="group" aria-label="Show an example from">
+      {examples.map((e, i) => (
+        <button type="button" class="hb-tool" data-hb-tool={i} aria-pressed={i === 0 ? 'true' : 'false'}>{e.tool}</button>
+      ))}
+    </div>
+    <button type="button" class="hb-pause" data-hb-pause aria-label="Pause examples" hidden>
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7z"/></svg>
+    </button>
+  </div>
+
+  <div class="hb-stage" aria-live="off">
+    <div class="hb-ask">
+      <p class="hb-who"><span data-hb-who>{first.who}</span> asks <span data-hb-toolname>{first.tool}</span></p>
+      <p class="hb-q"><span data-hb-q>{first.ask}</span><span class="hb-caret" aria-hidden="true"></span></p>
+    </div>
+
+    <div class="hb-link" aria-hidden="true"><span class="hb-dot"></span></div>
+
+    <div class="hb-brain">
+      <p class="hb-t"><span class="hb-tt"><svg class="hb-icon" viewBox="0 0 200 140" aria-hidden="true">
+          <path d="M100 18c-8-10-26-12-36-4-12-6-30 2-32 16-14 4-20 20-12 32-8 10-4 28 10 32 2 14 18 22 30 16 8 10 26 12 36 2 4-2 4-4 4-8V22c0-2 0-3 0-4z" />
+          <path d="M100 18c8-10 26-12 36-4 12-6 30 2 32 16 14 4 20 20 12 32 8 10 4 28-10 32-2 14-18 22-30 16-8 10-26 12-36 2-4-2-4-4-4-8V22c0-2 0-3 0-4z" />
+          <path d="M64 14c-2 10 4 18 14 20M30 94c6-6 8-14 6-22M136 14c2 10-4 18-14 20M170 94c-6-6-8-14-6-22" />
+        </svg>Company brain</span> <span class="hb-looking" aria-hidden="true">looking it up</span></p>
+      <ul class="hb-files">
+        {files.map((f) => (
+          <li data-file={f.name} class:list={{ on: first.files.includes(f.name) }}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5a1 1 0 0 1 1-1h3.6l1.4 1.6h6a1 1 0 0 1 1 1v7.4a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg>
+            <span class="hb-fn">{f.name}</span><span class="hb-n">{f.n}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="hb-base">Kept in your SharePoint or Google Drive</p>
+    </div>
+
+    <div class="hb-link hb-link-2" aria-hidden="true"><span class="hb-dot"></span></div>
+
+    <div class="hb-out">
+      <p class="hb-kind" data-hb-kind>{first.kind}</p>
+      <p class="hb-a" data-hb-a>{first.answer}</p>
+      <p class="hb-meta">
+        <span class="hb-src">Source: <span data-hb-src>{first.source}</span></span>
+        <span class="hb-status" data-hb-status>{first.status}</span>
+      </p>
+    </div>
+  </div>
+
+  <script type="application/json" data-hb-data set:html={JSON.stringify(examples)} />
+</figure>
+
+<style>
+  .hb { width: 100%; max-width: 500px; justify-self: end; }
+  .hb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .hb-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hb-tool {
+    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    color: #fff; background: rgba(16, 42, 58, 0.6); border: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding: 7px 13px; border-radius: 3px; transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .hb-tool:hover { border-color: #fff; }
+  .hb-tool[aria-pressed='true'] { background: #fff; color: var(--navy); border-color: #fff; }
+  .hb-tool:focus-visible, .hb-pause:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .hb-pause {
+    flex: none; width: 36px; height: 36px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(16, 42, 58, 0.6); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hb-pause[hidden] { display: none; }
+  .hb-pause svg { width: 14px; height: 14px; fill: currentColor; }
+  .hb-pause .i-play { display: none; }
+  .hb-pause[data-paused] .i-play { display: block; }
+  .hb-pause[data-paused] .i-pause { display: none; }
+
+  .hb-stage { display: flex; flex-direction: column; }
+
+  .hb-ask { align-self: flex-start; max-width: 92%; background: #fff; color: var(--navy); border-radius: 4px 4px 4px 0; padding: 12px 16px 14px; }
+  .hb-who { font-size: 12.5px; font-weight: 700; color: #4a5f6c; }
+  .hb-q { margin-top: 4px; font-size: 16.5px; font-weight: 650; line-height: 1.35; min-height: 1.35em; }
+  .hb-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--navy); opacity: 0; }
+
+  .hb-link { position: relative; height: 30px; margin-left: 32px; width: 2px; background: rgba(230, 166, 47, 0.45); }
+  .hb-dot { position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); opacity: 0; }
+
+  .hb-brain { position: relative; background: var(--navy-2); border: 2px solid var(--amber); border-radius: 4px; padding: 16px 18px 0; overflow: hidden; transition: box-shadow 300ms ease; }
+  .hb-tt { display: inline-flex; align-items: center; gap: 10px; }
+  .hb-icon { width: 34px; height: auto; flex: none; }
+  .hb-icon path { fill: none; stroke: var(--amber); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .hb-t { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 20px; font-weight: 760; color: #fff; }
+  .hb-looking { font-size: 12.5px; font-weight: 650; color: var(--amber); opacity: 0; transition: opacity 200ms ease; }
+  .hb-files { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+  .hb-files li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 650; color: #fff; background: rgba(255, 255, 255, 0.08);
+    padding: 7px 10px; border-radius: 2px; transition: background 250ms ease, color 250ms ease;
+  }
+  .hb-files svg { flex: none; width: 15px; height: 15px; fill: var(--amber); transition: fill 250ms ease; }
+  .hb-fn { flex: 1; }
+  .hb-n { font-size: 12px; font-weight: 600; color: var(--on-navy); font-variant-numeric: tabular-nums; }
+  .hb-files li.on { background: var(--amber); color: var(--navy); }
+  .hb-files li.on svg { fill: var(--navy); }
+  .hb-files li.on .hb-n { color: var(--navy); }
+  .hb-base { margin: 16px -18px 0; padding: 8px 18px; background: var(--amber); color: var(--navy); font-size: 13.5px; font-weight: 750; }
+
+  .hb-out { background: #f8f5ef; color: var(--navy); border-radius: 4px; padding: 14px 16px; border-left: 4px solid var(--amber); }
+  .hb-kind { font-size: 12.5px; font-weight: 750; color: #4a5f6c; }
+  .hb-a { margin-top: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .hb-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 10px; font-size: 12.5px; }
+  .hb-src { color: #4a5f6c; font-weight: 600; }
+  .hb-status { font-weight: 750; color: var(--navy); background: rgba(230, 166, 47, 0.28); padding: 3px 8px; border-radius: 2px; }
+
+  /* Step states, driven by data-step on the root (ask → look → answer → done). */
+  @media (prefers-reduced-motion: no-preference) {
+    .hb-ask, .hb-brain, .hb-out { transition: opacity 350ms ease, transform 350ms ease, box-shadow 300ms ease; }
+    .hb[data-step='ask'] .hb-caret { opacity: 1; animation: hb-blink 0.8s steps(1) infinite; }
+    .hb[data-step='ask'] .hb-files li.on, .hb[data-step='look'] .hb-files li.on:not(.lit) { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .hb[data-step='ask'] .hb-files li.on svg, .hb[data-step='look'] .hb-files li.on:not(.lit) svg { fill: var(--amber); }
+    .hb[data-step='ask'] .hb-files li.on .hb-n, .hb[data-step='look'] .hb-files li.on:not(.lit) .hb-n { color: var(--on-navy); }
+    .hb[data-step='ask'] .hb-out, .hb[data-step='look'] .hb-out { opacity: 0; transform: translateY(8px); }
+    .hb[data-step='look'] .hb-looking { opacity: 1; }
+    .hb[data-step='look'] .hb-brain { box-shadow: 0 0 0 8px rgba(230, 166, 47, 0.18); }
+    .hb[data-step='look'] .hb-link:not(.hb-link-2) .hb-dot { animation: hb-travel 0.6s ease-in both; }
+    .hb[data-step='answer'] .hb-link-2 .hb-dot { animation: hb-travel 0.6s ease-in both; }
+    .hb[data-step='answer'] .hb-out { transition-delay: 0.45s; }
+    .hb-fade .hb-ask, .hb-fade .hb-out { opacity: 0; transform: translateY(-6px); }
+  }
+  @keyframes hb-blink { 50% { opacity: 0; } }
+  @keyframes hb-travel { 0% { opacity: 1; top: 0; } 85% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 10px); } }
+
+  @media (max-width: 860px) {
+    .hb { justify-self: start; }
+    .hb-q { font-size: 15.5px; }
+    .hb-a { font-size: 14.5px; }
+  }
+</style>
+
+<script>
+  type Ex = { tool: string; who: string; ask: string; files: string[]; kind: string; answer: string; source: string; status: string };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-hb]').forEach((root) => {
+    const data: Ex[] = JSON.parse(root.querySelector('[data-hb-data]')!.textContent || '[]');
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const tools = [...root.querySelectorAll<HTMLButtonElement>('[data-hb-tool]')];
+    const pauseBtn = $('[data-hb-pause]') as HTMLButtonElement;
+    const fileEls = [...root.querySelectorAll<HTMLElement>('[data-file]')];
+
+    let idx = 0;
+    let stopped = false; // user picked an example or pressed pause
+    let visible = false;
+    let timers: number[] = [];
+    let running = false;
+
+    const clear = () => { timers.forEach(clearTimeout); timers = []; running = false; };
+    const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+
+    const fill = (i: number, typed: boolean) => {
+      const e = data[i];
+      idx = i;
+      root.dataset.ex = String(i);
+      tools.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+      $('[data-hb-who]').textContent = e.who;
+      $('[data-hb-toolname]').textContent = e.tool;
+      $('[data-hb-q]').textContent = typed ? '' : e.ask;
+      $('[data-hb-kind]').textContent = e.kind;
+      $('[data-hb-a]').textContent = e.answer;
+      $('[data-hb-src]').textContent = e.source;
+      $('[data-hb-status]').textContent = e.status;
+      fileEls.forEach((f) => { f.classList.toggle('on', e.files.includes(f.dataset.file!)); f.classList.remove('lit'); });
+    };
+
+    const play = (i: number) => {
+      clear();
+      running = true;
+      root.classList.add('hb-fade');
+      at(300, () => {
+        root.classList.remove('hb-fade');
+        fill(i, true);
+        root.dataset.step = 'ask';
+        const q = data[i].ask;
+        const qEl = $('[data-hb-q]');
+        for (let c = 1; c <= q.length; c++) at(c * 28, () => { qEl.textContent = q.slice(0, c); });
+        const t = q.length * 28 + 350;
+        at(t, () => { root.dataset.step = 'look'; });
+        fileEls.filter((f) => data[i].files.includes(f.dataset.file!)).forEach((f, k) => at(t + 650 + k * 220, () => f.classList.add('lit')));
+        at(t + 1500, () => { root.dataset.step = 'answer'; });
+        at(t + 2300, () => { root.dataset.step = 'done'; });
+        at(t + 6200, () => { if (!stopped && visible) play((i + 1) % data.length); else running = false; });
+      });
+    };
+
+    const sync = () => {
+      pauseBtn.hidden = reduce.matches;
+      pauseBtn.toggleAttribute('data-paused', stopped);
+      pauseBtn.setAttribute('aria-label', stopped ? 'Play examples' : 'Pause examples');
+      if (reduce.matches || stopped || !visible) {
+        if (running && (reduce.matches || stopped)) { clear(); fill(idx, false); root.dataset.step = 'done'; root.classList.remove('hb-fade'); }
+        return;
+      }
+      if (!running) play(idx);
+    };
+
+    tools.forEach((b, i) => b.addEventListener('click', () => {
+      stopped = true;
+      clear();
+      if (reduce.matches) { fill(i, false); root.dataset.step = 'done'; sync(); return; }
+      sync();
+      // Replay the chosen example once, then hold.
+      running = true;
+      root.classList.add('hb-fade');
+      play(i);
+    }));
+    pauseBtn.addEventListener('click', () => { stopped = !stopped; sync(); });
+    reduce.addEventListener?.('change', sync);
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(root);
+  });
+</script>
