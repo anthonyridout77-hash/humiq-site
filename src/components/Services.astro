@@ -1,16 +1,17 @@
 ---
 import { BOOK_HREF } from '../data/site';
 const rows = [
-  { name: 'Time-Back Review', time: '2 weeks', price: '$6,500', note: 'fixed', body: "We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is running before we leave." },
-  { name: 'The humIQ system', time: '4–6 weeks', price: '$9,500', note: 'from', body: 'One shared company AI workspace. Your knowledge, pricing and processes loaded once. Ready-made tools for each role, an AI policy and staff rules, your top 2–3 jobs automated, and your team trained to run it.' },
-  { name: 'Your AI champion', time: 'Monthly', price: '$1,500', note: 'from, a month', body: 'We measure the hours saved, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.' },
+  { step: '1', name: 'Practice Pilot', who: 'For health practices', time: '14 days', price: '$1,950', note: 'fixed, half credited to step 2', body: 'One front-desk job measured, fixed and live within 14 days, with the hours it took before signed off by you.' },
+  { step: '1', name: 'Time-Back Review', who: 'For trades and other businesses', time: '2 weeks', price: '$6,500', note: 'fixed, half credited to step 2', body: "We map where your team's hours go, cost each job and rank the fixes by payback. One quick win is live before we leave." },
+  { step: '2', name: 'The humIQ system', who: 'Health package or trades build', time: '4–6 weeks', price: '$12,500', note: 'health; $16,500 trades', body: 'One company AI workspace with your knowledge loaded, tools for each role, an AI policy and staff rules, your top 2–3 jobs automated, your team trained, a runbook for every automation and a 30-day warranty.' },
+  { step: '3', name: 'Your AI champion', who: 'After the warranty', time: 'Monthly', price: '$1,500', note: 'to $4,000 a month, month to month', body: 'We measure the hours saved against the starting point, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.' },
 ];
 ---
 <section id="services" class="sec cool" aria-labelledby="services-h">
   <div class="wrap">
     <div class="grid svc-head">
       <h2 id="services-h" class="h2">From ad hoc AI to one system your team uses.</h2>
-      <p class="lead">Three steps. Each one pays for itself before you decide on the next.</p>
+      <p class="lead">Fixed fees, one step at a time. Start small, and half of what you pay for step 1 comes off step 2.</p>
     </div>
     <table class="rates">
       <caption class="sr-only">humIQ services, time and fees, excluding GST</caption>
@@ -18,7 +19,7 @@ const rows = [
       <tbody>
         {rows.map((r) => (
           <tr>
-            <th scope="row" class="h3">{r.name}</th>
+            <th scope="row"><span class="step-tag">Step {r.step}</span><span class="h3">{r.name}</span><span class="who">{r.who}</span></th>
             <td class="desc">{r.body}</td>
             <td class="time">{r.time}</td>
             <td class="num"><span class="price">{r.price}</span><span class="note">{r.note}</span></td>
@@ -26,7 +27,7 @@ const rows = [
         ))}
       </tbody>
     </table>
-    <p class="caption addons">Also available: larger automation builds, AI phone answering and dashboards, quoted on top. All prices exclude GST.</p>
+    <p class="caption addons">Also available, quoted on top: larger automation builds, dashboards, and AI phone answering for trades. Your software licences are paid directly by you. All prices exclude GST.</p>
     <div class="svc-cta">
       <p class="h3">Not sure which step fits? Start with a free 20-minute call.</p>
       <a href={BOOK_HREF} class="btn btn-navy" data-book>Book a free call</a>
@@ -43,6 +44,10 @@ const rows = [
   .rates tbody th, .rates td { text-align: left; vertical-align: top; padding: 30px 20px 30px 0; border-bottom: 1px solid #c4ccd2; }
   .rates tbody th { width: 26%; }
   .desc { color: var(--body); max-width: 60ch; }
+  .rates tbody th > span { display: block; }
+  .step-tag { font-size: 14px; font-weight: 650; color: var(--muted); margin-bottom: 6px; }
+  .who { font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+  .note { max-width: 16ch; margin-left: auto; white-space: normal; }
   .time { white-space: nowrap; width: 12%; color: var(--body); }
   .num { text-align: right !important; padding-right: 0 !important; white-space: nowrap; }
   .price { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.1; }
