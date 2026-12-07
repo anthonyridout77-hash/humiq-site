@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { EMAIL, PHONE } from '../data/site';
+const updated = '7 December 2026';
+---
+<Base title="Privacy policy | humIQ" description="How humIQ collects, uses and protects your personal information.">
+  <header class="pv-head wrap">
+    <a href="/" aria-label="humIQ home"><Logo width={112} /></a>
+    <a href="/" class="textlink">Back to home</a>
+  </header>
+  <main id="main" class="wrap pv">
+    <h1 class="h2">Privacy policy</h1>
+    <p class="caption">Last updated {updated}</p>
+
+    <p class="body">humIQ (ABN 18 101 938 670) is a Brisbane business run by Anthony Ridout. This policy explains what personal information we collect, why we collect it and what we do with it. We handle it in line with the Australian Privacy Principles.</p>
+
+    <h2 class="h3">What we collect</h2>
+    <p class="body">When you fill in our enquiry form or book a call, we collect your name, business name, email, your phone number if you give it, and your answers about your business. When you email or call us, we keep what you send.</p>
+
+    <h2 class="h3">Why we collect it</h2>
+    <p class="body">We use it to prepare for and hold your call, to reply to you and, if we work together, to do the work. We don't sell your information or use it for anyone else's marketing.</p>
+
+    <h2 class="h3">Who helps us</h2>
+    <p class="body">We use a few services to run this site and our business:</p>
+    <ul class="body pv-list">
+      <li>FormSubmit, which emails your enquiry form answers to us</li>
+      <li>Google, for our email, calendar bookings and Google Meet calls</li>
+      <li>Vercel, which hosts this website and keeps standard server logs</li>
+    </ul>
+    <p class="body">These providers may store or process information outside Australia, including in the United States. We choose services with reasonable security and share only what they need.</p>
+
+    <h2 class="h3">When we work in your business</h2>
+    <p class="body">If we work on your systems, we use your information only to do the work you've asked for. We don't put your clients' or patients' personal information into public AI tools, and anything we build runs on your own accounts.</p>
+
+    <h2 class="h3">Automated decisions</h2>
+    <p class="body">We don't use software to make decisions about you.</p>
+
+    <h2 class="h3">Keeping it safe</h2>
+    <p class="body">We keep your information in password-protected accounts with two-step sign-in. We keep enquiries for up to two years unless we're working together, then delete them.</p>
+
+    <h2 class="h3">Seeing, correcting or deleting your information</h2>
+    <p class="body">You can ask to see, correct or delete the information we hold about you. Email <a class="textlink" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+    <h2 class="h3">Complaints</h2>
+    <p class="body">If you're unhappy with how we've handled your information, email us first and we'll reply within 30 days. If you're still unhappy, you can contact the Office of the Australian Information Commissioner at <a class="textlink" href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a> or on 1300 363 992.</p>
+
+    <h2 class="h3">Contact</h2>
+    <p class="body">Anthony Ridout, <a class="textlink" href={`mailto:${EMAIL}`}>{EMAIL}</a>, <a class="textlink" href={PHONE.href}>{PHONE.label}</a>. Brisbane, Queensland.</p>
+  </main>
+  <footer class="wrap pv-foot">
+    <p class="caption">humIQ. Brisbane, Queensland. ABN 18 101 938 670</p>
+  </footer>
+</Base>
+
+<style>
+  .pv-head { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .pv { max-width: calc(760px + 2 * var(--pad-x)); padding-top: clamp(48px, 8vh, 96px); padding-bottom: clamp(64px, 10vh, 120px); }
+  .pv h1 { margin-bottom: 12px; }
+  .pv h2 { margin: 40px 0 12px; }
+  .pv .body + .body, .pv .body + .pv-list, .pv-list + .body { margin-top: 12px; }
+  .pv > .caption + .body { margin-top: 32px; }
+  .pv-list { padding-left: 1.2em; }
+  .pv-list li { margin: 6px 0; }
+  .pv-foot { padding-top: 24px; padding-bottom: 36px; border-top: 1px solid var(--rule); }
+</style>
