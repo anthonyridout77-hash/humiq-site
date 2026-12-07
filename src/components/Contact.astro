@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { BOOKING_URL } from '../data/site';
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
   <div class="wrap grid contact sec">
@@ -7,8 +8,9 @@ import Logo from './Logo.astro';
     <div class="contact-side">
       <p class="lead">Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing.</p>
       <div class="contact-acts">
-        <a href="mailto:anthony@humiq.com.au" class="btn">Email anthony@humiq.com.au</a>
+        <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn">Book a 20-minute call</a>
         <a href="tel:+61407965960" class="textlink">Call 0407 965 960</a>
+        <a href="mailto:anthony@humiq.com.au" class="textlink">Email anthony@humiq.com.au</a>
       </div>
     </div>
   </div>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import anthony from '../assets/anthony-headshot.jpg';
+import { BOOKING_URL } from '../data/site';
 ---
 <section id="about" class="sec about-sec" aria-labelledby="about-h">
   <div class="wrap grid about">
@@ -14,7 +15,7 @@ import anthony from '../assets/anthony-headshot.jpg';
       <p class="body">I grew Comet Foods into the state's largest processed-vegetable supplier and sold it. I ran operations at Capilano Honey. Then for 18 years I ran BridgeFab, growing it from 6 people to more than 50 before it was sold in 2025.</p>
       <p class="body">In every one of those jobs, the same thing held good people back: hours lost to quotes, paperwork, re-keying and chasing. Fixing that was most of my job. Now there are tools that fix it faster than ever, and I build them myself. I'm an engineer with an MBA, and I'd rather show you a working fix than a slide deck.</p>
       <p class="body">When you work with humIQ, you work with me. I'm based in Brisbane and I'll come and see how your business runs day to day.</p>
-      <p><a href="#contact" class="btn btn-navy">Book a 20-minute call with me</a></p>
+      <p><a href={BOOKING_URL} target="_blank" rel="noopener" class="btn btn-navy">Book a 20-minute call with me</a></p>
     </div>
   </div>
 </section>
