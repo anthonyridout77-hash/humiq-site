@@ -7,6 +7,8 @@ const expect = [
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
 ];
 const industries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'Other'];
+interface Props { industry?: string }
+const { industry } = Astro.props;
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
   <div class="wrap grid contact sec">
@@ -29,11 +31,12 @@ const industries = ['Medical or allied health practice', 'Trades or construction
           <label class="f"><span>Your name</span><input name="name" autocomplete="name" required /></label>
           <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label class="f f-wide"><span>Type of business</span>
-            <select name="industry" required><option value="">Choose one</option>{industries.map((o) => <option>{o}</option>)}</select>
+            <select name="industry" required><option value="">Choose one</option>{industries.map((o) => <option selected={o === industry}>{o}</option>)}</select>
           </label>
           <label class="f f-wide"><span>What would you most like AI to sort out in your business? <em>(optional)</em></span>
             <textarea name="help" rows="3" placeholder="For example: answers live in people's heads, everyone uses a different AI, the same admin is done by hand."></textarea>
           </label>
+          <label class="f-check f-wide"><input type="checkbox" name="privacy_check" value="Yes" /><span>Include the free AI privacy check for the new 10 December rules</span></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </div>
         <p class="enq-err" role="alert" data-enq-err hidden>Please fill in the highlighted fields.</p>
@@ -62,7 +65,7 @@ const industries = ['Medical or allied health practice', 'Trades or construction
   <footer class="wrap site-footer">
     <Logo variant="dark" width={112} />
     <p class="caption">Making business hum.</p>
-    <p class="caption legal"><a href="/privacy" class="textlink">Privacy policy</a> <span aria-hidden="true">·</span> Brisbane, Queensland. ABN 18 101 938 670</p>
+    <p class="caption legal"><a href="/health" class="textlink">AI for health practices</a> <span aria-hidden="true">·</span> <a href="/trades" class="textlink">AI for trades</a> <span aria-hidden="true">·</span> <a href="/privacy" class="textlink">Privacy policy</a> <span aria-hidden="true">·</span> Brisbane, Queensland. ABN 18 101 938 670</p>
   </footer>
 </section>
 
@@ -105,7 +108,7 @@ const industries = ['Medical or allied health practice', 'Trades or construction
     if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
     const payload = {
       ...data,
-      _subject: `New call request: ${data.name} (${data.industry})`,
+      _subject: `New call request: ${data.name} (${data.industry})${data.privacy_check ? ' + privacy check' : ''}`,
       _template: 'table',
       _replyto: data.email,
     };
@@ -170,6 +173,8 @@ const industries = ['Medical or allied health practice', 'Trades or construction
   .f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
   .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; border-color: var(--navy); }
   .f [aria-invalid="true"] { border: 2px solid #b3261e; }
+  .f-check { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .f-check input { width: 22px; height: 22px; accent-color: var(--navy); flex: none; }
   .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .enq-err { margin-top: 18px; color: #b3261e; font-weight: 600; font-size: 16px; }
   .enq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }

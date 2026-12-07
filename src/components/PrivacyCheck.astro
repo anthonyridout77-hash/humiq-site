@@ -1,0 +1,46 @@
+---
+/**
+ * Free AI privacy check offer, tied to the booking form (ticks the form's checkbox).
+ * Rule: from 10 December 2026, APP 1.7–1.9 require privacy policies to explain automated decisions
+ * that significantly affect people. Health service providers are covered whatever their turnover.
+ */
+import { BOOK_HREF } from '../data/site';
+interface Props { sector?: 'all' | 'health' | 'trades' }
+const { sector = 'all' } = Astro.props;
+const who = sector === 'trades'
+  ? 'It mostly affects businesses with over $3 million turnover, plus any that handle health information. If that’s you,'
+  : sector === 'health'
+    ? 'Health practices are covered whatever their size. So'
+    : 'Health practices are covered whatever their size, and so are most businesses with over $3 million turnover. If that’s you,';
+---
+<aside class="pc" aria-labelledby="pc-h">
+  <div class="wrap pc-in">
+    <p class="pc-tag">Free with your call</p>
+    <h2 id="pc-h" class="h3 pc-h">The AI privacy check for the new 10 December rules.</h2>
+    <p class="body pc-b">From 10 December 2026, Australian privacy policies have to say when software, including AI, makes or helps make decisions that significantly affect people. {who} on your free call we'll go through where AI and automated tools touch personal information in your business, then send you a one-page list with plain wording for your privacy officer or lawyer to check.</p>
+    <p class="caption pc-note">Practical help, not legal advice.</p>
+    <a href={BOOK_HREF} class="btn pc-btn" data-book data-privacy-check>Book a call with the privacy check</a>
+  </div>
+</aside>
+
+<style>
+  .pc { background: var(--navy); color: #fff; }
+  .pc-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 48px; align-items: center; padding-top: clamp(40px, 6vh, 64px); padding-bottom: clamp(40px, 6vh, 64px); }
+  .pc-tag { grid-column: 1; font-size: 14px; font-weight: 700; color: var(--amber); }
+  .pc-h { grid-column: 1; color: #fff; max-width: 32ch; }
+  .pc-b { grid-column: 1; color: var(--on-navy); max-width: 70ch; }
+  .pc-note { grid-column: 1; color: var(--on-navy); }
+  .pc-btn { grid-column: 2; grid-row: 1 / span 4; }
+  @media (max-width: 860px) {
+    .pc-in { grid-template-columns: 1fr; }
+    .pc-btn { grid-column: 1; grid-row: auto; justify-self: start; }
+  }
+</style>
+
+<script>
+  // Any "with the privacy check" button ticks the box on the booking form.
+  document.querySelectorAll('[data-privacy-check]').forEach((a) => a.addEventListener('click', () => {
+    const box = document.querySelector<HTMLInputElement>('input[name="privacy_check"]');
+    if (box) box.checked = true;
+  }));
+</script>

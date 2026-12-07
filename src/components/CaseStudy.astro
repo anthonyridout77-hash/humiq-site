@@ -1,0 +1,33 @@
+---
+import { cases } from '../data/cases';
+interface Props { sector?: 'health' | 'trades' }
+const { sector } = Astro.props;
+const shown = cases.filter((c) => c.published && (!sector || c.sector === sector));
+---
+{shown.length > 0 && (
+  <section class="sec cs" aria-labelledby="cs-h">
+    <div class="wrap">
+      <h2 id="cs-h" class="h2">Measured results.</h2>
+      {shown.map((c) => (
+        <article class="cs-item">
+          <h3 class="h3">{c.client}, {c.place}</h3>
+          <p class="body">{c.summary}</p>
+          <table class="cs-t">
+            <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>{c.metrics.map((m) => <tr><th scope="row">{m.label}</th><td>{m.before}</td><td>{m.after}</td></tr>)}</tbody>
+          </table>
+          <p class="caption">{c.measured}</p>
+          {c.quote && <blockquote class="cs-q"><p class="lead">“{c.quote.text}”</p><footer class="caption">{c.quote.who}</footer></blockquote>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .cs-item { margin-top: 40px; border-top: 1px solid var(--ink); padding-top: 24px; display: grid; gap: 18px; }
+  .cs-t { border-collapse: collapse; max-width: 720px; }
+  .cs-t th, .cs-t td { text-align: left; padding: 12px 24px 12px 0; border-bottom: 1px solid var(--rule); }
+  .cs-t td { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cs-q { margin: 0; padding-left: 20px; border-left: 4px solid var(--amber); }
+</style>

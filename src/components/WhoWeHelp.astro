@@ -35,12 +35,14 @@ const patientData = [
         <h4 class="pdata-h">Patient data stays where it should.</h4>
         <ul>{patientData.map((i) => <li>{i}</li>)}</ul>
       </div>
+      <p class="sector-more"><a href="/health" class="textlink">AI for health practices: the full page</a></p>
     </article>
     <article class="sector">
       <h3 class="h3">Trades and construction</h3>
       <p class="caption">Builders and trades: civil, electrical, plumbing and HVAC.</p>
       <figure class="sector-photo"><Image src={steelFrame} alt="A steel frame going up on a commercial building site" widths={[480, 800, 1240]} sizes="(max-width: 860px) 100vw, 46vw" class="photo" loading="lazy" /></figure>
       <ul>{construction.map((i) => <li>{i}</li>)}</ul>
+      <p class="sector-more"><a href="/trades" class="textlink">AI for trades and construction: the full page</a></p>
     </article>
   </div>
 </section>
@@ -54,6 +56,7 @@ const patientData = [
   .sector-photo { aspect-ratio: 3 / 2; overflow: hidden; margin: 22px 0 8px; }
   .sector ul { list-style: none; }
   .sector li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
+  .sector-more { margin-top: 22px; }
   .pdata { margin-top: 22px; padding: 18px 20px; background: var(--cool); }
   .pdata-h { font-weight: 700; font-size: 17px; color: var(--ink); }
   .pdata ul { margin-top: 6px; }

@@ -2,6 +2,7 @@
 import VideoLoop from './VideoLoop.astro';
 import HeroBrain from './HeroBrain.astro';
 import { BOOK_HREF } from '../data/site';
+import CaseStudy from './CaseStudy.astro';
 import heroPoster from '../assets/hero-clinic-poster.jpg';
 ---
 <section id="top" class="hero navy">
@@ -22,6 +23,9 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
   </div>
 </section>
 
+<!-- Measured client results lead; the BridgeFab estimate sits below them. -->
+<CaseStudy />
+
 <section id="proof" class="sec proof" aria-labelledby="proof-h">
   <div class="wrap grid proof-grid">
     <figure class="proof-photo">
@@ -34,9 +38,8 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
         <div class="bar-row"><span class="bar-label">Before</span><span class="bar bar-before" style="--w: 100%"></span><span class="bar-val">38 hrs</span></div>
         <div class="bar-row"><span class="bar-label">After</span><span class="bar bar-after" style="--w: 15.8%"></span><span class="bar-val">6 hrs</span></div>
       </div>
-      <p class="caption est">Our own estimate of time spent each week, before and after. Not a measured study.</p>
+      <p class="caption est">Estimated, at my former company BridgeFab: our own estimate of time spent each week, before and after. Not a measured study.</p>
       <p class="body">That was the 50-person business I ran. The difference was getting what the business knew out of people's heads and inboxes, and into one system the whole team worked from. That's the system humIQ now builds for you.</p>
-      <!-- Slot for a second result (e.g. Gympie Road) once measured: add a second .proof-copy block here. -->
     </div>
   </div>
 </section>

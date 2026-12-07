@@ -1,0 +1,179 @@
+---
+/**
+ * Landing page for one sector (health or trades): its own hero, jobs, software, one price path,
+ * proof slot, FAQ and booking form. Built from the same parts as the home page.
+ */
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import HeroBrain from './HeroBrain.astro';
+import Software from './Software.astro';
+import PrivacyCheck from './PrivacyCheck.astro';
+import CaseStudy from './CaseStudy.astro';
+import About from './About.astro';
+import Faq from './Faq.astro';
+import Contact from './Contact.astro';
+import StickyBook from './StickyBook.astro';
+import { BOOK_HREF } from '../data/site';
+import type { BrainExample } from '../data/brainExamples';
+
+type Step = { step: string; name: string; time: string; price: string; note: string; body: string };
+interface Props {
+  sector: 'health' | 'trades';
+  path: string;
+  title: string;
+  description: string;
+  serviceName: string;
+  h1: string;
+  sub: string;
+  examples: BrainExample[];
+  jobsHeading: string;
+  jobsLead: string;
+  jobs: { t: string; b: string }[];
+  guard: { heading: string; items: string[] };
+  proof?: { heading: string; caption: string; body: string };
+  steps: Step[];
+  priceNote: string;
+  faqs: { q: string; a: string }[];
+  industry: string;
+}
+const p = Astro.props;
+const url = new URL(p.path, Astro.site).toString();
+const schema = [
+  {
+    '@type': 'Service',
+    name: p.serviceName,
+    serviceType: 'AI setup and training for small businesses',
+    url,
+    provider: { '@id': 'https://www.humiq.com.au/#business' },
+    areaServed: [{ '@type': 'City', name: 'Brisbane' }, { '@type': 'State', name: 'Queensland' }],
+    offers: p.steps.map((s) => ({
+      '@type': 'Offer', name: s.name, price: s.price.replace(/[^0-9.]/g, ''), priceCurrency: 'AUD',
+      description: s.body,
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.humiq.com.au/' },
+      { '@type': 'ListItem', position: 2, name: p.serviceName, item: url },
+    ],
+  },
+];
+---
+<Base title={p.title} description={p.description} schema={schema}>
+  <Header home={false} />
+  <main id="main">
+    <section id="top" class="hero navy sp-hero">
+      <div class="wrap sp-hero-in">
+        <div class="sp-copy">
+          <p class="sp-crumb"><a href="/">humIQ</a> <span aria-hidden="true">/</span> {p.serviceName}</p>
+          <h1 class="display sp-h">{p.h1}</h1>
+          <p class="sp-sub">{p.sub}</p>
+          <div class="sp-acts">
+            <a href={BOOK_HREF} class="btn" data-book>Book a free 20-minute call</a>
+            <a href="#pricing" class="textlink">See the price</a>
+          </div>
+        </div>
+        <HeroBrain examples={p.examples} />
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="jobs-h">
+      <div class="wrap grid sp-jobs">
+        <div class="sp-jobs-head">
+          <h2 id="jobs-h" class="h2">{p.jobsHeading}</h2>
+          <p class="lead sp-muted">{p.jobsLead}</p>
+        </div>
+        <ul class="sp-list">
+          {p.jobs.map((j) => <li><strong>{j.t}</strong><span>{j.b}</span></li>)}
+        </ul>
+        <div class="sp-guard">
+          <h3 class="h3">{p.guard.heading}</h3>
+          <ul>{p.guard.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <CaseStudy sector={p.sector} />
+
+    {p.proof && (
+      <section class="sec cool" aria-labelledby="sp-proof-h">
+        <div class="wrap sp-proof">
+          <h2 id="sp-proof-h" class="h2">{p.proof.heading}</h2>
+          <p class="caption">{p.proof.caption}</p>
+          <p class="body">{p.proof.body}</p>
+        </div>
+      </section>
+    )}
+
+    <Software sector={p.sector} />
+    <PrivacyCheck sector={p.sector} />
+
+    <section id="pricing" class="sec cool" aria-labelledby="pricing-h">
+      <div class="wrap">
+        <h2 id="pricing-h" class="h2 sp-price-h">One path, fixed prices.</h2>
+        <p class="lead sp-muted sp-price-lead">{p.priceNote}</p>
+        <ol class="sp-steps">
+          {p.steps.map((s) => (
+            <li>
+              <p class="sp-step">Step {s.step}, {s.time}</p>
+              <h3 class="h3">{s.name}</h3>
+              <p class="sp-price">{s.price}</p>
+              <p class="caption">{s.note}</p>
+              <p class="body">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="caption sp-gst">All prices exclude GST. Your software licences are paid directly by you. <a href="/#services" class="textlink">See all services</a></p>
+      </div>
+    </section>
+
+    <About />
+    <Faq items={p.faqs} />
+    <Contact industry={p.industry} />
+  </main>
+  <StickyBook />
+</Base>
+
+<style>
+  .sp-hero { min-height: min(100svh, 920px); display: flex; align-items: center; padding: calc(var(--nav) + 40px) 0 64px; }
+  .sp-hero-in { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
+  .sp-copy { display: flex; flex-direction: column; }
+  .sp-crumb { font-size: 15px; color: var(--on-navy); margin-bottom: 22px; }
+  .sp-crumb a { color: #fff; }
+  .sp-h { max-width: 16ch; font-size: clamp(40px, min(5.2vw, 9vh), 78px); line-height: 0.98; color: #fff; }
+  .sp-sub { margin-top: 26px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 48ch; color: var(--on-navy); }
+  .sp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 32px; }
+  .sp-acts .textlink { color: #fff; }
+
+  .sp-muted { color: var(--body); }
+  .sp-jobs { row-gap: 40px; align-items: start; }
+  .sp-jobs-head { grid-column: 1 / 6; display: flex; flex-direction: column; gap: 22px; }
+  .sp-list { grid-column: 7 / 13; list-style: none; border-bottom: 1px solid var(--ink); }
+  .sp-list li { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--ink); }
+  .sp-list strong { font-size: 20px; font-weight: 700; }
+  .sp-list span { color: var(--body); }
+  .sp-guard { grid-column: 7 / 13; padding: 22px 24px; background: var(--cool); border-left: 4px solid var(--amber); }
+  .sp-guard ul { list-style: none; margin-top: 10px; }
+  .sp-guard li { padding: 8px 0; color: var(--body); }
+
+  .sp-proof { display: grid; gap: 18px; }
+  .sp-proof .h2 { max-width: 20ch; font-size: clamp(32px, 3.9vw, 58px); }
+
+  .sp-price-h { max-width: 14ch; }
+  .sp-price-lead { margin-top: 22px; max-width: 46ch; }
+  .sp-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(36px, 6vh, 60px); }
+  .sp-steps li { background: #fff; padding: 26px 24px; border-top: 4px solid var(--navy); display: flex; flex-direction: column; gap: 8px; }
+  .sp-steps li:first-child { border-top-color: var(--amber); }
+  .sp-step { font-size: 14px; font-weight: 650; color: var(--muted); }
+  .sp-price { font-size: clamp(30px, 2.8vw, 40px); font-weight: 740; letter-spacing: -0.02em; line-height: 1.05; margin-top: 6px; }
+  .sp-steps .body { margin-top: 8px; }
+  .sp-gst { margin-top: 24px; }
+
+  @media (max-width: 860px) {
+    .sp-hero { min-height: 0; padding: calc(var(--nav) + 28px) 0 56px; }
+    .sp-hero-in { grid-template-columns: 1fr; }
+    .sp-jobs > * { grid-column: 1 / -1 !important; }
+    .sp-steps { grid-template-columns: 1fr; }
+  }
+</style>
