@@ -1,17 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import VideoLoop from './VideoLoop.astro';
-import onSite from '../assets/anthony-on-site.jpg';
 import { BOOK_HREF } from '../data/site';
 ---
-<section id="top" class="hero">
-  <div class="hero-media">
-    <VideoLoop class="hero-video" decorative />
-  </div>
-  <div class="wrap hero-top"><p class="hero-cap caption">Filmed on a BridgeFab job in Brisbane.</p></div>
+<section id="top" class="hero navy">
   <div class="wrap hero-in">
-    <h1 class="display hero-h">Turn what your business knows into AI your whole team can use.</h1>
-    <div class="hero-side">
+    <div class="hero-copy">
+      <h1 class="display hero-h">Turn what your business knows into AI your whole team can use.</h1>
       <p class="hero-sub">For Brisbane practices and trades businesses with 5 to 50 staff. We organise your procedures, templates and know-how in your own SharePoint or Google Drive, then set up the AI tools you choose to work from it, with clear rules and a person approving what goes out.</p>
       <div class="hero-acts">
         <a href={BOOK_HREF} class="btn" data-book>Book a free 20-minute call</a>
@@ -19,13 +13,27 @@ import { BOOK_HREF } from '../data/site';
       </div>
       <p class="hero-note">No sales pitch. Bring one job that eats your team's time and get a straight answer.</p>
     </div>
+    <div class="hd" role="img" aria-label="Copilot, ChatGPT and Claude all connected to one company brain, kept in your own SharePoint or Google Drive">
+      <ul class="hd-tools" aria-hidden="true">
+        {['Copilot', 'ChatGPT', 'Claude'].map((t) => <li>{t}</li>)}
+      </ul>
+      <svg class="hd-lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 C 55 50 45 150 100 150" /><path d="M0 150 H 100" /><path d="M0 250 C 55 250 45 150 100 150" />
+      </svg>
+      <div class="hd-brain" aria-hidden="true">
+        <p class="hd-t">Company brain</p>
+        <ul class="hd-files">{['Policies', 'Procedures', 'Templates', 'Know-how', 'AI rules'].map((f) => <li>{f}</li>)}</ul>
+        <p class="hd-base">Your SharePoint or Google Drive</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="proof" class="sec proof" aria-labelledby="proof-h">
   <div class="wrap grid proof-grid">
     <figure class="proof-photo">
-      <Image src={onSite} alt="Anthony on a BridgeFab building site in a hard hat and hi-vis" widths={[400, 640, 768]} sizes="(max-width: 860px) 100vw, 36vw" class="photo" loading="lazy" />
+      <VideoLoop class="proof-video" label="Steel frame going up on a BridgeFab building site" />
+      <figcaption class="caption">Filmed on a BridgeFab job in Brisbane.</figcaption>
     </figure>
     <div class="proof-copy">
       <h2 id="proof-h" class="h2">At BridgeFab, tender and quoting admin fell from an estimated 38 hours a week to about 6.</h2>
@@ -41,29 +49,30 @@ import { BOOK_HREF } from '../data/site';
 </section>
 
 <style>
-  .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; overflow: hidden; color: #fff; background: #0c1d28; isolation: isolate; }
-  .hero-media { position: absolute; inset: 0; z-index: -1; }
-  .hero-media :global(.hero-video) { position: absolute; inset: 0; }
-  /* Darker at the top (header) and bottom (text); the footage shows through the middle. */
-  .hero-media::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(9, 22, 31, 0.62) 0%, rgba(9, 22, 31, 0.28) 32%, rgba(9, 22, 31, 0.5) 58%, rgba(9, 22, 31, 0.9) 100%);
-  }
-  .hero-media :global(.vloop-btn) { z-index: 3; top: auto; bottom: 24px; right: max(var(--pad-x), calc((100vw - var(--max)) / 2 + var(--pad-x))); }
-  .hero-top { position: absolute; left: 0; right: 0; top: calc(var(--nav) + 20px); margin: 0 auto; z-index: 1; }
-  .hero-cap { color: rgba(255, 255, 255, 0.86); }
-  .hero-in {
-    position: absolute; left: 0; right: 0; bottom: clamp(80px, 11vh, 112px); margin: 0 auto;
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 4vw, 64px); align-items: end;
-  }
-  .hero-h { max-width: 15ch; font-size: clamp(40px, min(5.8vw, 9.5vh), 88px); line-height: 0.98; }
-  .hero-sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 40ch; }
-  .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }
+  .hero { min-height: min(100svh, 980px); display: flex; align-items: center; padding: calc(var(--nav) + 48px) 0 72px; }
+  .hero-in { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-h { max-width: 15ch; font-size: clamp(40px, min(5.6vw, 9.5vh), 84px); line-height: 0.98; color: #fff; }
+  .hero-sub { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 46ch; color: var(--on-navy); }
+  .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 32px; }
   .hero-acts .textlink { color: #fff; }
-  .hero-note { margin-top: 16px; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.82); max-width: 40ch; }
+  .hero-note { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--on-navy); max-width: 44ch; }
+
+  .hd { display: grid; grid-template-columns: auto minmax(40px, 1fr) minmax(0, 2.2fr); align-items: center; }
+  .hd-tools { list-style: none; display: grid; gap: 0; height: 100%; grid-template-rows: repeat(3, 1fr); align-items: center; }
+  .hd-tools li { font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; padding: 9px 14px; border-radius: 3px; text-align: center; }
+  .hd-lines { width: 100%; height: 100%; }
+  .hd-lines path { fill: none; stroke: var(--amber); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .hd-brain { background: var(--navy-2); border: 2px solid var(--amber); border-radius: 4px; padding: 22px 22px 0; overflow: hidden; }
+  .hd-t { font-size: clamp(20px, 1.8vw, 26px); font-weight: 760; color: #fff; }
+  .hd-files { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .hd-files li { font-size: 13px; font-weight: 650; color: #fff; background: rgba(255, 255, 255, 0.1); border-left: 2px solid var(--amber); padding: 4px 8px; }
+  .hd-base { margin: 20px -22px 0; padding: 10px 22px; background: var(--amber); color: var(--navy); font-size: 14px; font-weight: 750; }
 
   .proof-grid { align-items: center; row-gap: 40px; }
-  .proof-photo { grid-column: 1 / 5; aspect-ratio: 3 / 4; overflow: hidden; }
+  .proof-photo { grid-column: 1 / 5; }
+  .proof-photo :global(.proof-video) { aspect-ratio: 3 / 4; }
+  .proof-photo .caption { margin-top: 10px; }
   .proof-copy { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 36px; }
   .proof-copy .h2 { font-size: clamp(32px, 3.9vw, 58px); max-width: 18ch; }
   .bars { display: grid; gap: 14px; max-width: 640px; }
@@ -75,9 +84,14 @@ import { BOOK_HREF } from '../data/site';
   .bar-val { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 860px) {
+    .hero { min-height: 0; padding: calc(var(--nav) + 32px) 0 56px; }
     .hero-in { grid-template-columns: 1fr; }
-    .hero-top { display: none; }
-    .proof-photo { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+    .hd { max-width: 460px; }
+    .hd-brain { padding: 16px 16px 0; }
+    .hd-base { margin: 16px -16px 0; padding: 10px 16px; }
+    .hd-t { font-size: 19px; }
+    .proof-photo { grid-column: 1 / -1; }
+    .proof-photo :global(.proof-video) { aspect-ratio: 4 / 3; }
     .proof-copy { grid-column: 1 / -1; }
   }
 </style>
