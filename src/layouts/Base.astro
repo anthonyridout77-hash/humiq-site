@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import manropeUrl from '@fontsource/manrope/files/manrope-latin-800-normal.woff2?url';
+import headFontUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -8,7 +8,7 @@ interface Props {
 }
 const {
   title = 'humIQ: Making business hum',
-  description = 'humIQ is the AI champion your business is missing. We do the work of putting AI into how your jobs actually run, so your team gets the hours back.',
+  description = 'humIQ is the AI champion small businesses are missing. We build AI into the jobs your team does every day, so they get the hours back. For practices and firms with 5 to 50 staff.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={headFontUrl} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#102A3A" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

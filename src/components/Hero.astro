@@ -11,7 +11,7 @@ const words = 'Get hours back every week.'.split(' ');
       <h1 class="hero-h" aria-label="Get hours back every week.">
         {words.map((w) => <span class="w" aria-hidden="true"><span class="wi" data-hero-word>{w}</span></span>)}
       </h1>
-      <p class="hero-sub" data-hero-item>humIQ is the AI champion your business is missing. We do the work of putting AI into how your jobs actually run, so your team gets the hours back.</p>
+      <p class="hero-sub" data-hero-item>humIQ is the AI champion small businesses are missing. We build AI into the jobs your team does every day, so they get the hours back.</p>
       <div class="hero-ctas" data-hero-item>
         <a href="#contact" class="btn btn-amber btn-lg">Find where your hours <span class="nw">go <span class="arrow" aria-hidden="true">→</span></span></a>
         <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
@@ -59,8 +59,8 @@ const words = 'Get hours back every week.'.split(' ');
   }
   .hero-copy { display: flex; flex-direction: column; gap: 32px; max-width: 1100px; }
   .hero-h {
-    font-family: var(--font-head); font-weight: 800;
-    font-size: clamp(56px, 10.5vw, 148px); line-height: 0.95; letter-spacing: -0.045em;
+    font-family: var(--font-head); font-weight: 600;
+    font-size: clamp(56px, 10.5vw, 148px); line-height: 0.98; letter-spacing: -0.025em;
   }
   .w { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; vertical-align: top; margin-right: 0.22em; }
   .w:last-child { margin-right: 0; }
@@ -78,11 +78,12 @@ const words = 'Get hours back every week.'.split(' ');
   .proof-eyebrow { font-size: 15px; color: var(--amber); letter-spacing: 0.02em; }
   .proof-figure { display: flex; align-items: flex-end; gap: 24px 36px; flex-wrap: wrap; }
   .proof-num {
-    font-size: clamp(150px, 26vw, 360px); line-height: 0.8; letter-spacing: -0.06em;
+    font-family: var(--font-head); font-weight: 600;
+    font-size: clamp(150px, 26vw, 360px); line-height: 0.8; letter-spacing: -0.03em;
     color: var(--amber); font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right;
     text-shadow: 0 0 80px rgba(230, 166, 47, 0.25);
   }
-  .proof-unit { display: flex; flex-direction: column; gap: 6px; padding-bottom: 0.4em; font-family: var(--font-head); font-weight: 800; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; }
+  .proof-unit { display: flex; flex-direction: column; gap: 6px; padding-bottom: 0.4em; font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; }
   .proof-from { font-size: 0.5em; font-weight: 500; color: var(--on-navy-muted); letter-spacing: 0; }
   .proof-cap { font-size: 18px; line-height: 1.6; color: var(--on-navy); max-width: 720px; }
 

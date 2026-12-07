@@ -1,6 +1,5 @@
 /* Self-hosted fonts (bundled by Astro from @fontsource) */
-@import '@fontsource/manrope/700.css';
-@import '@fontsource/manrope/800.css';
+@import '@fontsource-variable/fraunces/index.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
@@ -24,7 +23,7 @@
   --rule: #d9d2c4;
   --rule-soft: #e3ded2;
 
-  --font-head: 'Manrope', Arial, sans-serif;
+  --font-head: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Inter', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
@@ -81,13 +80,13 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 /* Type */
 .h2 {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(40px, 5.8vw, 84px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.h3 { font-family: var(--font-head); font-weight: 700; }
+.h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.01em; }
 .lede { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.55; color: var(--slate); }
 .mono { font-family: var(--font-mono); font-weight: 600; }
 
