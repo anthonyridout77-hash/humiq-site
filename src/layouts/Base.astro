@@ -5,10 +5,12 @@ import headFontUrl from '@fontsource-variable/schibsted-grotesk/files/schibsted-
 interface Props {
   title?: string;
   description?: string;
+  schema?: Record<string, unknown>[];
 }
 const {
-  title = 'humIQ: One company AI for your whole team | Brisbane',
+  title = 'AI Consultant Brisbane: One Company AI for Your Team | humIQ',
   description = 'Your team already uses ChatGPT or Copilot, each on their own. humIQ joins it up into one company brain on your own systems, with rules and sign-off built in. For practices and firms with 5 to 50 staff in Brisbane and South East Queensland.',
+  schema = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -35,16 +37,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
+      '@id': 'https://www.humiq.com.au/#business',
       name: 'humIQ',
       slogan: 'Making business hum.',
       url: 'https://www.humiq.com.au',
       email: 'anthony@humiq.com.au',
       telephone: '+61407965960',
-      areaServed: 'Australia',
+      areaServed: [{ '@type': 'City', name: 'Brisbane' }, { '@type': 'State', name: 'Queensland' }],
+      priceRange: '$$',
       address: { '@type': 'PostalAddress', addressLocality: 'Brisbane', addressRegion: 'QLD', addressCountry: 'AU' },
       founder: { '@type': 'Person', name: 'Anthony Ridout' },
       description,
     })} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

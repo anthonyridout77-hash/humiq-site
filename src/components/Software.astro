@@ -1,0 +1,39 @@
+---
+import { software } from '../data/software';
+interface Props { sector?: 'all' | 'health' | 'trades' }
+const { sector = 'all' } = Astro.props;
+const groups = [
+  ...(sector !== 'trades' ? [{ label: 'Practice software', items: software.health }] : []),
+  ...(sector !== 'health' ? [{ label: 'Job management', items: software.trades }] : []),
+  { label: 'Office, files and accounts', items: software.everyone },
+];
+---
+<section class="sec sw" aria-labelledby="sw-h">
+  <div class="wrap grid sw-in">
+    <div class="sw-head">
+      <h2 id="sw-h" class="h2 sw-h">Built around the software you already run.</h2>
+      <p class="body">We don't replace your systems or move records out of them. Your company brain sits in your own SharePoint or Google Drive, and the AI works alongside software like this:</p>
+    </div>
+    <div class="sw-groups">
+      {groups.map((g) => (
+        <div class="sw-g">
+          <h3 class="sw-gl">{g.label}</h3>
+          <ul class="sw-list">{g.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+      <p class="caption sw-note">Names are for reference only. humIQ isn't a partner of, or endorsed by, these companies. Using something else? It usually works the same way. Ask on the call.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sw { border-top: 1px solid var(--rule); }
+  .sw-in { row-gap: 36px; align-items: start; }
+  .sw-head { grid-column: 1 / 6; display: flex; flex-direction: column; gap: 22px; }
+  .sw-h { font-size: clamp(32px, 3.6vw, 52px); }
+  .sw-groups { grid-column: 7 / 13; display: grid; gap: 28px; }
+  .sw-gl { font-size: 15px; font-weight: 700; color: var(--muted); padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .sw-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sw-list li { font-size: 17px; font-weight: 650; padding: 8px 14px; background: var(--cool); border-left: 3px solid var(--amber); }
+  @media (max-width: 860px) { .sw-in > * { grid-column: 1 / -1 !important; } }
+</style>

@@ -6,38 +6,9 @@
  * Cycles through three examples. Clicking a tool or pressing pause stops the cycle.
  * Reduced motion: first example shown complete, no cycling.
  */
-const examples = [
-  {
-    tool: 'Copilot',
-    who: 'Front desk',
-    ask: 'Draft a referral letter to Dr Patel for this patient.',
-    files: ['Templates', 'AI rules'],
-    kind: 'Draft',
-    answer: 'Letter drafted in your practice’s format. Patient details go in from your practice software, not the AI.',
-    source: 'Templates › Referral letter',
-    status: 'Waiting for the doctor’s sign-off',
-  },
-  {
-    tool: 'ChatGPT',
-    who: 'Manager',
-    ask: 'Can staff paste client emails into AI?',
-    files: ['Policies', 'AI rules'],
-    kind: 'Answer',
-    answer: 'Only with names and contact details removed first. Rule 4 of your AI policy covers it.',
-    source: 'AI rules › Rule 4',
-    status: 'Cites your own policy',
-  },
-  {
-    tool: 'Claude',
-    who: 'New starter',
-    ask: 'How do I set up a new job?',
-    files: ['Procedures', 'Past jobs'],
-    kind: 'Answer',
-    answer: 'The 6 steps from your “New job set-up” procedure, with the forms linked and notes from similar past jobs.',
-    source: 'Procedures › New job set-up',
-    status: 'Same answer whichever AI asks',
-  },
-];
+import { homeExamples, type BrainExample } from '../data/brainExamples';
+interface Props { examples?: BrainExample[] }
+const { examples = homeExamples } = Astro.props;
 const files = [
   { name: 'Policies', n: 14 }, { name: 'Procedures', n: 32 }, { name: 'Templates', n: 21 },
   { name: 'Price lists', n: 3 }, { name: 'Past jobs', n: 240 }, { name: 'AI rules', n: 1 },

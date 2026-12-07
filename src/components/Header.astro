@@ -1,16 +1,20 @@
 ---
 import Logo from './Logo.astro';
 import { BOOK_HREF } from '../data/site';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const pre = home ? '' : '/';
 const links = [
-  { href: '#how', label: 'How it works' },
-  { href: '#services', label: 'Pricing' },
-  { href: '#who', label: 'Who we help' },
-  { href: '#about', label: 'About' },
+  { href: `${pre}#how`, label: 'How it works' },
+  { href: `${pre}#services`, label: 'Pricing' },
+  { href: '/health', label: 'Health' },
+  { href: '/trades', label: 'Trades' },
+  { href: `${pre}#about`, label: 'About' },
 ];
 ---
 <header class="site-header" data-header>
   <div class="wrap bar">
-    <a href="#top" aria-label="humIQ home" class="brand">
+    <a href={home ? '#top' : '/'} aria-label="humIQ home" class="brand">
       <span class="logo-on-dark"><Logo variant="dark" width={128} /></span>
       <span class="logo-on-light"><Logo variant="light" width={128} /></span>
     </a>
