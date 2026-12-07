@@ -1,5 +1,5 @@
 ---
-// Scroll scene: four people, four separate AI chats. Lines join each one to a shared company brain in SharePoint,
+// Scroll scene: four people, four separate AI chats. Lines join each one to a shared company brain in SharePoint or Google Drive,
 // then two of the AI tools swap (ChatGPT to Claude, Copilot to ChatGPT) while every line stays connected.
 // The connected, swapped state is the real layout (no-JS and reduced-motion visitors see it); GSAP animates towards it.
 type Desk = { id: string; role: string; before: string; after: string; ask: string; know: string };
@@ -29,7 +29,7 @@ const files = ['Policies', 'Procedures', 'Templates', 'Know-how', 'AI rules'];
           ))}
         </svg>
         <div class="brain-pos"><div class="brain" data-brain>
-          <p class="brain-h"><span class="brain-t">Company brain</span><span class="brain-s">In your own SharePoint</span></p>
+          <p class="brain-h"><span class="brain-t">Company brain</span><span class="brain-s">In your own SharePoint or Google Drive</span></p>
           <ul class="brain-files">
             {files.map((f) => <li data-file>{f}</li>)}
           </ul>

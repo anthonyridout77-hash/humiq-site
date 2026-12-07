@@ -12,7 +12,7 @@ import { BOOK_HREF } from '../data/site';
   <div class="wrap hero-in">
     <h1 class="display hero-h">Turn what your business knows into AI your whole team can use.</h1>
     <div class="hero-side">
-      <p class="hero-sub">For Brisbane practices and trades businesses with 5 to 50 staff. We organise your procedures, templates and know-how in your own SharePoint, then set up the AI tools you choose to work from it, with clear rules and a person approving what goes out.</p>
+      <p class="hero-sub">For Brisbane practices and trades businesses with 5 to 50 staff. We organise your procedures, templates and know-how in your own SharePoint or Google Drive, then set up the AI tools you choose to work from it, with clear rules and a person approving what goes out.</p>
       <div class="hero-acts">
         <a href={BOOK_HREF} class="btn" data-book>Book a free 20-minute call</a>
         <a href="#how" class="textlink">See how it works</a>
@@ -28,11 +28,12 @@ import { BOOK_HREF } from '../data/site';
       <Image src={onSite} alt="Anthony on a BridgeFab building site in a hard hat and hi-vis" widths={[400, 640, 768]} sizes="(max-width: 860px) 100vw, 36vw" class="photo" loading="lazy" />
     </figure>
     <div class="proof-copy">
-      <h2 id="proof-h" class="h2">At BridgeFab, tender and quoting admin fell from 38 hours a week to about 6.</h2>
-      <div class="bars" role="img" aria-label="Hours a week: 38 before, about 6 after">
+      <h2 id="proof-h" class="h2">At BridgeFab, tender and quoting admin fell from an estimated 38 hours a week to about 6.</h2>
+      <div class="bars" role="img" aria-label="Estimated hours a week: 38 before, about 6 after">
         <div class="bar-row"><span class="bar-label">Before</span><span class="bar bar-before" style="--w: 100%"></span><span class="bar-val">38 hrs</span></div>
         <div class="bar-row"><span class="bar-label">After</span><span class="bar bar-after" style="--w: 15.8%"></span><span class="bar-val">6 hrs</span></div>
       </div>
+      <p class="caption est">Our own estimate of time spent each week, before and after. Not a measured study.</p>
       <p class="body">That was the 50-person business I ran. The difference was getting what the business knew out of people's heads and inboxes, and into one system the whole team worked from. That's the system humIQ now builds for you.</p>
       <!-- Slot for a second result (e.g. Gympie Road) once measured: add a second .proof-copy block here. -->
     </div>
@@ -66,6 +67,7 @@ import { BOOK_HREF } from '../data/site';
   .proof-copy { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 36px; }
   .proof-copy .h2 { font-size: clamp(32px, 3.9vw, 58px); max-width: 18ch; }
   .bars { display: grid; gap: 14px; max-width: 640px; }
+  .proof-copy .est { margin-top: -24px; }
   .bar-row { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 14px; font-size: 15px; color: var(--muted); }
   .bar { display: block; height: 14px; width: var(--w); }
   .bar-before { background: var(--rule); }
