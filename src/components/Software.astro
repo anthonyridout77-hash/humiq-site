@@ -1,9 +1,8 @@
 ---
-import { software } from '../data/software';
+import { software, clinicalSystems } from '../data/software';
 interface Props { sector?: 'all' | 'health' | 'trades' }
 const { sector = 'all' } = Astro.props;
 const groups = [
-  ...(sector !== 'trades' ? [{ label: 'Practice software', items: software.health }] : []),
   ...(sector !== 'health' ? [{ label: 'Job management', items: software.trades }] : []),
   { label: 'Office, files and accounts', items: software.everyone },
 ];
@@ -12,7 +11,7 @@ const groups = [
   <div class="wrap grid sw-in">
     <div class="sw-head">
       <h2 id="sw-h" class="h2 sw-h">Built around the software you already run.</h2>
-      <p class="body">We don't replace your systems or move records out of them. Your company brain sits in your own SharePoint or Google Drive, and the AI works alongside software like this:</p>
+      <p class="body">We don't replace your systems or move records out of them. Your company brain sits in your own SharePoint or Google Drive, and the AI works with your office tools:</p>
     </div>
     <div class="sw-groups">
       {groups.map((g) => (
@@ -21,6 +20,12 @@ const groups = [
           <ul class="sw-list">{g.items.map((i) => <li>{i}</li>)}</ul>
         </div>
       ))}
+      {sector !== 'trades' && (
+        <div class="sw-wall">
+          <h3 class="sw-wall-h">For health practices: patient records stay separate.</h3>
+          <p>Your patient records stay in {clinicalSystems.slice(0, -1).join(', ')} or {clinicalSystems.at(-1)}. The company brain never connects to them. It handles the office side: policies, rosters, templates and admin.</p>
+        </div>
+      )}
       <p class="caption sw-note">Names are for reference only. humIQ isn't a partner of, or endorsed by, these companies. Using something else? It usually works the same way. Ask on the call.</p>
     </div>
   </div>
@@ -34,6 +39,8 @@ const groups = [
   .sw-groups { grid-column: 7 / 13; display: grid; gap: 28px; }
   .sw-gl { font-size: 15px; font-weight: 700; color: var(--muted); padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
   .sw-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sw-wall { padding: 18px 20px; background: var(--navy); color: var(--on-navy); }
+  .sw-wall-h { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
   .sw-list li { font-size: 17px; font-weight: 650; padding: 8px 14px; background: var(--cool); border-left: 3px solid var(--amber); }
   @media (max-width: 860px) { .sw-in > * { grid-column: 1 / -1 !important; } }
 </style>
