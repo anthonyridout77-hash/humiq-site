@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { EMAIL, PHONE } from '../data/site';
-const updated = '7 December 2026';
+const updated = '16 December 2026';
 ---
 <Base title="Privacy policy | humIQ" description="How humIQ collects, uses and protects your personal information.">
   <header class="pv-head wrap">
@@ -17,6 +17,7 @@ const updated = '7 December 2026';
 
     <h2 class="h3">What we collect</h2>
     <p class="body">When you fill in our enquiry form, we collect your name, email, type of business and your answers about it. When you book a call, our Google booking page collects your name and email, and your phone number if you give it. When you email or call us, we keep what you send.</p>
+    <p class="body">We also use Google Analytics to count visits to this site. It uses cookies to record things like which pages are viewed, roughly where visitors are (city level), the kind of device used, and whether someone sent an enquiry or clicked our phone number or email. It doesn't receive your name, email or anything you type into our form, and we don't use it for advertising profiles.</p>
 
     <h2 class="h3">Why we collect it</h2>
     <p class="body">We use it to prepare for and hold your call, to reply to you and, if we work together, to do the work. We don't sell your information or use it for anyone else's marketing.</p>
@@ -25,7 +26,7 @@ const updated = '7 December 2026';
     <p class="body">We use a few services to run this site and our business:</p>
     <ul class="body pv-list">
       <li>FormSubmit, which emails your enquiry form answers to us</li>
-      <li>Google, for our email, calendar bookings and Google Meet calls</li>
+      <li>Google, for our email, calendar bookings, Google Meet calls and website visitor counts (Google Analytics)</li>
       <li>Vercel, which hosts this website and keeps standard server logs</li>
     </ul>
     <p class="body">These providers may store or process information outside Australia, including in the United States. We choose services with reasonable security and share only what they need.</p>
@@ -37,7 +38,7 @@ const updated = '7 December 2026';
     <p class="body">We don't use software to make decisions about you.</p>
 
     <h2 class="h3">Keeping it safe</h2>
-    <p class="body">We keep your information in password-protected accounts with two-step sign-in. We keep enquiries for up to two years unless we're working together, then delete them.</p>
+    <p class="body">We keep your information in password-protected accounts with two-step sign-in. We keep enquiries for up to two years unless we're working together, then delete them. Google Analytics visit data is kept for up to 14 months. You can block it with your browser's cookie settings or <a class="textlink" href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's opt-out add-on</a>.</p>
 
     <h2 class="h3">Seeing, correcting or deleting your information</h2>
     <p class="body">You can ask to see, correct or delete the information we hold about you. Email <a class="textlink" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
