@@ -1,0 +1,26 @@
+---
+// Plain risk-reducers, all already true of the offer (BUSINESS.md promises).
+const items = [
+  { t: 'Fixed price, agreed first', b: 'You know the full cost before you commit. No hourly billing.' },
+  { t: "We'll tell you if it's not worth it", b: "You pay only for the step you're on. If step 1 shows the hours saved won't justify step 2, we'll say so." },
+  { t: 'No lock-in', b: 'It runs on your accounts and you own it, whether or not you keep working with us.' },
+  { t: 'No per-user fees from us', b: 'Your AI licences are billed to you directly, at the provider’s price.' },
+  { t: 'A named owner for every tool', b: 'Someone on your team owns each one, with a one-page how-to and alerts if it fails.' },
+  { t: '30-day warranty', b: 'If something we built stops working in the first 30 days, we fix it at no cost. This is on top of your rights under Australian Consumer Law.' },
+];
+---
+<section class="sec cool prom-sec" aria-labelledby="prom-h">
+  <div class="wrap grid prom">
+    <h2 id="prom-h" class="h2 prom-h">What you can count on.</h2>
+    <ul class="prom-list">{items.map((i) => <li><strong>{i.t}</strong><span>{i.b}</span></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .prom { row-gap: 32px; }
+  .prom-h { grid-column: 1 / -1; }
+  .prom-list { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
+  .prom-list li { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--amber); padding-top: 16px; color: var(--body); }
+  .prom-list strong { font-size: 19px; color: var(--ink); }
+  @media (max-width: 860px) { .prom-list { grid-template-columns: 1fr; } }
+</style>

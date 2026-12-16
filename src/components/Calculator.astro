@@ -1,0 +1,79 @@
+---
+// Free tool for ad traffic: what admin costs the business each year, and a rough share AI could take.
+// Honest by design: the visitor's own numbers, a stated assumption, no promise.
+import { BOOK_HREF } from '../data/site';
+---
+<section id="calculator" class="navy calc-band" aria-labelledby="calc-h">
+  <div class="wrap grid calc sec">
+    <div class="calc-head">
+      <p class="calc-tag">Free tool, 1 minute</p>
+      <h2 id="calc-h" class="h2 calc-h">What is admin costing your business?</h2>
+      <p class="calc-lead">Put in your own numbers. It's a rough guide, not a quote. On the free call we'll check it against how your team actually works.</p>
+    </div>
+    <form class="calc-form" data-calc onsubmit="return false" aria-describedby="calc-note">
+      <label class="cf"><span>People on your team who do admin</span>
+        <input type="number" name="people" min="1" max="200" step="1" value="4" inputmode="numeric" /></label>
+      <label class="cf"><span>Hours each of them spends on admin a week</span>
+        <input type="number" name="hours" min="1" max="40" step="1" value="10" inputmode="numeric" /></label>
+      <label class="cf"><span>What an hour of their time costs you, in dollars</span>
+        <input type="number" name="rate" min="20" max="300" step="5" value="45" inputmode="numeric" /></label>
+      <fieldset class="cf cf-share"><legend>How much of that admin AI could help with</legend>
+        <label><input type="radio" name="share" value="0.2" /> A little (20%)</label>
+        <label><input type="radio" name="share" value="0.3" checked /> Some (30%)</label>
+        <label><input type="radio" name="share" value="0.4" /> A lot (40%)</label>
+      </fieldset>
+      <div class="calc-out" aria-live="polite">
+        <p><span class="co-n" data-out="cost">$84,240</span><span class="co-l">a year spent on admin</span></p>
+        <p><span class="co-n co-amber" data-out="hours">12 hours</span><span class="co-l">a week your team could get back</span></p>
+        <p><span class="co-n co-amber" data-out="value">$25,272</span><span class="co-l">of staff time a year</span></p>
+      </div>
+      <p id="calc-note" class="calc-note">Based on 46 working weeks a year. The 20 to 40% range is a rough guide, not a promise. Your step 1 measures the real figure before anything is built.</p>
+      <a href={BOOK_HREF} class="btn" data-book>Check my numbers on a free call</a>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-calc]');
+  if (form) {
+    const money = (n: number) => '$' + Math.round(n).toLocaleString('en-AU');
+    const num = (name: string, min: number, max: number) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement;
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) ? Math.min(Math.max(v, min), max) : min;
+    };
+    const update = () => {
+      const people = num('people', 1, 200), hours = num('hours', 1, 40), rate = num('rate', 20, 300);
+      const share = parseFloat((form.querySelector('input[name="share"]:checked') as HTMLInputElement)?.value ?? '0.3');
+      const weekly = people * hours;
+      const back = weekly * share;
+      (form.querySelector('[data-out="cost"]') as HTMLElement).textContent = money(weekly * rate * 46);
+      (form.querySelector('[data-out="hours"]') as HTMLElement).textContent = `${Math.round(back)} hour${Math.round(back) === 1 ? '' : 's'}`;
+      (form.querySelector('[data-out="value"]') as HTMLElement).textContent = money(back * rate * 46);
+    };
+    form.addEventListener('input', update);
+    update();
+  }
+</script>
+
+<style>
+  .calc { row-gap: 32px; align-items: start; }
+  .calc-head { grid-column: 1 / 6; display: flex; flex-direction: column; gap: 18px; }
+  .calc-tag { font-size: 15px; font-weight: 700; color: var(--amber); }
+  .calc-h { color: #fff; }
+  .calc-lead { color: var(--on-navy); font-size: 18px; max-width: 40ch; }
+  .calc-form { grid-column: 7 / 13; display: grid; grid-template-columns: 1fr; gap: 18px; background: #fff; color: var(--ink); padding: clamp(20px, 3vw, 36px); }
+  .cf { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 16px; border: 0; padding: 0; margin: 0; }
+  .cf input[type="number"] { font: inherit; font-weight: 500; padding: 10px 12px; border: 1px solid var(--muted); width: 100%; max-width: 200px; }
+  .cf-share legend { margin-bottom: 8px; }
+  .cf-share { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+  .cf-share label { font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+  .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 2px solid var(--ink); padding-top: 16px; }
+  .calc-out p { display: flex; flex-direction: column; gap: 4px; }
+  .co-n { font-size: clamp(22px, 2.2vw, 30px); font-weight: 750; letter-spacing: -0.02em; }
+  .co-amber { color: var(--navy); box-shadow: inset 0 -6px 0 var(--amber); justify-self: start; width: fit-content; }
+  .co-l { font-size: 14px; color: var(--muted); }
+  .calc-note { font-size: 14px; color: var(--muted); }
+  .calc-form .btn { justify-self: start; }
+  @media (max-width: 860px) { .calc-head, .calc-form { grid-column: 1 / -1; } .calc-out { grid-template-columns: 1fr; } }
+</style>

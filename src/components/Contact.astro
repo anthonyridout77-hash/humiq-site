@@ -6,9 +6,10 @@ const expect = [
   { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
 ];
-const industries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'IT provider', 'Other'];
+const baseIndustries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'Other'];
 interface Props { industry?: string; heading?: string; lede?: string }
 const { industry, heading = "Where do your team's hours go?", lede = "Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing." } = Astro.props;
+const industries = industry === 'IT provider' ? ['IT provider', ...baseIndustries] : baseIndustries;
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
   <div class="wrap grid contact sec">
@@ -36,7 +37,7 @@ const { industry, heading = "Where do your team's hours go?", lede = "Give us 20
           <label class="f f-wide"><span>What would you most like AI to sort out in your business? <em>(optional)</em></span>
             <textarea name="help" rows="3" placeholder="For example: answers live in people's heads, everyone uses a different AI, the same admin is done by hand."></textarea>
           </label>
-          <label class="f-check f-wide"><input type="checkbox" name="privacy_check" value="Yes" /><span>Include the free AI privacy check for the new 10 December rules</span></label>
+          <label class="f-check f-wide"><input type="checkbox" name="privacy_check" value="Yes" /><span>Include the free AI privacy check for the privacy rules that started on 10 December 2026</span></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </div>
         <p class="enq-err" role="alert" data-enq-err hidden>Please fill in the highlighted fields.</p>

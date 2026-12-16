@@ -9,6 +9,8 @@ import HeroBrain from './HeroBrain.astro';
 import Software from './Software.astro';
 import PrivacyCheck from './PrivacyCheck.astro';
 import Security from './Security.astro';
+import Calculator from './Calculator.astro';
+import Promises from './Promises.astro';
 import CaseStudy from './CaseStudy.astro';
 import About from './About.astro';
 import Faq from './Faq.astro';
@@ -96,6 +98,7 @@ const schema = [
       </div>
     </section>
 
+    <Calculator />
     <CaseStudy sector={p.sector} />
 
     {p.proof && (
@@ -131,6 +134,7 @@ const schema = [
       </div>
     </section>
 
+    <Promises />
     <About />
     <Faq items={p.faqs} />
     <Contact industry={p.industry} />
