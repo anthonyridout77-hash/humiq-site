@@ -1,0 +1,39 @@
+---
+// Security first, with the client's IT provider. Added 16 Dec 2026 for the IT-provider partner push.
+// Keeps the IT provider in charge of access and security; links IT providers to /partners.
+const points = [
+  { t: 'Permissions are checked first', b: 'AI can reach whatever your files allow. Before anything is connected, your IT provider checks who can see what and closes old sharing links.' },
+  { t: 'Your IT provider runs the secure side', b: 'Access, security settings, hosting and backups stay with them. I don’t touch your tenancy, devices or helpdesk.' },
+  { t: 'One plan, agreed together', b: 'You get one proposal covering the AI work and the IT work, so nothing changes that either of us doesn’t know about.' },
+];
+---
+<section id="security" class="sec navy sec-it" aria-labelledby="secit-h">
+  <div class="wrap grid secit">
+    <div class="secit-head">
+      <p class="secit-eyebrow">Security first</p>
+      <h2 id="secit-h" class="h2">I work with your IT provider, not around them.</h2>
+      <p class="lead secit-lead">I set up the AI and train your team. Your IT provider keeps your systems secure. Each of us bills our own work.</p>
+    </div>
+    <ul class="secit-list">
+      {points.map((p) => <li><strong>{p.t}</strong><span>{p.b}</span></li>)}
+    </ul>
+    <p class="secit-foot">Are you an IT provider? <a href="/partners" class="textlink">See how we work with IT providers</a></p>
+  </div>
+</section>
+
+<style>
+  .secit { row-gap: 40px; }
+  .secit-head { grid-column: 1 / 10; display: flex; flex-direction: column; gap: 22px; }
+  .secit-eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .secit-head .h2 { color: #fff; max-width: 20ch; }
+  .secit-lead { color: var(--on-navy); max-width: 50ch; }
+  .secit-list { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
+  .secit-list li { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--amber); padding-top: 18px; color: var(--on-navy); }
+  .secit-list strong { font-size: 19px; color: #fff; }
+  .secit-foot { grid-column: 1 / -1; color: var(--on-navy); }
+  .secit-foot a { color: #fff; }
+  @media (max-width: 860px) {
+    .secit-head { grid-column: 1 / -1; }
+    .secit-list { grid-template-columns: 1fr; }
+  }
+</style>
