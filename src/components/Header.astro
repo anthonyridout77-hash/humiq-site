@@ -17,6 +17,7 @@ const links = [
     <a href={home ? '#top' : '/'} aria-label="humIQ home" class="brand">
       <span class="logo-on-dark"><Logo variant="dark" width={128} /></span>
       <span class="logo-on-light"><Logo variant="light" width={128} /></span>
+      <span class="brand-tag">Making business hum.</span>
     </a>
     <nav class="nav-links" aria-label="Main">
       {links.map((l) => <a href={l.href} data-nav-link>{l.label}</a>)}
@@ -58,7 +59,8 @@ const links = [
 <style>
   .site-header { position: fixed; inset: 0 0 auto 0; z-index: 20; color: #fff; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
   .bar { height: var(--nav); display: flex; align-items: center; gap: 36px; }
-  .brand { display: block; line-height: 0; }
+  .brand { display: flex; flex-direction: column; gap: 5px; line-height: 0; text-decoration: none; }
+  .brand-tag { font-size: 14px; line-height: 1; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; color: inherit; opacity: 0.9; }
   .logo-on-light { display: none; }
   .nav-links { display: flex; gap: 30px; margin-left: auto; font-size: 16px; }
   .nav-links a, .header-cta { text-decoration: none; }
@@ -76,6 +78,7 @@ const links = [
 
   @media (max-width: 960px) {
     .nav-links { display: none; }
+    .brand-tag { display: none; }
     .header-cta { margin-left: auto; }
     .cta-long { display: none; }
     .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
