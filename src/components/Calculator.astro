@@ -8,7 +8,16 @@ import { BOOK_HREF } from '../data/site';
     <div class="calc-head">
       <p class="calc-tag">Free tool, 1 minute</p>
       <h2 id="calc-h" class="h2 calc-h">What is admin costing your business?</h2>
-      <p class="calc-lead">Put in your own numbers. It's a rough guide, not a quote. On the free call we'll check it against how your team actually works.</p>
+      <p class="calc-lead">Put in your own numbers. The time AI could save comes from published research, not from us. On the free call we'll check it against how your team actually works.</p>
+      <div class="calc-ev">
+        <h3 class="calc-ev-h">What the research says</h3>
+        <ul>
+          <li><b>40% less time</b> on everyday writing tasks, with better quality, in a study of 453 professionals. <a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714">MIT, published in Science, 2023</a></li>
+          <li><b>25% faster</b> on suitable tasks for 758 Boston Consulting Group consultants, but worse results on tasks AI isn't suited to. <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle">Harvard Business School, 2023</a></li>
+          <li><b>14% more issues resolved an hour</b> by 5,179 customer support agents, and 34% more for newer staff. <a href="https://www.nber.org/papers/w31161">Stanford and MIT, NBER</a></li>
+          <li><b>Up to an hour a day</b> on summarising, drafting and searching, as estimated by staff in the Australian Government's Microsoft 365 Copilot trial. <a href="https://digital.gov.au/initiatives/copilot-trial/microsoft-365-copilot-evaluation-report-full/productivity">Digital Transformation Agency, 2024</a></li>
+        </ul>
+      </div>
     </div>
     <form class="calc-form" data-calc onsubmit="return false" aria-describedby="calc-note">
       <label class="cf"><span>People on your team who do admin</span>
@@ -17,17 +26,17 @@ import { BOOK_HREF } from '../data/site';
         <input type="number" name="hours" min="1" max="40" step="1" value="10" inputmode="numeric" /></label>
       <label class="cf"><span>What an hour of their time costs you, in dollars</span>
         <input type="number" name="rate" min="20" max="300" step="5" value="45" inputmode="numeric" /></label>
-      <fieldset class="cf cf-share"><legend>How much of that admin AI could help with</legend>
-        <label><input type="radio" name="share" value="0.2" /> A little (20%)</label>
-        <label><input type="radio" name="share" value="0.3" checked /> Some (30%)</label>
-        <label><input type="radio" name="share" value="0.4" /> A lot (40%)</label>
+      <fieldset class="cf cf-share"><legend>How much of that admin time AI could save, based on published studies</legend>
+        <label><input type="radio" name="share" value="0.14" /> <span><b>Cautious, 14%.</b> Support staff resolved 14% more issues an hour with an AI assistant.</span></label>
+        <label><input type="radio" name="share" value="0.25" checked /> <span><b>Typical, 25%.</b> Consultants finished suitable tasks 25% faster with AI.</span></label>
+        <label><input type="radio" name="share" value="0.4" /> <span><b>Writing-heavy, 40%.</b> Professionals took 40% less time on writing tasks with AI.</span></label>
       </fieldset>
       <div class="calc-out" aria-live="polite">
         <p><span class="co-n" data-out="cost">$84,240</span><span class="co-l">a year spent on admin</span></p>
         <p><span class="co-n co-amber" data-out="hours">12 hours</span><span class="co-l">a week your team could get back</span></p>
         <p><span class="co-n co-amber" data-out="value">$25,272</span><span class="co-l">of staff time a year</span></p>
       </div>
-      <p id="calc-note" class="calc-note">Based on 46 working weeks a year. The 20 to 40% range is a rough guide, not a promise. Your step 1 measures the real figure before anything is built.</p>
+      <p id="calc-note" class="calc-note">Based on 46 working weeks a year. These studies measured specific tasks, not whole jobs, so we apply them to admin time only. It's a guide, not a promise: your step 1 measures the real figure before anything is built.</p>
       <a href={BOOK_HREF} class="btn" data-book>Check my numbers on a free call</a>
     </form>
   </div>
@@ -44,7 +53,7 @@ import { BOOK_HREF } from '../data/site';
     };
     const update = () => {
       const people = num('people', 1, 200), hours = num('hours', 1, 40), rate = num('rate', 20, 300);
-      const share = parseFloat((form.querySelector('input[name="share"]:checked') as HTMLInputElement)?.value ?? '0.3');
+      const share = parseFloat((form.querySelector('input[name="share"]:checked') as HTMLInputElement)?.value ?? '0.25');
       const weekly = people * hours;
       const back = weekly * share;
       (form.querySelector('[data-out="cost"]') as HTMLElement).textContent = money(weekly * rate * 46);
@@ -66,8 +75,16 @@ import { BOOK_HREF } from '../data/site';
   .cf { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 16px; border: 0; padding: 0; margin: 0; }
   .cf input[type="number"] { font: inherit; font-weight: 500; padding: 10px 12px; border: 1px solid var(--muted); width: 100%; max-width: 200px; }
   .cf-share legend { margin-bottom: 8px; }
-  .cf-share { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
-  .cf-share label { font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+  .cf-share { gap: 10px; }
+  .cf-share label { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+  .cf-share input { margin-top: 4px; flex: none; }
+  .cf-share b { font-weight: 700; }
+  .calc-ev { margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 18px; }
+  .calc-ev-h { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .calc-ev ul { list-style: none; display: grid; gap: 12px; }
+  .calc-ev li { color: var(--on-navy); font-size: 15px; line-height: 1.45; }
+  .calc-ev b { color: #fff; }
+  .calc-ev a { color: #fff; text-decoration-color: var(--amber); }
   .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 2px solid var(--ink); padding-top: 16px; }
   .calc-out p { display: flex; flex-direction: column; gap: 4px; }
   .co-n { font-size: clamp(22px, 2.2vw, 30px); font-weight: 750; letter-spacing: -0.02em; }
@@ -75,5 +92,11 @@ import { BOOK_HREF } from '../data/site';
   .co-l { font-size: 14px; color: var(--muted); }
   .calc-note { font-size: 14px; color: var(--muted); }
   .calc-form .btn { justify-self: start; }
-  @media (max-width: 860px) { .calc-head, .calc-form { grid-column: 1 / -1; } .calc-out { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .calc-head { display: contents; }
+    .calc-head > *, .calc-form { grid-column: 1 / -1; }
+    .calc-form { order: 1; }
+    .calc-ev { order: 2; }
+    .calc-out { grid-template-columns: 1fr; }
+  }
 </style>
