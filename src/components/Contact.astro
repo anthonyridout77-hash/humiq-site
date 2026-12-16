@@ -93,7 +93,9 @@ const industries = industry === 'IT provider' ? ['IT provider', ...baseIndustrie
     done.focus();
   };
 
-  document.querySelector('[data-skip-q]')?.addEventListener('click', () => showCalendar(''));
+  const track = (name: string, params: Record<string, string> = {}) => (window as any).gtag?.('event', name, { page_path: location.pathname, ...params });
+
+  document.querySelector('[data-skip-q]')?.addEventListener('click', () => { track('calendar_open', { method: 'skip_questions' }); showCalendar(''); });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -121,6 +123,9 @@ const industries = industry === 'IT provider' ? ['IT provider', ...baseIndustrie
     } catch (_) {
       // Never block a booking because the email step failed.
     }
+    // Counts the enquiry only. No name, email or answers are sent to Analytics.
+    track('generate_lead', { business_type: data.industry || '', privacy_check: data.privacy_check ? 'yes' : 'no' });
+    track('calendar_open', { method: 'enquiry_form' });
     showCalendar(data.name || '');
   });
 
