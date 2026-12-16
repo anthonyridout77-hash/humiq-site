@@ -3,10 +3,10 @@ import { BOOK_HREF } from '../data/site';
 // Each row is tagged health, trades or both. The switch shows one sector at a time; without JavaScript every row shows.
 const rows = [
   { for: 'health', step: '1', name: 'Practice Pilot', who: 'For health practices', time: '14 days', price: '$1,950', note: 'fixed, half credited to step 2', body: 'I pick one front-desk admin job, time it with your team, and have AI doing the first draft within 14 days. You sign off the before-and-after hours.' },
-  { for: 'trades', step: '1', name: 'Time-Back Review', who: 'For trades and other businesses', time: '2 weeks', price: '$6,500', note: 'fixed, half credited to step 2', body: "I map where your team's hours go, cost each job and rank the fixes by payback. One quick win is live before I leave." },
-  { for: 'health', step: '2', name: 'The humIQ system', who: 'Health package', time: '4 to 6 weeks', price: '$12,500', note: 'fixed', body: 'Your company brain set up and loaded, the right AI tool set up for each person, an AI policy and staff rules, your 2 or 3 biggest time-wasters handed to AI, your team trained, a one-page how-to for every tool and a 30-day warranty.' },
-  { for: 'trades', step: '2', name: 'The humIQ system', who: 'Trades build', time: '4 to 6 weeks', price: '$16,500', note: 'fixed', body: 'Your company brain set up and loaded, the right AI tool set up for each person, an AI policy and staff rules, your 2 or 3 biggest time-wasters handed to AI, your team trained, a one-page how-to for every tool and a 30-day warranty.' },
-  { for: 'both', step: '3', name: 'AI champion, ongoing', who: 'After the warranty', time: 'Monthly', price: 'From $1,500', note: 'a month, up to $4,000, month to month', body: 'I measure the hours saved against the starting point, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.' },
+  { for: 'trades', step: '1', name: 'AI review', who: 'For trades and other businesses', time: '2 weeks', price: '$6,500', note: 'fixed, half credited to step 2', body: "I map where your team's hours go, cost each job and rank the fixes by payback. One quick win is live before I leave." },
+  { for: 'health', step: '2', name: 'Implementation', who: 'The humIQ system, health package', time: '4 to 6 weeks', price: '$12,500', note: 'fixed', body: 'Your company brain set up and loaded, the right AI tool set up for each person, an AI policy and staff rules, your 2 or 3 biggest time-wasters handed to AI, your team trained, a one-page how-to for every tool and a 30-day warranty.' },
+  { for: 'trades', step: '2', name: 'Implementation', who: 'The humIQ system, trades build', time: '4 to 6 weeks', price: '$16,500', note: 'fixed', body: 'Your company brain set up and loaded, the right AI tool set up for each person, an AI policy and staff rules, your 2 or 3 biggest time-wasters handed to AI, your team trained, a one-page how-to for every tool and a 30-day warranty.' },
+  { for: 'both', step: '3', name: 'AI champion', who: 'Ongoing, after the warranty', time: 'Monthly', price: 'From $1,500', note: 'a month, up to $4,000, month to month', body: 'I measure the hours saved against the starting point, build the next tool, train new staff and keep your rules current. Senior help without a full-time hire.' },
 ];
 const offers = [
   { for: 'health', start: 'a health practice pays $13,475 for steps 1 and 2 together, after the credit.', founding: 'the first 3 practices to sign up for step 2 by 31 March 2027 pay $10,000 for the health package instead of $12,500.' },
@@ -43,7 +43,7 @@ const offers = [
         ))}
       </tbody>
     </table>
-    <p class="caption addons">Also available, quoted on top: larger automation builds, dashboards, and AI phone answering for trades. Your software licences are paid directly by you. All prices exclude GST.</p>
+    <p class="caption addons">Also available, quoted on top: larger automation builds, dashboards, and AI phone answering for trades. Teams over 50 staff start with the same review, and implementation is quoted once we know the scope. Your software licences are paid directly by you. All prices exclude GST.</p>
     <div class="svc-cta">
       <p class="h3">Not sure which step fits? Start with a free 20-minute call.</p>
       <a href={BOOK_HREF} class="btn btn-navy" data-book>Book a free call</a>

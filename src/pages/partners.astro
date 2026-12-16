@@ -1,28 +1,54 @@
 ---
-// For Brisbane IT providers (MSPs). Direction from the 16 Dec 2026 IT partner call:
+// For Brisbane IT providers (MSPs). Direction from the 16 Dec 2026 IT partner call, matched to the partner deck and proposal:
 // humIQ is the AI champion at the front end, the IT provider owns secure implementation.
-// Keep commercial terms (referral rate, day rates) off this page until a partner pilot has been reviewed.
-// Never name a specific IT provider here until a partnership is signed.
+// Commercial model shown here (16 Dec 2026): one joint proposal, two invoices, 10% referral on first-year fees both ways,
+// three-client pilot with no retainer and no exclusivity. Client prices are the site's own published prices.
+// Never name a specific IT provider here until a partnership is signed. No price for teams over 50 staff until Anthony confirms one.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
 import StickyBook from '../components/StickyBook.astro';
 import { BOOK_HREF } from '../data/site';
 
+const heard = [
+  { t: 'Clients are asking', b: 'Most IT providers use AI themselves but hold back from selling it, because building workflows and training staff is a different job from managed support.' },
+  { t: 'Security has to come first', b: 'AI tools can reach whatever a client’s SharePoint allows. Old sharing links and loose permissions become breaches.' },
+  { t: 'Keen users still need structure', b: 'Even a client with a keen AI user needs clean data, clear rules and a plan to get real results.' },
+];
 const split = [
-  { t: 'humIQ', items: ['Finds the jobs worth fixing with the business owner', 'Writes the proposal for the AI side', 'Sets up the company brain and AI tools on the client’s own accounts', 'Writes the AI policy and trains staff', 'Measures hours saved and keeps the team using it'] },
-  { t: 'Your team', items: ['Tenancy, licences and access', 'Security settings, conditional access and two-step sign-in', 'Azure, Microsoft 365 and Google Workspace admin', 'Backups, devices and helpdesk', 'Stays the client’s IT provider, as now'] },
+  { t: 'humIQ: the AI champion', items: ['Discovery with the business owner, and the proposal', 'Finds the jobs worth fixing and ranks them by payback', 'Designs and builds the AI workflows', 'Writes the AI policy and trains staff on their own work', 'First call for the client’s AI questions, and measures hours saved'] },
+  { t: 'Your team: secure implementation', items: ['Permissions, sharing links and data clean-up', 'Access to Microsoft 365, Exchange, Azure or Google Workspace', 'Hosting and security settings, to your standard', 'Backups, devices and helpdesk', 'Stays the client’s IT provider, as now'] },
+];
+const steps = [
+  { who: 'Both', t: 'Introduce', b: 'You introduce an existing client, or I bring in a new one who needs an IT provider.' },
+  { who: 'humIQ', t: 'Discover', b: 'I meet the owner, map where the hours go and write one joint proposal.' },
+  { who: 'You', t: 'Secure', b: 'You check permissions, set up access and host the work to your standard.' },
+  { who: 'humIQ', t: 'Build and train', b: 'I build the workflow and train the team on their own work.' },
+  { who: 'Both', t: 'Support', b: 'I answer the AI questions. You keep running the IT and security.' },
 ];
 const how = [
-  { t: 'One joint proposal', b: 'Each job gets one proposal the client signs off, covering both the AI and the IT work, so nobody changes anything the other team doesn’t know about.' },
-  { t: 'Each business bills its own work', b: 'You invoice your IT work and we invoice the AI work, so the client gets two clear invoices.' },
-  { t: 'Referrals both ways', b: 'Clients who ask you about AI come to us. Our clients who need IT work go to you.' },
-  { t: 'We never take your client', b: 'We don’t do helpdesk, devices or infrastructure, and we won’t compete for them.' },
+  { t: 'One proposal, two invoices', b: 'The client signs one proposal, with both brands on it, covering the AI work and the IT work. You invoice your part at your prices, and I invoice mine. Neither of us takes a cut of the other’s work.' },
+  { t: 'Referrals pay both ways', b: '10% of first-year fees on any work one of us introduces to the other.' },
+  { t: 'You stay the IT provider and account lead', b: 'I don’t sell IT services, helpdesk, devices, hosting or licences, and I won’t compete for them. Every new client I bring needs an IT provider.' },
+  { t: 'Nothing goes live until you’ve checked it', b: 'Access, hosting and backups are signed off by you before any AI workflow is switched on.' },
+  { t: 'Either side can stop after any client', b: 'No lock-in for you or for me. If it isn’t working, we say so and stop.' },
+  { t: 'Claude first, Copilot where it’s already in', b: 'I lead with Claude and work with Microsoft Copilot where a client already has it. Licences are sold and managed by you.' },
+];
+const packages = [
+  { name: 'AI review', what: 'Find where the business loses time, rank the fixes, and set AI rules for staff and data.', time: '2 weeks', price: '$6,500', note: 'Half credited to implementation.' },
+  { name: 'Implementation', what: 'The company brain and one to three AI workflows, such as inbox triage, quoting or document search, plus staff training and a 30-day warranty.', time: '4 to 6 weeks', price: 'From $16,500', note: 'Health practices from $12,500.' },
+  { name: 'AI champion', what: 'A named person to keep AI running, fix problems, train new staff and add workflows.', time: 'Monthly', price: '$1,500 to $4,000', note: 'Month to month.' },
+];
+const pilot = [
+  { t: 'A joint AI readiness session', b: 'For your clients. I bring the structure and real examples. You cover security.' },
+  { t: 'Three pilot clients', b: 'Each starts with an AI review or one workflow, on a joint proposal.' },
+  { t: 'Measured results', b: 'I measure each client before and after: hours saved per week and what that time is worth.' },
+  { t: 'A review after the third client', b: 'We agree together what continues, and on what terms.' },
 ];
 ---
 <Base
   title="AI Partner for Brisbane IT Providers | humIQ"
-  description="Your clients are asking about AI. humIQ handles the AI side, from finding the jobs worth fixing to training staff, while you keep the secure set-up underneath. For Brisbane IT providers."
+  description="Your clients are asking about AI. humIQ leads discovery, building, training and adoption while you keep security, hosting and managed IT. One proposal, two invoices, and a three-client pilot with no retainer."
 >
   <Header home={false} />
   <main id="main">
@@ -30,32 +56,111 @@ const how = [
       <div class="wrap pt-hero-in">
         <p class="pt-crumb"><a href="/">humIQ</a> <span aria-hidden="true">/</span> For IT providers</p>
         <h1 class="display pt-h">Your clients are asking about AI. We can take that part.</h1>
-        <p class="pt-sub">You keep the secure set-up: tenancy, access, security and backups. humIQ does the AI side: working out where it saves time, setting up the company brain and tools, and getting the team to actually use them.</p>
+        <p class="pt-sub">humIQ leads the AI work: discovery with the owner, building the workflows, training the team and making sure they use it. You keep what you already do well: security, access, hosting and managed IT.</p>
         <div class="pt-acts">
           <a href={BOOK_HREF} class="btn" data-book>Book a 20-minute call</a>
+          <a href="#pilot" class="pt-link">See the pilot offer</a>
         </div>
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="pt-split-h">
+    <section class="sec" aria-labelledby="pt-heard-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-heard-h" class="h2 pt-wide">What IT providers tell us.</h2>
+        <ul class="pt-cards pt-wide">
+          {heard.map((h) => <li><strong>{h.t}</strong><span>{h.b}</span></li>)}
+        </ul>
+        <p class="lead pt-wide pt-punch">Security first, then AI. That order only works if we do it together.</p>
+      </div>
+    </section>
+
+    <section class="sec cool" aria-labelledby="pt-split-h">
       <div class="wrap grid pt-grid">
         <h2 id="pt-split-h" class="h2 pt-wide">Who does what.</h2>
+        <p class="body pt-wide">humIQ at the front. You at the back. Neither of us crosses into the other’s lane.</p>
         {split.map((s) => (
           <div class="pt-col">
             <h3 class="h3">{s.t}</h3>
             <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
           </div>
         ))}
+        <p class="body pt-wide pt-eg"><strong>Example, inbox triage:</strong> I design the workflow and the rules with the client’s team. You grant the mailbox access and set the controls behind it.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pt-steps-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-steps-h" class="h2 pt-wide">How a job runs.</h2>
+        <ol class="pt-steps pt-wide">
+          {steps.map((s, i) => (
+            <li>
+              <span class="pt-num">{i + 1}</span>
+              <span class="pt-who">{s.who}</span>
+              <strong>{s.t}</strong>
+              <span>{s.b}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="body pt-wide">You are involved from the first step, so access and security are never an afterthought.</p>
       </div>
     </section>
 
     <section class="sec cool" aria-labelledby="pt-how-h">
       <div class="wrap grid pt-grid">
-        <h2 id="pt-how-h" class="h2 pt-wide">How we'd work together.</h2>
+        <h2 id="pt-how-h" class="h2 pt-wide">The ground rules.</h2>
         <ul class="pt-how pt-wide">
           {how.map((h) => <li><strong>{h.t}</strong><span>{h.b}</span></li>)}
         </ul>
-        <p class="body pt-wide">We’re looking for a small number of Brisbane IT providers to work with in 2027. If that could be you, book a call with Anthony.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pt-pkg-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-pkg-h" class="h2 pt-wide">What your clients pay humIQ.</h2>
+        <p class="body pt-wide">Fixed prices, excluding GST. They are the same prices as on this website, so a client pays the same whether you introduce them or not.</p>
+        <ul class="pt-pkgs pt-wide">
+          {packages.map((p) => (
+            <li>
+              <h3 class="h3">{p.name}</h3>
+              <p class="pt-price">{p.price}</p>
+              <p class="pt-meta">{p.time}. {p.note}</p>
+              <p class="pt-what">{p.what}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="body pt-wide">Health practices can start smaller, with a 14-day Practice Pilot for $1,950. Teams over 50 staff start with the same AI review, and implementation is quoted once we know the scope. Your security work, hosting, licences and managed IT are priced by you.</p>
+      </div>
+    </section>
+
+    <section class="sec cool" aria-labelledby="pt-tools-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-tools-h" class="h2 pt-wide">Which AI tools?</h2>
+        <div class="pt-wide pt-prose">
+          <p class="lead">Usually Claude, and always on the client’s own accounts.</p>
+          <p class="body">I usually set teams up on Claude business plans. They write well and connect to Microsoft 365 (SharePoint, OneDrive and Outlook) and Google Workspace. Where a client already has Microsoft Copilot, I work with that instead. Licences are sold and managed by you. Either way the company brain lives in the client’s own SharePoint or Google Drive, under the permissions you manage, so they can change tools later without starting again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="sec navy" aria-labelledby="pt-pilot-h">
+      <div class="wrap grid pt-grid">
+        <p class="pt-eyebrow pt-wide">The offer</p>
+        <h2 id="pt-pilot-h" class="h2 pt-wide pt-pilot-h">Try it with three clients first.</h2>
+        <p class="lead pt-wide pt-pilot-lead">A three-client pilot in February and March 2027. No retainer, no exclusivity and no cost to you.</p>
+        <ol class="pt-pilot pt-wide">
+          {pilot.map((p) => <li><strong>{p.t}</strong><span>{p.b}</span></li>)}
+        </ol>
+        <p class="pt-wide"><a href={BOOK_HREF} class="btn" data-book>Talk about a pilot</a></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pt-me-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-me-h" class="h2 pt-wide">Who you'd work with.</h2>
+        <div class="pt-wide pt-prose">
+          <p class="lead">Anthony Ridout. Trained in IT, proven in business.</p>
+          <p class="body">I hold Microsoft (MCSE: Security) and Cisco (CCNA) certifications from early in my career, a degree in computer and electrical engineering and an MBA, and I completed a Johns Hopkins University certificate in generative and agentic AI in 2026. I ran BridgeFab for 18 years and grew it to more than 50 people before it was sold in 2025. I understand your side, and I’ve sat where your clients sit. <a href="/#about" class="textlink">More about me</a></p>
+        </div>
       </div>
     </section>
 
@@ -70,17 +175,47 @@ const how = [
   .pt-crumb { font-size: 15px; color: var(--on-navy); }
   .pt-crumb a { color: #fff; }
   .pt-h { color: #fff; max-width: 18ch; }
-  .pt-sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--on-navy); max-width: 56ch; }
+  .pt-sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--on-navy); max-width: 58ch; }
+  .pt-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .pt-link { color: #fff; font-weight: 650; text-decoration: underline; }
   .pt-grid { row-gap: 28px; align-items: start; }
   .pt-wide { grid-column: 1 / -1; }
+  .pt-punch { color: var(--ink); max-width: 40ch; }
+  .pt-cards, .pt-how { list-style: none; display: grid; gap: 28px clamp(20px, 3vw, 48px); }
+  .pt-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pt-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-cards li, .pt-how li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ink); padding-top: 16px; color: var(--body); }
+  .pt-cards li { border-top: 3px solid var(--amber); }
+  .pt-cards strong, .pt-how strong { color: var(--ink); font-size: 19px; }
   .pt-col { grid-column: span 6; border-top: 3px solid var(--amber); padding-top: 18px; }
   .pt-col ul { list-style: none; margin-top: 10px; }
   .pt-col li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
-  .pt-how { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
-  .pt-how li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ink); padding-top: 16px; color: var(--body); }
-  .pt-how strong { color: var(--ink); font-size: 19px; }
+  .pt-eg { margin-top: 8px; }
+  .pt-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  .pt-steps li { display: flex; flex-direction: column; gap: 6px; background: var(--cool); padding: 22px 20px; border-top: 4px solid var(--navy); color: var(--body); }
+  .pt-steps strong { color: var(--ink); font-size: 19px; }
+  .pt-num { font-size: 34px; font-weight: 750; line-height: 1; color: var(--navy); }
+  .pt-who { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .pt-pkgs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .pt-pkgs li { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--rule); border-top: 4px solid var(--amber); padding: 26px 24px; }
+  .pt-price { font-size: clamp(28px, 2.6vw, 36px); font-weight: 750; color: var(--ink); line-height: 1.1; }
+  .pt-meta { font-size: 15px; color: var(--muted); }
+  .pt-what { color: var(--body); margin-top: 6px; }
+  .pt-prose { display: flex; flex-direction: column; gap: 18px; max-width: 70ch; }
+  .pt-prose .lead { color: var(--ink); }
+  .pt-eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .pt-pilot-h { color: #fff; max-width: 20ch; }
+  .pt-pilot-lead { color: var(--on-navy); max-width: 46ch; }
+  .pt-pilot { list-style: none; counter-reset: p; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 8px 0 12px; }
+  .pt-pilot li { counter-increment: p; display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--amber); padding-top: 16px; color: var(--on-navy); }
+  .pt-pilot li::before { content: counter(p); font-size: 28px; font-weight: 750; color: var(--amber); line-height: 1; }
+  .pt-pilot strong { color: #fff; font-size: 19px; }
+  @media (max-width: 1100px) {
+    .pt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pt-pilot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 860px) {
     .pt-col { grid-column: 1 / -1; }
-    .pt-how { grid-template-columns: 1fr; }
+    .pt-cards, .pt-how, .pt-pkgs, .pt-steps, .pt-pilot { grid-template-columns: 1fr; }
   }
 </style>

@@ -1,7 +1,7 @@
 ---
 // "Why humIQ" against the options a buyer is really weighing. No competitor is named.
 // humIQ comes first so it is on screen on phones without sideways scrolling.
-const cols = ['humIQ', 'Do it yourself', "Your IT provider's Copilot rollout", 'A large AI consultancy'];
+const cols = ['humIQ', 'Do it yourself', 'An AI licence rollout on its own', 'A large AI consultancy'];
 const rows: { q: string; a: string[] }[] = [
   { q: 'Price', a: ['Fixed. From $1,950 (health), $6,500 (trades)', 'Licences only', 'Licences plus setup', 'Often $40,000 or more'] },
   { q: 'Starts with your actual admin jobs', a: ['Yes, measured first', 'Rarely', 'Sometimes', 'Yes'] },
@@ -14,7 +14,7 @@ const rows: { q: string; a: string[] }[] = [
 <section id="why" class="sec why-sec" aria-labelledby="why-h">
   <div class="wrap">
     <h2 id="why-h" class="h2 why-h">Why humIQ, and not the other ways to do it.</h2>
-    <p class="lead why-lead">You have four real options. Here's how they compare, honestly. Good IT providers and larger firms do some of this well. If one of the others suits you better, I'll say so on the call.</p>
+    <p class="lead why-lead">You have four real options. Here's how they compare, honestly. Good IT providers and larger firms do some of this well, and I work alongside your IT provider rather than instead of them. If one of the others suits you better, I'll say so on the call.</p>
     <div class="why-scroll" tabindex="0" role="region" aria-labelledby="why-h">
       <table class="why-t">
         <thead><tr><th scope="col"><span class="sr">Question</span></th>{cols.map((c, i) => <th scope="col" class={i === 0 ? 'us' : ''}>{c}</th>)}</tr></thead>
