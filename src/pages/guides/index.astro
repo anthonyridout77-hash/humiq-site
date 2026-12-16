@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Contact from '../../components/Contact.astro';
+import StickyBook from '../../components/StickyBook.astro';
+const guides = [
+  { href: '/guides/ai-privacy-rules', t: 'AI and your privacy policy: the rules that started on 10 December 2026', b: 'What changed, who it covers and five steps to take now.' },
+  { href: '/guides/ai-policy-health-practice', t: 'How to write an AI policy for your health practice', b: 'Approved tools, what never goes into AI, sign-off, AI scribes and training.' },
+];
+---
+<Base title="Plain-English AI Guides for Small Business | humIQ" description="Short, plain-English guides on using AI safely in a small business or health practice, from humIQ in Brisbane.">
+  <Header home={false} />
+  <main id="main">
+    <section id="top" class="hero navy gi-hero">
+      <div class="wrap gi-in">
+        <p class="gi-crumb"><a href="/">humIQ</a> <span aria-hidden="true">/</span> Guides</p>
+        <h1 class="h2 gi-h">Plain-English guides to AI at work.</h1>
+        <p class="lead gi-lede">Short reads for owners and practice managers. No jargon, and sources linked.</p>
+      </div>
+    </section>
+    <section class="sec">
+      <ul class="wrap gi-list">
+        {guides.map((g) => <li><a href={g.href}><span class="h3">{g.t}</span><span class="body">{g.b}</span></a></li>)}
+      </ul>
+    </section>
+    <Contact />
+  </main>
+  <StickyBook />
+</Base>
+
+<style>
+  .gi-hero { padding: calc(var(--nav) + 56px) 0 56px; }
+  .gi-in { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .gi-crumb { font-size: 15px; color: var(--on-navy); }
+  .gi-crumb a { color: #fff; }
+  .gi-h { color: #fff; }
+  .gi-lede { color: var(--on-navy); }
+  .gi-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); }
+  .gi-list a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding-top: 18px; border-top: 3px solid var(--amber); color: inherit; text-decoration: none; }
+  .gi-list a:hover .h3, .gi-list a:focus-visible .h3 { text-decoration: underline; }
+  .gi-list .body { color: var(--body); }
+  @media (max-width: 860px) { .gi-list { grid-template-columns: 1fr; } }
+</style>

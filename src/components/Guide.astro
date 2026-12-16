@@ -1,0 +1,92 @@
+---
+/**
+ * Layout for a plain-English guide (src/pages/guides/*). Article schema, breadcrumb, sources list
+ * and the standard booking section. Guides are general information, never legal advice.
+ */
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Contact from './Contact.astro';
+import StickyBook from './StickyBook.astro';
+
+interface Props {
+  slug: string;
+  title: string;        // page <title>
+  description: string;
+  h1: string;
+  lede: string;
+  updated: string;      // e.g. '16 December 2026'
+  updatedIso: string;   // e.g. '2026-12-16'
+  sources: { label: string; href: string }[];
+  industry?: string;
+  ctaHeading?: string;
+  ctaLede?: string;
+}
+const p = Astro.props;
+const url = `https://www.humiq.com.au/guides/${p.slug}`;
+const schema = [
+  {
+    '@type': 'Article',
+    headline: p.h1,
+    description: p.description,
+    datePublished: p.updatedIso,
+    dateModified: p.updatedIso,
+    author: { '@type': 'Person', name: 'Anthony Ridout' },
+    publisher: { '@id': 'https://www.humiq.com.au/#business' },
+    mainEntityOfPage: url,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'humIQ', item: 'https://www.humiq.com.au/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.humiq.com.au/guides' },
+      { '@type': 'ListItem', position: 3, name: p.h1, item: url },
+    ],
+  },
+];
+---
+<Base title={p.title} description={p.description} schema={schema}>
+  <Header home={false} />
+  <main id="main">
+    <section id="top" class="hero navy gd-hero">
+      <div class="wrap gd-hero-in">
+        <p class="gd-crumb"><a href="/">humIQ</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
+        <h1 class="h2 gd-h1">{p.h1}</h1>
+        <p class="lead gd-lede">{p.lede}</p>
+        <p class="gd-meta">By Anthony Ridout, humIQ. Last updated {p.updated}. General information, not legal advice.</p>
+      </div>
+    </section>
+    <article class="wrap gd">
+      <div class="gd-body">
+        <slot />
+        <h2>Sources</h2>
+        <ul>
+          {p.sources.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </article>
+    <Contact industry={p.industry} heading={p.ctaHeading} lede={p.ctaLede} />
+  </main>
+  <StickyBook />
+</Base>
+
+<style>
+  .gd-hero { padding: calc(var(--nav) + 56px) 0 56px; }
+  .gd-hero-in { max-width: calc(760px + 2 * var(--pad-x)); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .gd-crumb { font-size: 15px; color: var(--on-navy); }
+  .gd-crumb a { color: #fff; }
+  .gd-h1 { color: #fff; }
+  .gd-lede { color: var(--on-navy); max-width: 60ch; }
+  .gd-meta { font-size: 15px; color: var(--on-navy); }
+  .gd { max-width: calc(760px + 2 * var(--pad-x)); padding-top: clamp(24px, 4vh, 40px); padding-bottom: clamp(64px, 10vh, 112px); }
+  .gd-body { font-size: 18px; line-height: 1.65; color: var(--body); }
+  .gd-body :global(h2) { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); margin: 48px 0 14px; }
+  .gd-body :global(h3) { font-size: 20px; font-weight: 700; color: var(--ink); margin: 28px 0 8px; }
+  .gd-body :global(p) { margin: 14px 0; }
+  .gd-body :global(ul), .gd-body :global(ol) { padding-left: 1.3em; margin: 14px 0; }
+  .gd-body :global(li) { margin: 8px 0; }
+  .gd-body :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .gd-body :global(strong) { color: var(--ink); }
+  .gd-body :global(.gd-box) { margin: 28px 0; padding: 20px 24px; background: var(--cool); border-left: 4px solid var(--amber); }
+  .gd-body :global(.gd-box p:first-child) { margin-top: 0; }
+  .gd-body :global(.gd-box p:last-child) { margin-bottom: 0; }
+</style>
