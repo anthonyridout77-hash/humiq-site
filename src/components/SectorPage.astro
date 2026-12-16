@@ -8,7 +8,6 @@ import Header from './Header.astro';
 import HeroBrain from './HeroBrain.astro';
 import Software from './Software.astro';
 import PrivacyCheck from './PrivacyCheck.astro';
-import Security from './Security.astro';
 import Calculator from './Calculator.astro';
 import Promises from './Promises.astro';
 import CaseStudy from './CaseStudy.astro';
@@ -98,7 +97,7 @@ const schema = [
       </div>
     </section>
 
-    <Calculator />
+    <Calculator sector={p.sector} />
     <CaseStudy sector={p.sector} />
 
     {p.proof && (
@@ -112,7 +111,6 @@ const schema = [
     )}
 
     <Software sector={p.sector} />
-    <Security />
     <PrivacyCheck sector={p.sector} />
 
     <section id="pricing" class="sec cool" aria-labelledby="pricing-h">
