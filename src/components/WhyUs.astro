@@ -1,15 +1,16 @@
 ---
 // "Why humIQ" against the options a buyer is really weighing. No competitor is named.
-const cols = ['Do it yourself', "Your IT provider's Copilot rollout", 'A large AI consultancy', 'humIQ'];
+// humIQ comes first so it is on screen on phones without sideways scrolling.
+const cols = ['humIQ', 'Do it yourself', "Your IT provider's Copilot rollout", 'A large AI consultancy'];
 const rows: { q: string; a: string[] }[] = [
-  { q: 'Price', a: ['Licences only', 'Licences plus setup', 'Often $40,000 or more', 'Fixed. From $1,950 (health), $6,500 (trades)'] },
-  { q: 'Starts with your actual admin jobs', a: ['Rarely', 'Sometimes', 'Yes', 'Yes, measured first'] },
-  { q: 'One shared company brain', a: ['No', 'Sometimes', 'Yes', 'Yes'] },
-  { q: 'AI policy and staff training', a: ['No', 'Sometimes', 'Yes', 'Yes'] },
-  { q: 'On your own accounts', a: ['Yes', 'Yes', 'Varies', 'Yes'] },
-  { q: 'Someone keeps it working', a: ['No', 'IT side only', 'At extra cost', 'Yes, on a monthly plan'] },
-  { q: 'Custom software built from scratch', a: ['No', 'Sometimes', 'Yes', 'Quoted separately'] },
-  { q: 'Built for 5 to 100 staff', a: ['Yes', 'Yes', 'Rarely', 'Yes'] },
+  { q: 'Price', a: ['Fixed. From $1,950 (health), $6,500 (trades)', 'Licences only', 'Licences plus setup', 'Often $40,000 or more'] },
+  { q: 'Starts with your actual admin jobs', a: ['Yes, measured first', 'Rarely', 'Sometimes', 'Yes'] },
+  { q: 'One shared company brain', a: ['Yes', 'No', 'Sometimes', 'Yes'] },
+  { q: 'AI policy and staff training', a: ['Yes', 'No', 'Sometimes', 'Yes'] },
+  { q: 'On your own accounts', a: ['Yes', 'Yes', 'Yes', 'Varies'] },
+  { q: 'Someone keeps it working', a: ['Yes, on a monthly plan', 'No', 'IT side only', 'At extra cost'] },
+  { q: 'Custom software built from scratch', a: ['Quoted separately', 'No', 'Sometimes', 'Yes'] },
+  { q: 'Built for 5 to 100 staff', a: ['Yes', 'Yes', 'Yes', 'Rarely'] },
 ];
 ---
 <section id="why" class="sec why-sec" aria-labelledby="why-h">
@@ -18,10 +19,10 @@ const rows: { q: string; a: string[] }[] = [
     <p class="lead why-lead">You have four real options. Here's how they compare, honestly. Good IT providers and larger firms do some of this well. If one of the others suits you better, we'll say so on the call.</p>
     <div class="why-scroll" tabindex="0" role="region" aria-labelledby="why-h">
       <table class="why-t">
-        <thead><tr><th scope="col"><span class="sr">Question</span></th>{cols.map((c, i) => <th scope="col" class={i === 3 ? 'us' : ''}>{c}</th>)}</tr></thead>
+        <thead><tr><th scope="col"><span class="sr">Question</span></th>{cols.map((c, i) => <th scope="col" class={i === 0 ? 'us' : ''}>{c}</th>)}</tr></thead>
         <tbody>
           {rows.map((r) => (
-            <tr><th scope="row">{r.q}</th>{r.a.map((v, i) => <td class={i === 3 ? 'us' : ''}>{v}</td>)}</tr>
+            <tr><th scope="row">{r.q}</th>{r.a.map((v, i) => <td class={i === 0 ? 'us' : ''}>{v}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -38,6 +39,7 @@ const rows: { q: string; a: string[] }[] = [
   .why-t th, .why-t td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--body); }
   .why-t thead th { font-size: 15px; font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--ink); }
   .why-t tbody th { font-weight: 650; color: var(--ink); width: 26%; }
-  .why-t .us { background: var(--cool); padding-left: 16px; font-weight: 650; color: var(--ink); border-left: 3px solid var(--amber); }
+  .why-t .us { background: var(--cool); padding-left: 16px; padding-right: 20px; font-weight: 650; color: var(--ink); border-left: 3px solid var(--amber); }
+  .why-t .us + td, .why-t .us + th { padding-left: 16px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
