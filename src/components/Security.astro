@@ -1,47 +1,28 @@
 ---
-// Who does what: humIQ is the AI champion; the client's IT provider owns the secure set-up underneath.
-// Direction from the 16 Dec 2026 IT partner call. Never name a specific IT provider here until a partnership is signed.
-const ours = [
-  'Find the jobs worth fixing and measure the hours they take',
-  'Set up the company brain and the AI tools your team uses',
-  'Write your AI policy and train your people',
-  'Measure the hours saved and keep the team using it',
-];
-const theirs = [
-  'Accounts, licences and who can see what',
-  'Security settings and two-step sign-in',
-  'Microsoft 365 or Google admin',
-  'Backups, devices and support when something breaks',
+// Client reassurance: runs on the client's own accounts; their IT provider stays in charge of security.
+// Keep this short and client-facing. The IT provider pitch lives only on /partners (footer link).
+// Never name a specific IT provider here until a partnership is signed.
+const points = [
+  { t: 'On your own accounts', b: 'Everything runs on the Microsoft 365 or Google Workspace you already pay for. Nothing sits on ours.' },
+  { t: 'Your IT provider stays in charge', b: 'Logins, security settings and backups stay with your IT provider. We agree one plan with them before anything changes.' },
+  { t: 'Your sign-off first', b: 'Nothing we build goes live until you sign it off, and you can see who has access to what.' },
 ];
 ---
 <section id="security" class="sec sec-sec" aria-labelledby="sec-h">
   <div class="wrap grid sec-in">
-    <div class="sec-head">
-      <h2 id="sec-h" class="h2">We bring the AI. Your IT provider keeps it secure.</h2>
-      <p class="lead">humIQ is your AI champion: the person who works out where AI saves time, sets it up and gets your team using it. The secure set-up underneath is IT work, and it stays with IT people. We agree one plan with you and your IT provider, and nothing changes on your systems until you've signed it off.</p>
-    </div>
-    <div class="sec-col">
-      <h3 class="sec-ch">What humIQ does</h3>
-      <ul class="sec-list">{ours.map((i) => <li>{i}</li>)}</ul>
-    </div>
-    <div class="sec-col">
-      <h3 class="sec-ch">What your IT provider does</h3>
-      <ul class="sec-list">{theirs.map((i) => <li>{i}</li>)}</ul>
-    </div>
-    <p class="sec-foot body">No IT provider? We can introduce you to one. <a class="textlink" href="/partners">IT providers: work with us</a></p>
+    <h2 id="sec-h" class="h2 sec-h">Safe on your systems. Your IT provider stays in charge.</h2>
+    <ul class="sec-pts">
+      {points.map((p) => <li><strong>{p.t}</strong><span>{p.b}</span></li>)}
+    </ul>
   </div>
 </section>
 
 <style>
   .sec-sec { border-top: 1px solid var(--rule); }
-  .sec-in { row-gap: 36px; align-items: start; }
-  .sec-head { grid-column: 1 / 10; display: flex; flex-direction: column; gap: 22px; }
-  .sec-head .lead { color: var(--body); max-width: 60ch; }
-  .sec-col { grid-column: span 6; border-top: 3px solid var(--amber); padding-top: 18px; }
-  .sec-col:last-of-type { border-top-color: var(--ink); }
-  .sec-ch { font-size: 19px; font-weight: 750; color: var(--ink); }
-  .sec-list { list-style: none; margin-top: 10px; }
-  .sec-list li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
-  .sec-foot { grid-column: 1 / -1; color: var(--body); }
-  @media (max-width: 860px) { .sec-in > * { grid-column: 1 / -1 !important; } }
+  .sec-in { row-gap: 32px; }
+  .sec-h { grid-column: 1 / 10; font-size: clamp(30px, 3.4vw, 48px); }
+  .sec-pts { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); }
+  .sec-pts li { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--amber); padding-top: 18px; color: var(--body); }
+  .sec-pts strong { font-size: 19px; color: var(--ink); }
+  @media (max-width: 860px) { .sec-h { grid-column: 1 / -1; } .sec-pts { grid-template-columns: 1fr; } }
 </style>
