@@ -2,13 +2,13 @@
 import Logo from './Logo.astro';
 import { BOOKING_EMBED_URL, PHONE, EMAIL, ENQUIRY_ENDPOINT } from '../data/site';
 const expect = [
-  { t: 'Tell us a little', b: 'Three quick answers, so the call is about your business, not ours.' },
+  { t: 'Tell me a little', b: 'Three quick answers, so the call is about your business, not ours.' },
   { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
 ];
 const baseIndustries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'Other'];
 interface Props { industry?: string; heading?: string; lede?: string }
-const { industry, heading = "Where do your team's hours go?", lede = "Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing." } = Astro.props;
+const { industry, heading = "Where do your team's hours go?", lede = "Give me 20 minutes and bring the one job that annoys you most. I'll tell you straight whether it's worth fixing." } = Astro.props;
 const industries = industry === 'IT provider' ? ['IT provider', ...baseIndustries] : baseIndustries;
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">

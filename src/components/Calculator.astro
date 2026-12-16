@@ -2,6 +2,13 @@
 // Free tool for ad traffic: what admin costs the business each year, and a rough share AI could take.
 // Honest by design: the visitor's own numbers, a stated assumption, no promise.
 import { BOOK_HREF } from '../data/site';
+interface Props { sector?: 'health' | 'trades' }
+const { sector } = Astro.props;
+// "A typical start" (steps 1 and 2 after the step 1 credit), as quoted in Services.astro. Keep in step with it.
+const STARTS = [
+  { key: 'health', label: 'a health practice', cost: 13475 },
+  { key: 'trades', label: 'a trades business', cost: 19750 },
+].filter((s) => !sector || s.key === sector);
 // Typical full-time Brisbane salaries, Dec 2026. Sources: SEEK Brisbane job ads, Hays FY26/27 guide,
 // Clerks Award minimums from 1 July 2026. Owner figure is a stated assumption.
 const ROLES = [
@@ -21,7 +28,7 @@ const hint = (salary: number) => `A $${salary.toLocaleString('en-AU')} salary pl
     <div class="calc-head">
       <p class="calc-tag">Free tool, 1 minute</p>
       <h2 id="calc-h" class="h2 calc-h">What is admin costing your business?</h2>
-      <p class="calc-lead">Put in your own numbers. The time AI could save comes from published research, not from us. On the free call we'll check it against how your team actually works.</p>
+      <p class="calc-lead">Put in your own numbers. The time AI could save comes from published research, not from me. On the free call I'll check it against how your team actually works.</p>
       <div class="calc-ev">
         <h3 class="calc-ev-h">What the research says</h3>
         <ul>
@@ -55,7 +62,8 @@ const hint = (salary: number) => `A $${salary.toLocaleString('en-AU')} salary pl
         <p><span class="co-n co-amber" data-out="hours">10 hours</span><span class="co-l">a week your team could get back</span></p>
         <p><span class="co-n co-amber" data-out="value">$21,160</span><span class="co-l">of staff time a year</span></p>
       </div>
-      <p id="calc-note" class="calc-note">Salaries are typical full-time Brisbane pay for December 2026, from <a href="https://au.seek.com/career-advice/role/office-administrator/salary/in-brisbane">SEEK job ads</a>, the Hays salary guide and the <a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides">Clerks Award</a> minimums. Based on 46 working weeks a year. These studies measured specific tasks, not whole jobs, so we apply them to admin time only. It's a guide, not a promise: your step 1 measures the real figure before anything is built.</p>
+      <p class="calc-pay" data-payback data-starts={JSON.stringify(STARTS)}></p>
+      <p id="calc-note" class="calc-note">Salaries are typical full-time Brisbane pay for December 2026, from <a href="https://au.seek.com/career-advice/role/office-administrator/salary/in-brisbane">SEEK job ads</a>, the Hays salary guide and the <a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides">Clerks Award</a> minimums. Based on 46 working weeks a year. These studies measured specific tasks, not whole jobs, so I apply them to admin time only. It's a guide, not a promise: your step 1 measures the real figure before anything is built.</p>
       <a href={BOOK_HREF} class="btn" data-book>Check my numbers on a free call</a>
     </form>
   </div>
@@ -78,6 +86,21 @@ const hint = (salary: number) => `A $${salary.toLocaleString('en-AU')} salary pl
       (form.querySelector('[data-out="cost"]') as HTMLElement).textContent = money(weekly * rate * 46);
       (form.querySelector('[data-out="hours"]') as HTMLElement).textContent = `${Math.round(back)} hour${Math.round(back) === 1 ? '' : 's'}`;
       (form.querySelector('[data-out="value"]') as HTMLElement).textContent = money(back * rate * 46);
+      // Payback: weeks of saved staff time needed to cover a typical start.
+      const pay = form.querySelector('[data-payback]') as HTMLElement | null;
+      if (pay) {
+        const starts: { label: string; cost: number }[] = JSON.parse(pay.dataset.starts || '[]');
+        const perWeek = back * rate;
+        // Saved time runs 46 working weeks a year, so convert to calendar months.
+        const months = (cost: number) => Math.ceil((cost / perWeek / 46) * 12);
+        const parts = starts.map((s) => {
+          const m = months(s.cost);
+          return m > 24 ? `more than two years for ${s.label} (${money(s.cost)})` : `about ${m} months for ${s.label} (${money(s.cost)})`;
+        });
+        pay.textContent = perWeek > 0 && parts.length
+          ? `At these numbers, a typical start pays for itself in ${parts.join(', or ')}.`
+          : '';
+      }
     };
     const role = form.elements.namedItem('role') as HTMLSelectElement;
     const rateEl = form.elements.namedItem('rate') as HTMLInputElement;
@@ -125,6 +148,8 @@ const hint = (salary: number) => `A $${salary.toLocaleString('en-AU')} salary pl
   .co-n { font-size: clamp(22px, 2.2vw, 30px); font-weight: 750; letter-spacing: -0.02em; }
   .co-amber { color: var(--navy); box-shadow: inset 0 -6px 0 var(--amber); justify-self: start; width: fit-content; }
   .co-l { font-size: 14px; color: var(--muted); }
+  .calc-pay { font-weight: 650; color: var(--ink); margin: 0; }
+  .calc-pay:empty { display: none; }
   .calc-note { font-size: 14px; color: var(--muted); }
   .calc-form .btn { justify-self: start; }
   @media (max-width: 860px) {
