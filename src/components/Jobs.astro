@@ -14,6 +14,7 @@ const jobs = [
     <div class="jobs-head">
       <h2 id="jobs-h" class="h2">Where your team gets hours back.</h2>
       <p class="lead">Six everyday jobs we set AI up to help with. AI does the first draft and a person checks it. On the free call we'll tell you which one would save your team the most time.</p>
+      <p class="jobs-note">In health practices these cover office admin only. Patient information stays in your practice software.</p>
     </div>
     <ol class="jobs-list">
       {jobs.map((j) => <li><strong>{j.t}</strong><span>{j.b}</span></li>)}
@@ -25,6 +26,7 @@ const jobs = [
   .jobs-sec { border-top: 1px solid var(--rule); }
   .jobs-in { row-gap: 36px; }
   .jobs-head { grid-column: 1 / 9; display: flex; flex-direction: column; gap: 22px; }
+  .jobs-note { font-size: 16px; color: var(--muted); }
   .jobs-head .lead { color: var(--body); max-width: 56ch; }
   .jobs-list { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
   .jobs-list li { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--ink); padding-top: 16px; color: var(--body); }

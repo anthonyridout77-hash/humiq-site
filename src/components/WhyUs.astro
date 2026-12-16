@@ -2,19 +2,20 @@
 // "Why humIQ" against the options a buyer is really weighing. No competitor is named.
 const cols = ['Do it yourself', "Your IT provider's Copilot rollout", 'A large AI consultancy', 'humIQ'];
 const rows: { q: string; a: string[] }[] = [
-  { q: 'Price', a: ['Licences only', 'Licences plus setup', 'Often $40,000 or more', 'Fixed, from $1,950'] },
+  { q: 'Price', a: ['Licences only', 'Licences plus setup', 'Often $40,000 or more', 'Fixed. From $1,950 (health), $6,500 (trades)'] },
   { q: 'Starts with your actual admin jobs', a: ['Rarely', 'Sometimes', 'Yes', 'Yes, measured first'] },
-  { q: 'One shared company brain', a: ['No', 'Rarely', 'Yes', 'Yes'] },
-  { q: 'AI policy and staff training', a: ['No', 'Basic', 'Yes', 'Yes'] },
+  { q: 'One shared company brain', a: ['No', 'Sometimes', 'Yes', 'Yes'] },
+  { q: 'AI policy and staff training', a: ['No', 'Sometimes', 'Yes', 'Yes'] },
   { q: 'On your own accounts', a: ['Yes', 'Yes', 'Varies', 'Yes'] },
   { q: 'Someone keeps it working', a: ['No', 'IT side only', 'At extra cost', 'Yes, on a monthly plan'] },
+  { q: 'Custom software built from scratch', a: ['No', 'Sometimes', 'Yes', 'Quoted separately'] },
   { q: 'Built for 5 to 100 staff', a: ['Yes', 'Yes', 'Rarely', 'Yes'] },
 ];
 ---
 <section id="why" class="sec why-sec" aria-labelledby="why-h">
   <div class="wrap">
     <h2 id="why-h" class="h2 why-h">Why humIQ, and not the other ways to do it.</h2>
-    <p class="lead why-lead">You have four real options. Here's how they compare, honestly. If one of the others suits you better, we'll say so on the call.</p>
+    <p class="lead why-lead">You have four real options. Here's how they compare, honestly. Good IT providers and larger firms do some of this well. If one of the others suits you better, we'll say so on the call.</p>
     <div class="why-scroll" tabindex="0" role="region" aria-labelledby="why-h">
       <table class="why-t">
         <thead><tr><th scope="col"><span class="sr">Question</span></th>{cols.map((c, i) => <th scope="col" class={i === 3 ? 'us' : ''}>{c}</th>)}</tr></thead>
