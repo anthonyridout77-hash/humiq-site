@@ -11,8 +11,9 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
   </div>
   <div class="wrap hero-in">
     <div class="hero-copy">
+      <p class="hero-kick">AI consultant, Brisbane</p>
       <h1 class="display hero-h">Turn what your business knows into AI your whole team can use.</h1>
-      <p class="hero-sub">For Brisbane practices and trades businesses with 5 to 50 staff. We organise your procedures, templates and know-how in your own SharePoint or Google Drive, then set up the AI your team uses to work from it, with clear rules and a person approving what goes out.</p>
+      <p class="hero-sub">For Brisbane practices and trades businesses with 5 to 100 staff. We organise your procedures, templates and know-how in your own SharePoint or Google Drive, then set up the AI your team uses to work from it, with clear rules and a person approving what goes out.</p>
       <div class="hero-acts">
         <a href={BOOK_HREF} class="btn" data-book>Book a free 20-minute call</a>
         <a href="#how" class="textlink">See how it works</a>
@@ -65,6 +66,7 @@ import heroPoster from '../assets/hero-clinic-poster.jpg';
   .hero-bg :global(.vloop-btn) { z-index: 3; bottom: 20px; right: 20px; }
   .hero-in { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center; }
   .hero-copy { display: flex; flex-direction: column; }
+  .hero-kick { font-size: 16px; font-weight: 700; color: var(--amber); margin-bottom: 18px; }
   .hero-h { max-width: 15ch; font-size: clamp(40px, min(5.6vw, 9.5vh), 84px); line-height: 0.98; color: #fff; }
   .hero-sub { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 46ch; color: var(--on-navy); }
   .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 32px; }

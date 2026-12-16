@@ -1,0 +1,86 @@
+---
+// For Brisbane IT providers (MSPs). Direction from the 16 Dec 2026 IT partner call:
+// humIQ is the AI champion at the front end, the IT provider owns secure implementation.
+// Keep commercial terms (referral rate, day rates) off this page until a partner pilot has been reviewed.
+// Never name a specific IT provider here until a partnership is signed.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import StickyBook from '../components/StickyBook.astro';
+import { BOOK_HREF } from '../data/site';
+
+const split = [
+  { t: 'humIQ', items: ['Finds the jobs worth fixing with the business owner', 'Writes the proposal for the AI side', 'Sets up the company brain and AI tools on the client’s own accounts', 'Writes the AI policy and trains staff', 'Measures hours saved and keeps the team using it'] },
+  { t: 'Your team', items: ['Tenancy, licences and access', 'Security settings, conditional access and two-step sign-in', 'Azure, Microsoft 365 and Google Workspace admin', 'Backups, devices and helpdesk', 'Stays the client’s IT provider, as now'] },
+];
+const how = [
+  { t: 'One joint proposal', b: 'Each job gets one proposal the client signs off, covering both the AI and the IT work, so nobody changes anything the other team doesn’t know about.' },
+  { t: 'Each business bills its own work', b: 'You invoice your IT work and we invoice the AI work, so the client gets two clear invoices.' },
+  { t: 'Referrals both ways', b: 'Clients who ask you about AI come to us. Our clients who need IT work go to you.' },
+  { t: 'We never take your client', b: 'We don’t do helpdesk, devices or infrastructure, and we won’t compete for them.' },
+];
+---
+<Base
+  title="AI Partner for Brisbane IT Providers | humIQ"
+  description="Your clients are asking about AI. humIQ handles the AI side, from finding the jobs worth fixing to training staff, while you keep the secure set-up underneath. For Brisbane IT providers."
+>
+  <Header home={false} />
+  <main id="main">
+    <section id="top" class="hero navy pt-hero">
+      <div class="wrap pt-hero-in">
+        <p class="pt-crumb"><a href="/">humIQ</a> <span aria-hidden="true">/</span> For IT providers</p>
+        <h1 class="display pt-h">Your clients are asking about AI. We can take that part.</h1>
+        <p class="pt-sub">You keep the secure set-up: tenancy, access, security and backups. humIQ does the AI side: working out where it saves time, setting up the company brain and tools, and getting the team to actually use them.</p>
+        <div class="pt-acts">
+          <a href={BOOK_HREF} class="btn" data-book>Book a 20-minute call</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pt-split-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-split-h" class="h2 pt-wide">Who does what.</h2>
+        {split.map((s) => (
+          <div class="pt-col">
+            <h3 class="h3">{s.t}</h3>
+            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec cool" aria-labelledby="pt-how-h">
+      <div class="wrap grid pt-grid">
+        <h2 id="pt-how-h" class="h2 pt-wide">How we'd work together.</h2>
+        <ul class="pt-how pt-wide">
+          {how.map((h) => <li><strong>{h.t}</strong><span>{h.b}</span></li>)}
+        </ul>
+        <p class="body pt-wide">We’re looking for a small number of Brisbane IT providers to work with in 2027. If that could be you, book a call with Anthony.</p>
+      </div>
+    </section>
+
+    <Contact industry="IT provider" heading="Want to talk it through?" lede="Book 20 minutes with Anthony. Tell us what your clients are asking about AI, and we'll see if working together makes sense." />
+  </main>
+  <StickyBook />
+</Base>
+
+<style>
+  .pt-hero { padding: calc(var(--nav) + 64px) 0 72px; }
+  .pt-hero-in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .pt-crumb { font-size: 15px; color: var(--on-navy); }
+  .pt-crumb a { color: #fff; }
+  .pt-h { color: #fff; max-width: 18ch; }
+  .pt-sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--on-navy); max-width: 56ch; }
+  .pt-grid { row-gap: 28px; align-items: start; }
+  .pt-wide { grid-column: 1 / -1; }
+  .pt-col { grid-column: span 6; border-top: 3px solid var(--amber); padding-top: 18px; }
+  .pt-col ul { list-style: none; margin-top: 10px; }
+  .pt-col li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
+  .pt-how { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
+  .pt-how li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ink); padding-top: 16px; color: var(--body); }
+  .pt-how strong { color: var(--ink); font-size: 19px; }
+  @media (max-width: 860px) {
+    .pt-col { grid-column: 1 / -1; }
+    .pt-how { grid-template-columns: 1fr; }
+  }
+</style>
