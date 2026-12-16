@@ -2,6 +2,19 @@
 // Free tool for ad traffic: what admin costs the business each year, and a rough share AI could take.
 // Honest by design: the visitor's own numbers, a stated assumption, no promise.
 import { BOOK_HREF } from '../data/site';
+// Typical full-time Brisbane salaries, Dec 2026. Sources: SEEK Brisbane job ads, Hays FY26/27 guide,
+// Clerks Award minimums from 1 July 2026. Owner figure is a stated assumption.
+const ROLES = [
+  { label: 'Receptionist or front desk', salary: 60000 },
+  { label: 'Office administrator', salary: 72000 },
+  { label: 'Bookkeeper or accounts', salary: 85000 },
+  { label: 'Office or practice manager', salary: 90000 },
+  { label: 'Owner or senior staff', salary: 150000 },
+];
+const DEFAULT_SALARY = 72000;
+// 12% super, 46 working weeks of 38 hours (leave and public holidays taken out).
+const hourly = (salary: number) => Math.round((salary * 1.12) / (46 * 38));
+const hint = (salary: number) => `A $${salary.toLocaleString('en-AU')} salary plus 12% super, over 46 weeks of 38 hours.`;
 ---
 <section id="calculator" class="navy calc-band" aria-labelledby="calc-h">
   <div class="wrap grid calc sec">
@@ -24,19 +37,25 @@ import { BOOK_HREF } from '../data/site';
         <input type="number" name="people" min="1" max="200" step="1" value="4" inputmode="numeric" /></label>
       <label class="cf"><span>Hours each of them spends on admin a week</span>
         <input type="number" name="hours" min="1" max="40" step="1" value="10" inputmode="numeric" /></label>
-      <label class="cf"><span>What an hour of their time costs you, in dollars</span>
-        <input type="number" name="rate" min="20" max="300" step="5" value="45" inputmode="numeric" /></label>
+      <label class="cf"><span>Who mostly does the admin</span>
+        <select name="role">
+          {ROLES.map((r) => <option value={r.salary} selected={r.salary === DEFAULT_SALARY}>{r.label} (${r.salary / 1000}k a year)</option>)}
+          <option value="custom">Enter my own hourly cost</option>
+        </select></label>
+      <label class="cf"><span>What an hour of their time costs you, including super</span>
+        <input type="number" name="rate" min="20" max="300" step="1" value={hourly(DEFAULT_SALARY)} inputmode="numeric" />
+        <small class="cf-hint" data-rate-hint>{hint(DEFAULT_SALARY)}</small></label>
       <fieldset class="cf cf-share"><legend>How much of that admin time AI could save, based on published studies</legend>
         <label><input type="radio" name="share" value="0.14" /> <span><b>Cautious, 14%.</b> Support staff resolved 14% more issues an hour with an AI assistant.</span></label>
         <label><input type="radio" name="share" value="0.25" checked /> <span><b>Typical, 25%.</b> Consultants finished suitable tasks 25% faster with AI.</span></label>
         <label><input type="radio" name="share" value="0.4" /> <span><b>Writing-heavy, 40%.</b> Professionals took 40% less time on writing tasks with AI.</span></label>
       </fieldset>
       <div class="calc-out" aria-live="polite">
-        <p><span class="co-n" data-out="cost">$84,240</span><span class="co-l">a year spent on admin</span></p>
-        <p><span class="co-n co-amber" data-out="hours">12 hours</span><span class="co-l">a week your team could get back</span></p>
-        <p><span class="co-n co-amber" data-out="value">$25,272</span><span class="co-l">of staff time a year</span></p>
+        <p><span class="co-n" data-out="cost">$84,640</span><span class="co-l">a year spent on admin</span></p>
+        <p><span class="co-n co-amber" data-out="hours">10 hours</span><span class="co-l">a week your team could get back</span></p>
+        <p><span class="co-n co-amber" data-out="value">$21,160</span><span class="co-l">of staff time a year</span></p>
       </div>
-      <p id="calc-note" class="calc-note">Based on 46 working weeks a year. These studies measured specific tasks, not whole jobs, so we apply them to admin time only. It's a guide, not a promise: your step 1 measures the real figure before anything is built.</p>
+      <p id="calc-note" class="calc-note">Salaries are typical full-time Brisbane pay for December 2026, from <a href="https://au.seek.com/career-advice/role/office-administrator/salary/in-brisbane">SEEK job ads</a>, the Hays salary guide and the <a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides">Clerks Award</a> minimums. Based on 46 working weeks a year. These studies measured specific tasks, not whole jobs, so we apply them to admin time only. It's a guide, not a promise: your step 1 measures the real figure before anything is built.</p>
       <a href={BOOK_HREF} class="btn" data-book>Check my numbers on a free call</a>
     </form>
   </div>
@@ -60,6 +79,19 @@ import { BOOK_HREF } from '../data/site';
       (form.querySelector('[data-out="hours"]') as HTMLElement).textContent = `${Math.round(back)} hour${Math.round(back) === 1 ? '' : 's'}`;
       (form.querySelector('[data-out="value"]') as HTMLElement).textContent = money(back * rate * 46);
     };
+    const role = form.elements.namedItem('role') as HTMLSelectElement;
+    const rateEl = form.elements.namedItem('rate') as HTMLInputElement;
+    const hintEl = form.querySelector('[data-rate-hint]') as HTMLElement;
+    role.addEventListener('change', () => {
+      if (role.value === 'custom') { hintEl.textContent = 'Your own figure, per hour, including super.'; rateEl.focus(); return; }
+      const salary = Number(role.value);
+      rateEl.value = String(Math.round((salary * 1.12) / (46 * 38)));
+      hintEl.textContent = `A $${salary.toLocaleString('en-AU')} salary plus 12% super, over 46 weeks of 38 hours.`;
+      update();
+    });
+    rateEl.addEventListener('input', () => {
+      if (role.value !== 'custom') { role.value = 'custom'; hintEl.textContent = 'Your own figure, per hour, including super.'; }
+    });
     form.addEventListener('input', update);
     update();
   }
@@ -73,6 +105,9 @@ import { BOOK_HREF } from '../data/site';
   .calc-lead { color: var(--on-navy); font-size: 18px; max-width: 40ch; }
   .calc-form { grid-column: 7 / 13; display: grid; grid-template-columns: 1fr; gap: 18px; background: #fff; color: var(--ink); padding: clamp(20px, 3vw, 36px); }
   .cf { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 16px; border: 0; padding: 0; margin: 0; }
+  .cf select { font: inherit; font-weight: 500; padding: 10px 12px; border: 1px solid var(--muted); width: 100%; background: #fff; color: var(--ink); }
+  .cf-hint { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .calc-note a { color: inherit; }
   .cf input[type="number"] { font: inherit; font-weight: 500; padding: 10px 12px; border: 1px solid var(--muted); width: 100%; max-width: 200px; }
   .cf-share legend { margin-bottom: 8px; }
   .cf-share { gap: 10px; }
