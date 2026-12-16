@@ -39,6 +39,13 @@ const packages = [
   { name: 'Implementation', what: 'The company brain and one to three AI workflows, such as inbox triage, quoting or document search, plus staff training and a 30-day warranty.', time: '4 to 6 weeks', price: 'From $16,500', note: 'Health practices from $12,500.' },
   { name: 'AI champion', what: 'A named person to keep AI running, fix problems, train new staff and add workflows.', time: 'Monthly', price: '$1,500 to $4,000', note: 'Month to month.' },
 ];
+const e8 = [
+  { t: 'Restrict administrative privileges', b: 'I work from a standard account you set up for me. I don’t ask for global admin, and you grant and remove my access.' },
+  { t: 'Multi-factor authentication', b: 'Every AI account and connection I set up uses two-step sign-in, managed under your policies.' },
+  { t: 'Application control', b: 'No new app, add-in or connector goes in without your approval. You decide what runs on the client’s systems.' },
+  { t: 'Regular backups', b: 'The company brain lives in the client’s own SharePoint or Google Drive, so the backups you already run cover it.' },
+  { t: 'Patching, macros and hardening', b: 'These stay with you. I build with Power Automate, Make and AI tools on the client’s own accounts, and I don’t touch devices or servers.' },
+];
 const pilot = [
   { t: 'A joint AI readiness session', b: 'For your clients. I bring the structure and real examples. You cover security.' },
   { t: 'Three pilot clients', b: 'Each starts with an AI review or one workflow, on a joint proposal.' },
@@ -60,6 +67,7 @@ const pilot = [
         <div class="pt-acts">
           <a href={BOOK_HREF} class="btn" data-book>Book a 20-minute call</a>
           <a href="#pilot" class="pt-link">See the pilot offer</a>
+          <a href="/humiq-it-provider-partners.pdf" class="pt-link" download>Download the one-page summary (PDF)</a>
         </div>
       </div>
     </section>
@@ -91,17 +99,23 @@ const pilot = [
     <section class="sec" aria-labelledby="pt-steps-h">
       <div class="wrap grid pt-grid">
         <h2 id="pt-steps-h" class="h2 pt-wide">How a job runs.</h2>
-        <ol class="pt-steps pt-wide">
-          {steps.map((s, i) => (
-            <li>
-              <span class="pt-num">{i + 1}</span>
-              <span class="pt-who">{s.who}</span>
-              <strong>{s.t}</strong>
-              <span>{s.b}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="body pt-wide">You are involved from the first step, so access and security are never an afterthought.</p>
+        <p class="body pt-wide">Each step sits with the team best placed to do it. You are involved from the first step, so access and security are never an afterthought.</p>
+        <div class="pt-flow pt-wide" role="group" aria-label="Who does each step">
+          <span class="pt-lane pt-lane-a" aria-hidden="true">humIQ<small>AI champion</small></span>
+          <span class="pt-lane pt-lane-b" aria-hidden="true">Your team<small>Secure implementation</small></span>
+          <span class="pt-band pt-band-a" aria-hidden="true"></span>
+          <span class="pt-band pt-band-b" aria-hidden="true"></span>
+          <ol class="pt-steps" role="list">
+            {steps.map((s, i) => (
+              <li class={`pt-step lane-${s.who === 'humIQ' ? 'a' : s.who === 'You' ? 'b' : 'ab'}`} style={`--col:${i + 2}`}>
+                <span class="pt-num">{i + 1}</span>
+                <span class="pt-who">{s.who === 'You' ? 'Your team' : s.who === 'Both' ? 'Both teams' : s.who}</span>
+                <strong>{s.t}</strong>
+                <span>{s.b}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -142,6 +156,18 @@ const pilot = [
       </div>
     </section>
 
+    <section class="sec" aria-labelledby="pt-e8-h">
+      <div class="wrap grid pt-grid">
+        <p class="pt-eyebrow pt-eyebrow-dark pt-wide">Security</p>
+        <h2 id="pt-e8-h" class="h2 pt-wide">Built to sit inside your Essential Eight controls.</h2>
+        <p class="body pt-wide">The <a href="https://www.cyber.gov.au/publication/essential-eight-explained" class="textlink">Essential Eight</a> is the Australian Signals Directorate’s baseline for protecting a business. You run those controls for your clients. Here is how my AI work fits inside them. humIQ holds no security certification and doesn’t replace your security work.</p>
+        <ul class="pt-e8 pt-wide">
+          {e8.map((e) => <li><strong>{e.t}</strong><span>{e.b}</span></li>)}
+        </ul>
+        <p class="body pt-wide">And before any AI tool is connected, you check who can see what and close old sharing links, because AI can reach whatever a user’s files allow.</p>
+      </div>
+    </section>
+
     <section id="pilot" class="sec navy" aria-labelledby="pt-pilot-h">
       <div class="wrap grid pt-grid">
         <p class="pt-eyebrow pt-wide">The offer</p>
@@ -150,7 +176,7 @@ const pilot = [
         <ol class="pt-pilot pt-wide">
           {pilot.map((p) => <li><strong>{p.t}</strong><span>{p.b}</span></li>)}
         </ol>
-        <p class="pt-wide"><a href={BOOK_HREF} class="btn" data-book>Talk about a pilot</a></p>
+        <p class="pt-wide pt-pilot-acts"><a href={BOOK_HREF} class="btn" data-book>Talk about a pilot</a> <a href="/humiq-it-provider-partners.pdf" class="pt-link" download>One-page summary to share (PDF)</a></p>
       </div>
     </section>
 
@@ -191,11 +217,24 @@ const pilot = [
   .pt-col ul { list-style: none; margin-top: 10px; }
   .pt-col li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
   .pt-eg { margin-top: 8px; }
-  .pt-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-  .pt-steps li { display: flex; flex-direction: column; gap: 6px; background: var(--cool); padding: 22px 20px; border-top: 4px solid var(--navy); color: var(--body); }
-  .pt-steps strong { color: var(--ink); font-size: 19px; }
-  .pt-num { font-size: 34px; font-weight: 750; line-height: 1; color: var(--navy); }
-  .pt-who { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .pt-flow { display: grid; grid-template-columns: 150px repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 14px; position: relative; }
+  .pt-steps { display: contents; list-style: none; }
+  .pt-band { grid-column: 1 / -1; border-radius: 6px; z-index: 0; }
+  .pt-band-a { grid-row: 1; background: var(--cool); }
+  .pt-band-b { grid-row: 2; background: #e3eaee; }
+  .pt-lane { grid-column: 1; z-index: 1; padding: 18px 16px; font-weight: 750; font-size: 18px; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+  .pt-lane small { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .pt-lane-a { grid-row: 1; }
+  .pt-lane-b { grid-row: 2; }
+  .pt-step { grid-column: var(--col); z-index: 1; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; background: #fff; padding: 18px 18px 20px; border-top: 4px solid var(--navy); color: var(--body); font-size: 16px; line-height: 1.5; position: relative; }
+  .pt-step.lane-a { grid-row: 1; }
+  .pt-step.lane-b { grid-row: 2; border-top-color: var(--navy-2); }
+  .pt-step.lane-ab { grid-row: 1 / 3; border-top-color: var(--amber); }
+  .pt-step:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 26px; width: 14px; height: 2px; background: var(--amber); }
+  .pt-step strong { color: var(--ink); font-size: 18px; }
+  .pt-num { font-size: 30px; font-weight: 750; line-height: 1; color: var(--navy); }
+  .pt-who { display: none; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .pt-step.lane-ab .pt-who { display: block; }
   .pt-pkgs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .pt-pkgs li { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--rule); border-top: 4px solid var(--amber); padding: 26px 24px; }
   .pt-price { font-size: clamp(28px, 2.6vw, 36px); font-weight: 750; color: var(--ink); line-height: 1.1; }
@@ -203,6 +242,11 @@ const pilot = [
   .pt-what { color: var(--body); margin-top: 6px; }
   .pt-prose { display: flex; flex-direction: column; gap: 18px; max-width: 70ch; }
   .pt-prose .lead { color: var(--ink); }
+  .pt-pilot-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .pt-e8 { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 48px); }
+  .pt-e8 li { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--navy); padding-top: 16px; color: var(--body); }
+  .pt-e8 strong { color: var(--ink); font-size: 19px; }
+  .pt-eyebrow-dark { color: var(--navy-2) !important; }
   .pt-eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
   .pt-pilot-h { color: #fff; max-width: 20ch; }
   .pt-pilot-lead { color: var(--on-navy); max-width: 46ch; }
@@ -211,11 +255,16 @@ const pilot = [
   .pt-pilot li::before { content: counter(p); font-size: 28px; font-weight: 750; color: var(--amber); line-height: 1; }
   .pt-pilot strong { color: #fff; font-size: 19px; }
   @media (max-width: 1100px) {
-    .pt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pt-pilot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pt-flow { display: block; }
+    .pt-lane, .pt-band { display: none; }
+    .pt-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .pt-step, .pt-step.lane-a, .pt-step.lane-b, .pt-step.lane-ab { margin: 0; background: var(--cool); grid-column: auto; grid-row: auto; }
+    .pt-step::after { display: none; }
+    .pt-who { display: block; }
+    .pt-pilot, .pt-e8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     .pt-col { grid-column: 1 / -1; }
-    .pt-cards, .pt-how, .pt-pkgs, .pt-steps, .pt-pilot { grid-template-columns: 1fr; }
+    .pt-cards, .pt-how, .pt-pkgs, .pt-pilot, .pt-steps, .pt-e8 { grid-template-columns: 1fr; }
   }
 </style>
