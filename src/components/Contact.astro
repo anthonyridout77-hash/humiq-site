@@ -6,15 +6,15 @@ const expect = [
   { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
   { t: 'A straight answer', b: "Whether it's worth fixing, and what a first step would cost. No pitch." },
 ];
-const industries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'Other'];
-interface Props { industry?: string }
-const { industry } = Astro.props;
+const industries = ['Medical or allied health practice', 'Trades or construction', 'Professional services', 'IT provider', 'Other'];
+interface Props { industry?: string; heading?: string; lede?: string }
+const { industry, heading = "Where do your team's hours go?", lede = "Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing." } = Astro.props;
 ---
 <section id="contact" class="navy contact-band" aria-labelledby="contact-h">
   <div class="wrap grid contact sec">
-    <h2 id="contact-h" class="display contact-h">Where do your team's hours go?</h2>
+    <h2 id="contact-h" class="display contact-h">{heading}</h2>
     <div class="contact-side">
-      <p class="lead">Give us 20 minutes and bring the one job that annoys you most. We'll tell you straight whether it's worth fixing.</p>
+      <p class="lead">{lede}</p>
     </div>
 
     <div id="book" class="book">
@@ -66,7 +66,7 @@ const { industry } = Astro.props;
   <footer class="wrap site-footer">
     <Logo variant="dark" width={112} />
     <p class="caption">Making business hum.</p>
-    <p class="caption legal"><a href="/health" class="textlink">AI for health practices</a> <span aria-hidden="true">·</span> <a href="/trades" class="textlink">AI for trades</a> <span aria-hidden="true">·</span> <a href="/privacy" class="textlink">Privacy policy</a> <span aria-hidden="true">·</span> Brisbane, Queensland. ABN 18 101 938 670</p>
+    <p class="caption legal"><a href="/health" class="textlink">AI for health practices</a> <span aria-hidden="true">·</span> <a href="/trades" class="textlink">AI for trades</a> <span aria-hidden="true">·</span> <a href="/partners" class="textlink">For IT providers</a> <span aria-hidden="true">·</span> <a href="/privacy" class="textlink">Privacy policy</a> <span aria-hidden="true">·</span> Brisbane, Queensland. ABN 18 101 938 670</p>
   </footer>
 </section>
 
