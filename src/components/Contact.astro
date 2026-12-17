@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_EMBED_URL, PHONE, EMAIL, ENQUIRY_ENDPOINT } from '../data/site';
+import { BOOKING_EMBED_URL, PHONE, EMAIL, ENQUIRY_ENDPOINT, WEB3FORMS_ACCESS_KEY } from '../data/site';
 const expect = [
   { t: 'Tell me a little', b: 'Three quick answers, so the call is about your business, not ours.' },
   { t: 'Pick a time', b: '20 minutes on Google Meet. The link comes with your confirmation email.' },
@@ -26,7 +26,7 @@ const industries = industry === 'IT provider' ? ['IT provider', ...baseIndustrie
         ))}
       </ol>
 
-      <form class="enq" action={ENQUIRY_ENDPOINT} method="post" novalidate data-enq aria-labelledby="book-h">
+      <form class="enq" action={ENQUIRY_ENDPOINT} method="post" novalidate data-enq data-w3f-key={WEB3FORMS_ACCESS_KEY || undefined} aria-labelledby="book-h">
         <p class="enq-step">Step 1 of 2: about your business</p>
         <div class="enq-grid">
           <label class="f"><span>Your name</span><input name="name" autocomplete="name" required /></label>
@@ -112,16 +112,20 @@ const industries = industry === 'IT provider' ? ['IT provider', ...baseIndustrie
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     if (data._honey) { showCalendar(''); return; }
     if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
-    const payload = {
-      ...data,
-      _subject: `New call request: ${data.name} (${data.industry})${data.privacy_check ? ' + privacy check' : ''}`,
-      _template: 'table',
-      _replyto: data.email,
-    };
+    const subject = `New call request: ${data.name} (${data.industry})${data.privacy_check ? ' + privacy check' : ''}`;
+    const { _honey, ...answers } = data;
+    const payload = form.dataset.w3fKey
+      ? { ...answers, access_key: form.dataset.w3fKey, subject, from_name: 'humIQ website', replyto: data.email }
+      : { ...data, _subject: subject, _template: 'table', _replyto: data.email };
+    // Never block a booking because the email step failed or hangs: give up after 6 seconds.
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
     try {
-      await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
     } catch (_) {
-      // Never block a booking because the email step failed.
+      // Fall through to the calendar.
+    } finally {
+      clearTimeout(timer);
     }
     // Counts the enquiry only. No name, email or answers are sent to Analytics.
     track('generate_lead', { business_type: data.industry || '', privacy_check: data.privacy_check ? 'yes' : 'no' });

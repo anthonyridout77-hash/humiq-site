@@ -6,5 +6,9 @@ export const BOOKING_EMBED_URL = `${BOOKING_URL}?gv=true`;
 export const BOOK_HREF = '#book';
 export const PHONE = { href: 'tel:+61407965960', label: '0407 965 960' };
 export const EMAIL = 'anthony@humiq.com.au';
-// Enquiry form: FormSubmit emails each submission to this address (no account; the first submission sends a one-off activation email).
-export const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/anthony@humiq.com.au';
+// Enquiry form. If WEB3FORMS_ACCESS_KEY is set, submissions go through Web3Forms (key from web3forms.com, emailed to
+// anthony@humiq.com.au; it is safe to publish). Left empty, the form falls back to FormSubmit.
+export const WEB3FORMS_ACCESS_KEY = '1d3f8974-6732-452f-a0d7-4c8ebb3a07bb';
+export const ENQUIRY_ENDPOINT = WEB3FORMS_ACCESS_KEY
+  ? 'https://api.web3forms.com/submit'
+  : 'https://formsubmit.co/ajax/anthony@humiq.com.au';
